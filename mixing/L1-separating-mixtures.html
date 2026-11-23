@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The Sieve Bench: Separating mixtures</title>
+<meta name="description" content="Year 3 Science, Unit 2 Mixing materials: separating mixtures by hand, with a sieve and with a magnet. Built for iPads, no network, no data collected.">
+<link rel="stylesheet" href="lab.css">
+</head>
+<body>
+<svg class="sr-only" aria-hidden="true"><defs>
+  <g id="i-book"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2V5z"/><path d="M19 19v2H6"/></g>
+  <g id="i-star"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 9.5l6.1-.9L12 3z"/></g>
+  <g id="i-think"><circle cx="12" cy="12" r="9"/><path d="M12 8v5"/><path d="M12 16h.01"/></g>
+  <g id="i-board"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4"/><path d="M8 20h8"/></g>
+  <g id="i-drop"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></g>
+  <!-- Drawn here: there is no sieve emoji. Hole sizes come from the patterns. -->
+  <pattern id="p-large" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r="5.2" fill="#FFFDF7"/></pattern>
+  <pattern id="p-medium" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="2.8" fill="#FFFDF7"/></pattern>
+  <pattern id="p-fine" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.3" fill="#FFFDF7"/></pattern>
+  <g id="a-sieve">
+    <path d="M40 30 61 22" stroke="#7C3A06" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="26" cy="34" r="22" fill="#64748B" stroke="#334155" stroke-width="3"/>
+    <circle cx="26" cy="34" r="19" fill="url(#p-medium)"/>
+  </g>
+</defs></svg>
+
+<div class="wrap">
+  <header>
+    <div class="grass"></div>
+    <div class="head-body">
+      <span class="head-mark" aria-hidden="true">🧪</span>
+      <div>
+        <h1>The Sieve Bench</h1>
+        <p class="sub">Science · Year 3 · The Mixing Lab · Separating mixtures</p>
+      </div>
+      <span class="pill">Mixing materials</span>
+    </div>
+  </header>
+
+  <div class="toolbar">
+    <button class="tool" id="boardBtn" type="button" aria-pressed="false">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-board"/></svg> Big screen
+    </button>
+  </div>
+
+  <details class="keys">
+    <summary><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-book"/></svg> Key words</summary>
+    <div class="krow" id="keyWords"></div>
+  </details>
+
+  <nav class="rail" id="rail" aria-label="Parts of the game">
+    <button type="button" aria-current="step">1. Pick a tool</button>
+    <button type="button">2. Choose the sieve</button>
+    <button type="button">3. Word pairs</button>
+    <button type="button">4. True or false?</button>
+    <button type="button">5. Your badge</button>
+  </nav>
+
+  <div class="meter" id="meter">
+    <svg class="icon icon-lg needle" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-drop"/></svg>
+    <div class="bar"><div class="fill" id="fill"></div></div>
+    <span class="pts"><span id="sieveCount">0</span> points</span>
+  </div>
+
+  <p class="sr-only" id="live" role="status" aria-live="polite"></p>
+
+  <!-- ---------- Round 1: by hand, sieve or magnet ---------- -->
+  <section class="screen on" id="s0" data-s="0" aria-label="Pick a tool">
+    <div class="card">
+      <span class="tag"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-think"/></svg> Round 1</span>
+      <h2 tabindex="-1">Pick a tool</h2>
+      <p class="lead" data-say="alice">A mixture has two or more materials in it. How would you separate each mixture? Pick the best way.</p>
+      <div id="toolBoard"></div>
+      <div class="btnrow"><button class="btn deep" type="button" id="go1" data-go="1" disabled>Go to round 2</button></div>
+    </div>
+  </section>
+
+  <!-- ---------- Round 2: hole sizes ---------- -->
+  <section class="screen" id="s1" data-s="1" aria-label="Choose the sieve">
+    <div class="card">
+      <span class="tag"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-think"/></svg> Round 2</span>
+      <h2 tabindex="-1">Choose the sieve</h2>
+      <p class="lead" data-say="alice">Sieves have different holes. Small pieces fall through the holes and big pieces stay in the sieve.</p>
+      <div class="sieves" aria-hidden="true">
+        <figure><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#64748B" stroke="#334155" stroke-width="4"/><circle cx="50" cy="50" r="41" fill="url(#p-large)"/></svg><figcaption>Large holes</figcaption></figure>
+        <figure><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#64748B" stroke="#334155" stroke-width="4"/><circle cx="50" cy="50" r="41" fill="url(#p-medium)"/></svg><figcaption>Medium holes</figcaption></figure>
+        <figure><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#64748B" stroke="#334155" stroke-width="4"/><circle cx="50" cy="50" r="41" fill="url(#p-fine)"/></svg><figcaption>Fine holes</figcaption></figure>
+      </div>
+      <div id="sieveQuiz"></div>
+      <div class="btnrow"><button class="btn deep" type="button" id="go2" data-go="2" disabled>Go to round 3</button></div>
+    </div>
+  </section>
+
+  <!-- ---------- Round 3: word pairs ---------- -->
+  <section class="screen" id="s2" data-s="2" aria-label="Word pairs">
+    <div class="card">
+      <span class="tag"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-think"/></svg> Round 3</span>
+      <h2 tabindex="-1">Word pairs</h2>
+      <p class="lead" data-say="daniel">Turn over two cards. Find each word and what it means.</p>
+      <div id="memoryBoard"></div>
+      <div class="btnrow"><button class="btn deep" type="button" id="go3" data-go="3" disabled>Go to round 4</button></div>
+    </div>
+  </section>
+
+  <!-- ---------- Round 4: true or false ---------- -->
+  <section class="screen" id="s3" data-s="3" aria-label="True or false">
+    <div class="card">
+      <span class="tag"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-think"/></svg> Round 4</span>
+      <h2 tabindex="-1">True or false?</h2>
+      <p class="lead" data-say="daniel">Read each sentence about mixtures. Is it true or false?</p>
+      <div id="tfQuiz"></div>
+      <div class="btnrow"><button class="btn deep" type="button" id="go4" data-go="4" disabled>Get my badge</button></div>
+    </div>
+  </section>
+
+  <!-- ---------- Badge ---------- -->
+  <section class="screen" id="s4" data-s="4" aria-label="Your badge">
+    <div class="card">
+      <span class="tag"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"/></svg> Round 5</span>
+      <h2 tabindex="-1">Your badge</h2>
+      <p class="lead">Show this screen to your teacher before you close it.</p>
+      <div class="badge">
+        <h3>The Sieve Bench</h3>
+        <p class="big"><span id="finalPts">0</span> / 140</p>
+        <span class="rank" id="rank">Lab helper</span>
+        <p class="note" id="firstTry">First-time answers: 0</p>
+      </div>
+      <div class="summary">
+        <h3>Tricky ones to talk about</h3>
+        <ul id="tricky"></ul>
+        <p class="privacy">This stays on this iPad only, and it disappears when the page closes. Nothing is saved or sent anywhere.</p>
+      </div>
+      <div class="btnrow">
+        <button class="btn ghost" id="again" type="button">Start again</button>
+      </div>
+      <p class="note">Science · Year 3 · Unit 2 Mixing materials · Separating mixtures</p>
+    </div>
+  </section>
+</div>
+
+<script src="lab.js"></script>
+<script>
+'use strict';
+(function () {
+  /* Lesson 1 of week 12 (Cambridge Primary Science 3, 2.2). Answer key:
+     docs/sessions/2026-11-23-science-unit-2-week-12.md, WB pp20-21. */
+  var KEYS = [
+    ['mixture', 'two or more materials mixed together'],
+    ['separate', 'to take the materials in a mixture apart'],
+    ['sieve', 'a tool with holes. Small pieces fall through and big pieces stay in'],
+    ['magnet', 'it pulls things made of iron or steel towards it']
+  ];
+
+  /* 8 cards x 5 + 5 questions x 8 + 5 pairs x 6 + 6 sentences x 5 = 140 */
+  Lab.init({
+    countId: 'sieveCount', total: 140, keys: KEYS,
+    ranks: ['Chief scientist', 'Mixture expert', 'Lab assistant', 'Lab helper']
+  });
+
+  /* ---------- round 1 ---------- */
+  Lab.drag(document.getElementById('toolBoard'), {
+    prompt: 'Drag each mixture to the best tool. Or tap a mixture, then tap the tool.',
+    layout: 'baskets', pts: 5, voice: 'alice',
+    slots: [
+      { id: 'hand', label: 'By hand', clue: 'pick out big pieces' },
+      { id: 'sieve', label: 'Sieve', clue: 'small pieces fall through' },
+      { id: 'magnet', label: 'Magnet', clue: 'pulls iron and steel' }
+    ],
+    items: [
+      { label: 'Apples and bananas', art: '🍎🍌', target: 'hand',
+        hint: 'The pieces are big and easy to grab. Do you need a tool for that?' },
+      { label: 'Toy cars and teddies', art: '🚗🧸', target: 'hand',
+        hint: 'Cars and teddies are big. Can your fingers do this job?' },
+      { label: 'Red and blue blocks', art: '🟥🟦', target: 'hand',
+        hint: 'The blocks are the same size, so holes will not help. They are big and easy to see.' },
+      { label: 'Rice and beans', art: '🍚🫘', target: 'sieve',
+        hint: 'There are lots of small pieces. Beans are bigger than rice. What has holes that let the smaller ones through?' },
+      { label: 'Rice and sand', art: '🍚🏖️', target: 'sieve',
+        hint: 'Sand grains are tinier than rice. Picking them out one by one would take all day. Think of a tool with holes.' },
+      { label: 'Soil and roots', art: '🪴', target: 'sieve',
+        hint: 'Soil crumbles into tiny bits, but roots are long. Which tool lets the tiny bits fall through holes?' },
+      { label: 'Pins and sand', art: '📌🏖️', target: 'magnet',
+        hint: 'Pins are made of steel. Which tool pulls steel towards it and leaves the sand behind?' },
+      { label: 'Tiny iron bits and sand', art: '⚙️🏖️', target: 'magnet',
+        hint: 'The iron bits are as small as the sand grains, so holes will not help. Which tool pulls iron?' }
+    ],
+    noteAs: function (item) { return 'How do you separate ' + item.label.toLowerCase() + '?'; },
+    doneMsg: 'All sorted! Big pieces come out by hand, a sieve lets small pieces fall through, and a magnet pulls out iron and steel.',
+    done: function () { Lab.unlock('go1'); }
+  });
+
+  /* ---------- round 2: WB p21 Q3 ---------- */
+  Lab.quiz(document.getElementById('sieveQuiz'), [
+    { q: 'Soil and roots. Which sieve lets the soil fall through and keeps the roots?',
+      a: ['Large holes', 'Medium holes', 'Fine holes'], c: 0,
+      hint: 'Roots are long. All the soil must fall through, but the roots must not. How big can the holes be?',
+      why: 'Large holes let all the soil fall through. The long roots stay in the sieve.' },
+    { q: 'Rice and sand. Which sieve should you use?',
+      a: ['Fine holes', 'Large holes', 'Medium holes'], c: 0,
+      hint: 'Sand grains are tiny and rice is bigger. If the holes are too big, the rice falls through too.',
+      why: 'Fine holes let the tiny sand grains through. The rice stays in the sieve.' },
+    { q: 'Rice and beans. Which sieve should you use?',
+      a: ['Medium holes', 'Fine holes', 'Large holes'], c: 0,
+      hint: 'Rice is bigger than sand but smaller than beans. The holes must let rice through and stop the beans.',
+      why: 'Medium holes let the rice fall through. The bigger beans stay in the sieve.' },
+    { q: 'You shake rice and sand in a sieve with fine holes. What stays in the sieve?',
+      a: ['The rice', 'The sand', 'Nothing stays in'], c: 0,
+      hint: 'Only pieces smaller than the holes can fall through. Which pieces are bigger?',
+      why: 'The rice is too big for the fine holes, so it stays in. The sand falls through.' },
+    { q: 'How does a sieve separate a mixture?',
+      a: ['Small pieces fall through the holes and big pieces stay in', 'It pulls the steel pieces towards it', 'It sticks the pieces together'], c: 0,
+      hint: 'Look at the three sieves in the picture. What are the holes for?',
+      why: 'A sieve sorts by size. Pieces smaller than the holes fall through, bigger pieces stay in.' }
+  ], { pts: 8, voice: 'alice', done: function () { Lab.unlock('go2'); } });
+
+  /* ---------- round 3 ---------- */
+  Lab.memory(document.getElementById('memoryBoard'), {
+    prompt: 'Find the 5 pairs.',
+    pts: 6, voice: 'daniel',
+    pairs: [
+      { a: { art: '🥣', label: 'mixture' }, b: { label: 'two or more materials mixed together' } },
+      { a: { art: '↔️', label: 'separate' }, b: { label: 'take a mixture apart' } },
+      { a: { art: 'svg:sieve', label: 'sieve' }, b: { label: 'has holes for small pieces to fall through' } },
+      { a: { art: '🧲', label: 'magnet' }, b: { label: 'pulls iron and steel' } },
+      { a: { art: '✋', label: 'by hand' }, b: { label: 'pick out big pieces with your fingers' } }
+    ],
+    hint: 'Not a pair. Try to remember where those two cards were. Which word goes with that meaning?',
+    doneMsg: 'All 5 pairs! You know the words for separating mixtures.',
+    done: function () { Lab.unlock('go3'); }
+  });
+
+  /* ---------- round 4 ---------- */
+  var T = 0, F = 1;
+  Lab.quiz(document.getElementById('tfQuiz'), [
+    { q: 'A mixture has two or more materials in it.', a: ['True', 'False'], c: T,
+      hint: 'Think of rice and beans in one bowl. How many materials are in the bowl?',
+      why: 'A mixture is two or more materials mixed together, like rice and beans.' },
+    { q: 'A magnet can pick up sand.', a: ['True', 'False'], c: F,
+      hint: 'Sand is not iron or steel. What kind of things does a magnet pull?',
+      why: 'A magnet only pulls things made of iron or steel. The sand is left behind.' },
+    { q: 'A sieve with fine holes has very small holes.', a: ['True', 'False'], c: T,
+      hint: 'Look back at the three sieves. Which one had the smallest holes?',
+      why: 'Fine holes are the smallest holes. Only tiny pieces like sand fall through them.' },
+    { q: 'You can separate big pieces by hand.', a: ['True', 'False'], c: T,
+      hint: 'Think of apples and bananas in a basket. Do you need a tool?',
+      why: 'Big pieces are easy to pick out with your fingers.' },
+    { q: 'If you sieve rice and sand, the rice falls through the fine holes.', a: ['True', 'False'], c: F,
+      hint: 'Which is bigger, a grain of rice or a grain of sand?',
+      why: 'The rice is too big. The sand falls through and the rice stays in the sieve.' },
+    { q: 'A magnet can pull steel pins out of sand.', a: ['True', 'False'], c: T,
+      hint: 'What are pins made of? What does a magnet pull?',
+      why: 'Pins are made of steel, so the magnet pulls them out and leaves the sand.' }
+  ], { pts: 5, voice: 'daniel', label: 'Sentence', fixed: true, done: function () { Lab.unlock('go4'); } });
+})();
+</script>
+</body>
+</html>

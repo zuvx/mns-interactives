@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The Cup Test: Dissolving</title>
+<meta name="description" content="Year 3 Science, Unit 2 Mixing materials: dissolving, soluble and insoluble materials, transparent. Built for iPads, no network, no data collected.">
+<link rel="stylesheet" href="lab.css">
+</head>
+<body>
+<svg class="sr-only" aria-hidden="true"><defs>
+  <g id="i-book"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2V5z"/><path d="M19 19v2H6"/></g>
+  <g id="i-star"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 9.5l6.1-.9L12 3z"/></g>
+  <g id="i-think"><circle cx="12" cy="12" r="9"/><path d="M12 8v5"/><path d="M12 16h.01"/></g>
+  <g id="i-board"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4"/><path d="M8 20h8"/></g>
+  <g id="i-drop"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></g>
+</defs></svg>
+
+<div class="wrap">
+  <header>
+    <div class="grass"></div>
+    <div class="head-body">
+      <span class="head-mark" aria-hidden="true">🥄</span>
+      <div>
+        <h1>The Cup Test</h1>
+        <p class="sub">Science · Year 3 · The Mixing Lab · Dissolving</p>
+      </div>
+      <span class="pill">Mixing materials</span>
+    </div>
+  </header>
+
+  <div class="toolbar">
+    <button class="tool" id="boardBtn" type="button" aria-pressed="false">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-board"/></svg> Big screen
+    </button>
+  </div>
+
+  <details class="keys">
+    <summary><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-book"/></svg> Key words</summary>
+    <div class="krow" id="keyWords"></div>
+  </details>
+
+  <nav class="rail" id="rail" aria-label="Parts of the game">
+    <button type="button" aria-current="step">1. Where is the sugar?</button>
+    <button type="button">2. Dissolve or not?</button>
+    <button type="button">3. Word pairs</button>
+    <button type="button">4. True or false?</button>
+    <button type="button">5. Your badge</button>
+  </nav>
+
+  <div class="meter" id="meter">
+    <svg class="icon icon-lg needle" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-drop"/></svg>
+    <div class="bar"><div class="fill" id="fill"></div></div>
+    <span class="pts"><span id="cupCount">0</span> points</span>
+  </div>
+
+  <p class="sr-only" id="live" role="status" aria-live="polite"></p>
+
+  <!-- ---------- Round 1: where did the sugar go? ---------- -->
+  <section class="screen on" id="s0" data-s="0" aria-label="Where is the sugar?">
+    <div class="card">
+      <span class="tag"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-think"/></svg> Round 1</span>
+      <h2 tabindex="-1">Where is the sugar?</h2>
+      <p class="lead" data-say="daniel">Sam stirs a spoonful of sugar into a glass of warm water. After a minute, Sam can’t see the sugar any more.</p>
+      <div id="sugarQuiz"></div>
+      <div class="btnrow"><button class="btn deep" type="button" id="go1" data-go="1" disabled>Go to round 2</button></div>
+    </div>
+  </section>
+
+  <!-- ---------- Round 2: soluble or insoluble ---------- -->
+  <section class="screen" id="s1" data-s="1" aria-label="Dissolve or not?">
+    <div class="card">
+      <span class="tag"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-think"/></svg> Round 2</span>
+      <h2 tabindex="-1">Dissolve or not?</h2>
+      <p class="lead" data-say="alice">Think about the cup test. Does each material dissolve in water?</p>
+      <div id="sortBoard"></div>
+      <div class="btnrow"><button class="btn deep" type="button" id="go2" data-go="2" disabled>Go to round 3</button></div>
+    </div>
+  </section>
+
+  <!-- ---------- Round 3: word pairs ---------- -->
+  <section class="screen" id="s2" data-s="2" aria-label="Word pairs">
+    <div class="card">
+      <span class="tag"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-think"/></svg> Round 3</span>
+      <h2 tabindex="-1">Word pairs</h2>
+      <p class="lead" data-say="daniel">Turn over two cards. Find each word and what it means.</p>
+      <div id="memoryBoard"></div>
+      <div class="btnrow"><button class="btn deep" type="button" id="go3" data-go="3" disabled>Go to round 4</button></div>
+    </div>
+  </section>
+
+  <!-- ---------- Round 4: true or false ---------- -->
+  <section class="screen" id="s3" data-s="3" aria-label="True or false">
+    <div class="card">
+      <span class="tag"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-think"/></svg> Round 4</span>
+      <h2 tabindex="-1">True or false?</h2>
+      <p class="lead" data-say="alice">Read each sentence about dissolving. Is it true or false?</p>
+      <div id="tfQuiz"></div>
+      <div class="btnrow"><button class="btn deep" type="button" id="go4" data-go="4" disabled>Get my badge</button></div>
+    </div>
+  </section>
+
+  <!-- ---------- Badge ---------- -->
+  <section class="screen" id="s4" data-s="4" aria-label="Your badge">
+    <div class="card">
+      <span class="tag"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"/></svg> Round 5</span>
+      <h2 tabindex="-1">Your badge</h2>
+      <p class="lead">Show this screen to your teacher before you close it.</p>
+      <div class="badge">
+        <h3>The Cup Test</h3>
+        <p class="big"><span id="finalPts">0</span> / 140</p>
+        <span class="rank" id="rank">Lab helper</span>
+        <p class="note" id="firstTry">First-time answers: 0</p>
+      </div>
+      <div class="summary">
+        <h3>Tricky ones to talk about</h3>
+        <ul id="tricky"></ul>
+        <p class="privacy">This stays on this iPad only, and it disappears when the page closes. Nothing is saved or sent anywhere.</p>
+      </div>
+      <div class="btnrow">
+        <button class="btn ghost" id="again" type="button">Start again</button>
+      </div>
+      <p class="note">Science · Year 3 · Unit 2 Mixing materials · Dissolving</p>
+    </div>
+  </section>
+</div>
+
+<script src="lab.js"></script>
+<script>
+'use strict';
+(function () {
+  /* Lesson 2 of week 12 (Cambridge Primary Science 3, 2.3). Answer key:
+     docs/sessions/2026-11-23-science-unit-2-week-12.md, WB p23 and the cup
+     test (salt dissolves; sand and chalk do not, chalk goes cloudy and settles). */
+  var KEYS = [
+    ['dissolve', 'when a solid breaks into tiny pieces in a liquid and you can’t see it any more'],
+    ['soluble', 'a soluble material dissolves in water'],
+    ['insoluble', 'an insoluble material does not dissolve in water'],
+    ['transparent', 'you can see through it'],
+    ['solution', 'a liquid with something dissolved in it. You can still see through it, but the colour might change']
+  ];
+
+  /* 4 questions x 10 + 8 cards x 5 + 5 pairs x 6 + 6 sentences x 5 = 140 */
+  Lab.init({
+    countId: 'cupCount', total: 140, keys: KEYS,
+    ranks: ['Chief scientist', 'Dissolving expert', 'Lab assistant', 'Lab helper']
+  });
+
+  /* ---------- round 1 ---------- */
+  Lab.quiz(document.getElementById('sugarQuiz'), [
+    { q: 'Where did the sugar go?',
+      a: ['It is still in the water, in pieces too tiny to see', 'It disappeared for ever', 'It floated away into the air'], c: 0,
+      hint: 'Sam didn’t pour anything out. Can sugar vanish from a glass all by itself?',
+      why: 'The sugar dissolved. It broke into pieces too small to see, but it is still in the water.' },
+    { q: 'What is the word for what the sugar did?',
+      a: ['It dissolved', 'It froze', 'It separated'], c: 0,
+      hint: 'Open the key words. Which word means a solid breaks into tiny pieces in a liquid?',
+      why: 'The sugar dissolved in the water. Sugar is soluble.' },
+    { q: 'Can Sam still see through the sugar water?',
+      a: ['Yes, it is transparent', 'No, it is cloudy', 'No, it has gone black'], c: 0,
+      hint: 'Does sugar water look different from plain water? Check the key words for see-through.',
+      why: 'Sugar water is transparent. You can see through it, just like plain water.' },
+    { q: 'Sam stirs sand into water. The sand sinks to the bottom. What does that tell us?',
+      a: ['Sand is insoluble', 'Sand is soluble', 'Sand dissolved'], c: 0,
+      hint: 'Can Sam still see the sand? Did it break into pieces too tiny to see?',
+      why: 'Sand does not dissolve. You can still see it at the bottom, so sand is insoluble.' }
+  ], { pts: 10, voice: 'alice', done: function () { Lab.unlock('go1'); } });
+
+  /* ---------- round 2 ---------- */
+  Lab.drag(document.getElementById('sortBoard'), {
+    prompt: 'Drag each material to the right box. Or tap a material, then tap the box.',
+    layout: 'baskets', pts: 5, voice: 'alice',
+    slots: [
+      { id: 'sol', label: 'Soluble', clue: 'dissolves in water' },
+      { id: 'ins', label: 'Insoluble', clue: 'does not dissolve' }
+    ],
+    items: [
+      { label: 'Salt', art: '🧂', target: 'sol',
+        hint: 'Think of the cup test. After 10 stirs, could you still see the salt?' },
+      { label: 'Sugar', art: '🥄', target: 'sol',
+        hint: 'Remember Sam’s glass. Could Sam see the sugar after stirring?' },
+      { label: 'The colour on a sweet', art: '🍬', target: 'sol',
+        hint: 'Think of the sweet colour demo. Where did the colour go when the water touched it?' },
+      { label: 'Sand', art: '🏖️', target: 'ins',
+        hint: 'Think of the cup test. After stirring, where was the sand?' },
+      { label: 'Chalk', art: '🖍️', target: 'ins',
+        hint: 'In the cup test the water went cloudy and bits sank to the bottom. Could you still see the chalk?' },
+      { label: 'Pebbles', art: '🪨', target: 'ins',
+        hint: 'Pebbles are hard little stones. Would they break into tiny pieces in water?' },
+      { label: 'Rice', art: '🍚', target: 'ins',
+        hint: 'Stir rice in water. Can you still see every grain?' },
+      { label: 'Plastic button', art: '🔘', target: 'ins',
+        hint: 'Think of a button in the bath. Does it break into tiny pieces you can’t see?' }
+    ],
+    noteAs: function (item) { return 'Does ' + item.label.toLowerCase() + ' dissolve?'; },
+    doneMsg: 'All sorted! Salt, sugar and the colour on a sweet dissolve. Sand, chalk, pebbles, rice and the button do not.',
+    done: function () { Lab.unlock('go2'); }
+  });
+
+  /* ---------- round 3 ---------- */
+  Lab.memory(document.getElementById('memoryBoard'), {
+    prompt: 'Find the 5 pairs.',
+    pts: 6, voice: 'daniel',
+    pairs: [
+      { a: { art: '🥄', label: 'dissolve' }, b: { label: 'break into tiny pieces in a liquid' } },
+      { a: { art: '🧂', label: 'soluble' }, b: { label: 'it dissolves in water' } },
+      { a: { art: '🏖️', label: 'insoluble' }, b: { label: 'it does not dissolve in water' } },
+      { a: { art: '🪟', label: 'transparent' }, b: { label: 'you can see through it' } },
+      { a: { art: '🥛', label: 'solution' }, b: { label: 'a liquid with something dissolved in it' } }
+    ],
+    hint: 'Not a pair. Try to remember where those two cards were. Which word goes with that meaning?',
+    doneMsg: 'All 5 pairs! You know the words for dissolving.',
+    done: function () { Lab.unlock('go3'); }
+  });
+
+  /* ---------- round 4 ---------- */
+  var T = 0, F = 1;
+  Lab.quiz(document.getElementById('tfQuiz'), [
+    { q: 'When sugar dissolves, it is still in the water.', a: ['True', 'False'], c: T,
+      hint: 'Think of Sam’s glass. Did anyone take the sugar out?',
+      why: 'Dissolving is not disappearing. The sugar is still there, in tiny pieces.' },
+    { q: 'Sand dissolves in water.', a: ['True', 'False'], c: F,
+      hint: 'Think of the cup test. Where was the sand after stirring?',
+      why: 'Sand sinks to the bottom and you can still see it. Sand is insoluble.' },
+    { q: 'Salt is soluble.', a: ['True', 'False'], c: T,
+      hint: 'In the cup test, could you see the salt after you stirred it?',
+      why: 'Salt dissolves in water, so salt is soluble.' },
+    { q: 'Chalk makes the water cloudy, so chalk is soluble.', a: ['True', 'False'], c: F,
+      hint: 'Cloudy water is not see-through, and bits of chalk sink to the bottom. Did the chalk dissolve?',
+      why: 'Chalk does not dissolve. The water goes cloudy and the bits settle at the bottom, so chalk is insoluble.' },
+    { q: 'Transparent means you can see through it.', a: ['True', 'False'], c: T,
+      hint: 'Think of a clean window. Can you see the playground through it?',
+      why: 'Transparent means see-through, like clean water or a window.' },
+    { q: 'It is fine to taste things in a science lesson.', a: ['True', 'False'], c: F,
+      hint: 'Some materials look like sugar or salt but they are not. What is the rule?',
+      why: 'Never taste anything in a science lesson, even if it looks like sugar or salt.' }
+  ], { pts: 5, voice: 'alice', label: 'Sentence', fixed: true, done: function () { Lab.unlock('go4'); } });
+})();
+</script>
+</body>
+</html>

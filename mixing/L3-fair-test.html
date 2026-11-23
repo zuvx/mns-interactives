@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The Fair Test: Safe dissolving</title>
+<meta name="description" content="Year 3 Science, Unit 2 Mixing materials: working safely, a fair test about dissolving sugar, and reading a results chart. Built for iPads, no network, no data collected.">
+<link rel="stylesheet" href="lab.css">
+</head>
+<body>
+<svg class="sr-only" aria-hidden="true"><defs>
+  <g id="i-book"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2V5z"/><path d="M19 19v2H6"/></g>
+  <g id="i-star"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 9.5l6.1-.9L12 3z"/></g>
+  <g id="i-think"><circle cx="12" cy="12" r="9"/><path d="M12 8v5"/><path d="M12 16h.01"/></g>
+  <g id="i-board"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4"/><path d="M8 20h8"/></g>
+  <g id="i-drop"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></g>
+  <g id="i-chart"><path d="M4 20V4"/><path d="M4 20h16"/><path d="M8 16v-4"/><path d="M12 16V8"/><path d="M16 16v-6"/></g>
+</defs></svg>
+
+<div class="wrap">
+  <header>
+    <div class="grass"></div>
+    <div class="head-body">
+      <span class="head-mark" aria-hidden="true">🌡️</span>
+      <div>
+        <h1>The Fair Test</h1>
+        <p class="sub">Science · Year 3 · The Mixing Lab · Safe dissolving and a fair test</p>
+      </div>
+      <span class="pill">Mixing materials</span>
+    </div>
+  </header>
+
+  <div class="toolbar">
+    <button class="tool" id="boardBtn" type="button" aria-pressed="false">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-board"/></svg> Big screen
+    </button>
+  </div>
+
+  <details class="keys">
+    <summary><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-book"/></svg> Key words</summary>
+    <div class="krow" id="keyWords"></div>
+  </details>
+
+  <nav class="rail" id="rail" aria-label="Parts of the game">
+    <button type="button" aria-current="step">1. Safe or not?</button>
+    <button type="button">2. Make it fair</button>
+    <button type="button">3. Read the chart</button>
+    <button type="button">4. True or false?</button>
+    <button type="button">5. Your badge</button>
+  </nav>
+
+  <div class="meter" id="meter">
+    <svg class="icon icon-lg needle" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-drop"/></svg>
+    <div class="bar"><div class="fill" id="fill"></div></div>
+    <span class="pts"><span id="fairCount">0</span> points</span>
+  </div>
+
+  <p class="sr-only" id="live" role="status" aria-live="polite"></p>
+
+  <!-- ---------- Round 1: safe or not safe ---------- -->
+  <section class="screen on" id="s0" data-s="0" aria-label="Safe or not?">
+    <div class="card">
+      <span class="tag"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-think"/></svg> Round 1</span>
+      <h2 tabindex="-1">Safe or not?</h2>
+      <p class="lead" data-say="alice">Scientists work carefully so that nobody gets hurt. Is each one safe or not safe?</p>
+      <div id="safeBoard"></div>
+      <div class="btnrow"><button class="btn deep" type="button" id="go1" data-go="1" disabled>Go to round 2</button></div>
+    </div>
+  </section>
+
+  <!-- ---------- Round 2: change, measure, keep the same ---------- -->
+  <section class="screen" id="s1" data-s="1" aria-label="Make it fair">
+    <div class="card">
+      <span class="tag"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-think"/></svg> Round 2</span>
+      <h2 tabindex="-1">Make it fair</h2>
+      <p class="lead" data-say="daniel">Maya asks a question. Does warm water dissolve more sugar? She has three cups of water: cold, warm and hot. She adds sugar one teaspoon at a time and stirs.</p>
+      <div id="fairBoard"></div>
+      <div class="btnrow"><button class="btn deep" type="button" id="go2" data-go="2" disabled>Go to round 3</button></div>
+    </div>
+  </section>
+
+  <!-- ---------- Round 3: the results chart ---------- -->
+  <section class="screen" id="s2" data-s="2" aria-label="Read the chart">
+    <div class="card">
+      <span class="tag"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chart"/></svg> Round 3</span>
+      <h2 tabindex="-1">Read the chart</h2>
+      <p class="lead" data-say="alice">Here are Maya’s results. Each bar shows how many teaspoons of sugar dissolved.</p>
+      <!-- The checker reads data-v and the bar heights, so the questions
+           below cannot drift from the picture. 1 teaspoon = 27.5 units. -->
+      <svg class="chart" id="results" viewBox="0 0 520 305" role="img" aria-labelledby="chartTitle">
+        <title id="chartTitle">Bar chart of Maya’s results. Cold water 2 teaspoons, warm water 4 teaspoons, hot water 7 teaspoons.</title>
+        <text x="285" y="20" font-size="19" font-weight="700" text-anchor="middle">Sugar that dissolved</text>
+        <g stroke="#D6E9F5" stroke-width="1.5">
+          <line x1="70" y1="222.5" x2="500" y2="222.5"/><line x1="70" y1="195" x2="500" y2="195"/>
+          <line x1="70" y1="167.5" x2="500" y2="167.5"/><line x1="70" y1="140" x2="500" y2="140"/>
+          <line x1="70" y1="112.5" x2="500" y2="112.5"/><line x1="70" y1="85" x2="500" y2="85"/>
+          <line x1="70" y1="57.5" x2="500" y2="57.5"/><line x1="70" y1="30" x2="500" y2="30"/>
+        </g>
+        <g font-size="15" text-anchor="end">
+          <text x="62" y="255">0</text><text x="62" y="227.5">1</text><text x="62" y="200">2</text>
+          <text x="62" y="172.5">3</text><text x="62" y="145">4</text><text x="62" y="117.5">5</text>
+          <text x="62" y="90">6</text><text x="62" y="62.5">7</text><text x="62" y="35">8</text>
+        </g>
+        <text x="20" y="140" font-size="15" text-anchor="middle" transform="rotate(-90 20 140)">teaspoons of sugar</text>
+        <rect class="bar" data-label="Cold water" data-v="2" x="100" y="195" width="90" height="55" rx="5" fill="#0369A1"/>
+        <rect class="bar" data-label="Warm water" data-v="4" x="240" y="140" width="90" height="110" rx="5" fill="#B45309"/>
+        <rect class="bar" data-label="Hot water" data-v="7" x="380" y="57.5" width="90" height="192.5" rx="5" fill="#B91C1C"/>
+        <line x1="70" y1="250" x2="500" y2="250" stroke="#0F1E2E" stroke-width="2"/>
+        <line x1="70" y1="30" x2="70" y2="250" stroke="#0F1E2E" stroke-width="2"/>
+        <g font-size="15" text-anchor="middle" font-weight="700">
+          <text x="145" y="274">cold water</text><text x="285" y="274">warm water</text><text x="425" y="274">hot water</text>
+        </g>
+      </svg>
+      <div id="chartQuiz"></div>
+      <div class="btnrow"><button class="btn deep" type="button" id="go3" data-go="3" disabled>Go to round 4</button></div>
+    </div>
+  </section>
+
+  <!-- ---------- Round 4: true or false ---------- -->
+  <section class="screen" id="s3" data-s="3" aria-label="True or false">
+    <div class="card">
+      <span class="tag"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-think"/></svg> Round 4</span>
+      <h2 tabindex="-1">True or false?</h2>
+      <p class="lead" data-say="daniel">Read each sentence about Maya’s test. Is it true or false?</p>
+      <div id="tfQuiz"></div>
+      <div class="btnrow"><button class="btn deep" type="button" id="go4" data-go="4" disabled>Get my badge</button></div>
+    </div>
+  </section>
+
+  <!-- ---------- Badge ---------- -->
+  <section class="screen" id="s4" data-s="4" aria-label="Your badge">
+    <div class="card">
+      <span class="tag"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"/></svg> Round 5</span>
+      <h2 tabindex="-1">Your badge</h2>
+      <p class="lead">Show this screen to your teacher before you close it.</p>
+      <div class="badge">
+        <h3>The Fair Test</h3>
+        <p class="big"><span id="finalPts">0</span> / 140</p>
+        <span class="rank" id="rank">Lab helper</span>
+        <p class="note" id="firstTry">First-time answers: 0</p>
+      </div>
+      <div class="summary">
+        <h3>Tricky ones to talk about</h3>
+        <ul id="tricky"></ul>
+        <p class="privacy">This stays on this iPad only, and it disappears when the page closes. Nothing is saved or sent anywhere.</p>
+      </div>
+      <div class="btnrow">
+        <button class="btn ghost" id="again" type="button">Start again</button>
+      </div>
+      <p class="note">Science · Year 3 · Unit 2 Mixing materials · Safe dissolving and a fair test</p>
+    </div>
+  </section>
+</div>
+
+<script src="lab.js"></script>
+<script>
+'use strict';
+(function () {
+  /* Lesson 3 of week 12 (Cambridge Primary Science 3, 2.3). Answer key:
+     docs/sessions/2026-11-23-science-unit-2-week-12.md, WB pp24-26. Maya's
+     numbers are made up here on purpose: they are not the workbook's, so
+     the page never hands over a workbook answer. */
+  var KEYS = [
+    ['fair test', 'a test where you change only one thing'],
+    ['change', 'the one thing that is different in each cup'],
+    ['measure', 'what you count or check to find out what happened'],
+    ['keep the same', 'everything else stays the same in every cup, so the test is fair'],
+    ['safe', 'nobody can get hurt']
+  ];
+
+  /* 8 cards x 5 + 5 cards x 6 + 4 questions x 10 + 6 sentences x 5 = 140 */
+  Lab.init({
+    countId: 'fairCount', total: 140, keys: KEYS,
+    ranks: ['Chief scientist', 'Fair test expert', 'Lab assistant', 'Lab helper']
+  });
+
+  /* ---------- round 1: WB p24 ---------- */
+  Lab.drag(document.getElementById('safeBoard'), {
+    prompt: 'Drag each card to the right box. Or tap a card, then tap the box.',
+    layout: 'baskets', pts: 5, voice: 'alice',
+    slots: [
+      { id: 'ok', label: 'Safe', clue: 'nobody gets hurt' },
+      { id: 'no', label: 'Not safe', clue: 'someone could get hurt' }
+    ],
+    items: [
+      { label: 'Tasting the mixture', art: '👅', target: 'no',
+        hint: 'Would you put something from a science lesson in your mouth? Think about what could happen.' },
+      { label: 'A glass on the edge of the table', art: '🥛', target: 'no',
+        hint: 'Imagine someone bumps the table. What could happen to the glass?' },
+      { label: 'Pouring hot water with no adult', art: '♨️', target: 'no',
+        hint: 'Hot water can burn your skin. Who should help with hot water?' },
+      { label: 'Leaving a spill on the floor', art: '💦', target: 'no',
+        hint: 'Imagine walking across a wet floor. What could happen?' },
+      { label: 'A glass in the middle of the table', art: '🍽️', target: 'ok',
+        hint: 'If someone bumps the table, will this glass fall off?' },
+      { label: 'An adult pours the hot water', art: '🧑‍🏫', target: 'ok',
+        hint: 'Hot water can burn your skin. Who is pouring it here?' },
+      { label: 'Wiping up a spill straight away', art: '🧽', target: 'ok',
+        hint: 'After the wipe, is the floor still wet and slippery?' },
+      { label: 'Stirring slowly and carefully', art: '🥄', target: 'ok',
+        hint: 'Slow stirring keeps the water in the cup. Could anyone get hurt?' }
+    ],
+    noteAs: function (item) { return item.label + ': is it safe?'; },
+    doneMsg: 'All sorted! Never taste, keep glasses away from the edge, wipe up spills, and let an adult pour the hot water.',
+    done: function () { Lab.unlock('go1'); }
+  });
+
+  /* ---------- round 2: WB p26 Q4 d, e, f ---------- */
+  Lab.drag(document.getElementById('fairBoard'), {
+    prompt: 'What does Maya change, what does she measure, and what does she keep the same? Drag each card, or tap it and then tap the box.',
+    layout: 'baskets', pts: 6, voice: 'alice',
+    slots: [
+      { id: 'change', label: 'We change', clue: 'only one thing' },
+      { id: 'measure', label: 'We measure', clue: 'what we count' },
+      { id: 'same', label: 'We keep the same', clue: 'so the test is fair' }
+    ],
+    items: [
+      { label: 'How warm the water is', art: '🌡️', target: 'change',
+        hint: 'Maya’s question is about warm water. Which one thing is different in each cup?' },
+      { label: 'How many teaspoons of sugar dissolve', art: '🥄', target: 'measure',
+        hint: 'This is the number Maya writes down at the end. It shows what happened.' },
+      { label: 'The amount of water', art: '💧', target: 'same',
+        hint: 'If one cup had more water, could more sugar dissolve in it? Would that be fair?' },
+      { label: 'The kind of sugar', art: '🍬', target: 'same',
+        hint: 'If one cup got a different kind of sugar, could Maya tell what made the difference?' },
+      { label: 'The number of stirs', art: '🔄', target: 'same',
+        hint: 'If Maya stirs one cup more than the others, would that be fair?' }
+    ],
+    noteAs: function (item) { return item.label + ': change, measure or keep the same?'; },
+    doneMsg: 'A fair test! Maya changes how warm the water is, measures the teaspoons that dissolve, and keeps everything else the same.',
+    done: function () { Lab.unlock('go2'); }
+  });
+
+  /* ---------- round 3: reading the chart (Maya's own numbers) ---------- */
+  Lab.quiz(document.getElementById('chartQuiz'), [
+    { q: 'How many teaspoons of sugar dissolved in the warm water?',
+      a: ['4', '2', '7'], c: 0,
+      hint: 'Find the warm water bar. Run your finger from the top of the bar across to the numbers.',
+      why: 'The warm water bar reaches 4, so 4 teaspoons dissolved.' },
+    { q: 'Which water dissolved the most sugar?',
+      a: ['Hot water', 'Cold water', 'Warm water'], c: 0,
+      hint: 'Find the tallest bar. Then read the words under it.',
+      why: 'The hot water bar is the tallest. 7 teaspoons dissolved in the hot water.' },
+    { q: 'How many more teaspoons dissolved in the hot water than in the cold water?',
+      a: ['5', '7', '9'], c: 0,
+      hint: 'Read the cold bar and the hot bar. Then take the smaller number away from the bigger number.',
+      why: '7 take away 2 is 5. So 5 more teaspoons dissolved in the hot water.' },
+    { q: 'Does warm water dissolve more sugar than cold water?',
+      a: ['Yes', 'No', 'They dissolve the same'], c: 0,
+      hint: 'Compare the cold water bar and the warm water bar. Which one is taller?',
+      why: 'Yes. The warmer the water, the more sugar dissolved.' }
+  ], { pts: 10, voice: 'alice', done: function () { Lab.unlock('go3'); } });
+
+  /* ---------- round 4 ---------- */
+  var T = 0, F = 1;
+  Lab.quiz(document.getElementById('tfQuiz'), [
+    { q: 'In a fair test, you change only one thing.', a: ['True', 'False'], c: T,
+      hint: 'Maya made one thing different in each cup. Was it one thing or lots of things?',
+      why: 'In a fair test you change one thing and keep everything else the same.' },
+    { q: 'Maya should put more water in the hot cup.', a: ['True', 'False'], c: F,
+      hint: 'If the hot cup has more water, can Maya tell if the heat made the difference?',
+      why: 'Every cup needs the same amount of water, or the test is not fair.' },
+    { q: 'Maya measures how many teaspoons of sugar dissolve.', a: ['True', 'False'], c: T,
+      hint: 'What number did Maya write down for each cup?',
+      why: 'She counts the teaspoons that dissolve. That is what she measures.' },
+    { q: 'You can taste the sugar water to check it.', a: ['True', 'False'], c: F,
+      hint: 'Think about the lab rules from round 1.',
+      why: 'Never taste anything in a science lesson.' },
+    { q: 'An adult should help with hot water.', a: ['True', 'False'], c: T,
+      hint: 'Hot water can burn. Who should pour it?',
+      why: 'An adult pours the hot water so nobody gets burnt.' },
+    { q: 'The hot water dissolved less sugar than the cold water.', a: ['True', 'False'], c: F,
+      hint: 'Look back at the chart. Which bar is taller, cold or hot?',
+      why: 'The hot water bar is the tallest. Hot water dissolved more sugar.' }
+  ], { pts: 5, voice: 'daniel', label: 'Sentence', fixed: true, done: function () { Lab.unlock('go4'); } });
+})();
+</script>
+</body>
+</html>
