@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>My Healthy Day</title>
+<meta name="description" content="Year 3 Citizenship, healthy month: plan a healthy day from breakfast to bedtime, one choice at a time. Built for iPads. No network, no data collected.">
+<style>
+/* ============================================================
+   My Healthy Day: Citizenship, Year 3 (healthy month)
+   The calm iPad part after the Healthy Heroes Game Show.
+   Shell and palette copied from Healthy Habits Quest
+   (design-system/mns-classroom/pages/my-healthy-day.md).
+   NO external requests. No @font-face, no CDN, nothing off-device.
+   ============================================================ */
+:root{
+  --bg:#ECFDF5; --bg-2:#D1F0E2; --paper:#FFFFFF;
+  /* Everything that sits behind white text is 5.3:1 or better (measured). */
+  --leaf:#0F6B4C; --leaf-deep:#0A4A34;
+  --cta:#C2410C; --cta-deep:#8A2E08;
+  --sun:#FFC145;
+  --ink:#0F2A22; --muted:#475569;
+  --ok:#257048; --warn:#B3261E;
+  --mc:var(--leaf);                 /* current mission colour, set per screen */
+  --shadow:0 8px 0 rgba(10,74,52,.13);
+  --tap:56px; --tap-min:48px;
+  --school:'Century Gothic','CenturyGothic','Futura','Avenir Next','URW Gothic',
+           'Questrial','Didact Gothic','Trebuchet MS',system-ui,sans-serif;
+  --scale:1;
+}
+:root[data-board]{--scale:1.45}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;font-size:calc(16px * var(--scale))}
+body{margin:0;font-family:var(--school);font-size:1rem;line-height:1.5;color:var(--ink);
+  background:var(--bg);min-height:100vh;
+  background-image:
+    radial-gradient(circle at 8% 10%, rgba(255,193,69,.22), transparent 28%),
+    radial-gradient(circle at 94% 6%, rgba(234,88,12,.12), transparent 26%),
+    radial-gradient(circle at 50% 100%, rgba(16,185,129,.14), transparent 36%)}
+h1,h2,h3{font-weight:700;margin-top:0}
+.wrap{max-width:1000px;margin:0 auto;padding:1rem 1.125rem 3.75rem}
+:focus-visible{outline:4px solid var(--leaf);outline-offset:3px;border-radius:8px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.icon{width:1em;height:1em;display:inline-block;vertical-align:-.125em;fill:none;stroke:currentColor;
+  stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---- Header ---- */
+header{margin-top:.5rem;border-radius:22px;overflow:hidden;box-shadow:var(--shadow)}
+.stripes{height:1.25rem;display:flex}
+.stripes span{flex:1}
+.head-body{background:var(--leaf);color:#fff;padding:1rem 1.375rem;display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+.head-body .icon{width:3rem;height:3rem;color:var(--sun)}
+.head-body h1{margin:0;font-size:clamp(1.5rem,4.5vw,2.25rem)}
+.head-body .sub{margin:.125rem 0 0;font-weight:700;font-size:.9375rem;opacity:.94}
+.pill{margin-left:auto;background:var(--sun);color:var(--ink);font-weight:700;padding:.5rem .875rem;
+  border-radius:999px;font-size:.875rem;box-shadow:0 3px 0 #C99212}
+.toolbar{display:flex;gap:.75rem;flex-wrap:wrap;margin-top:.75rem;justify-content:flex-end}
+.tool{border:3px solid var(--leaf);background:var(--paper);color:var(--leaf);font-family:inherit;font-weight:700;
+  font-size:.9375rem;cursor:pointer;min-height:var(--tap-min);padding:.5rem 1rem;border-radius:12px;
+  display:inline-flex;align-items:center;gap:.5rem}
+.tool[aria-pressed="true"]{background:var(--leaf);color:#fff}
+
+/* ---- Rail ---- */
+.rail{display:flex;gap:.5rem;margin:1rem 0 .25rem;flex-wrap:wrap}
+.rail button{flex:1 1 0;min-width:128px;min-height:var(--tap-min);border:3px solid transparent;cursor:pointer;
+  font-family:inherit;font-weight:700;font-size:.875rem;padding:.5rem;border-radius:12px;background:var(--bg-2);
+  color:var(--leaf-deep);box-shadow:0 3px 0 rgba(10,74,52,.14);display:flex;align-items:center;justify-content:center;gap:.375rem}
+.rail button[aria-current="step"]{background:var(--leaf);color:#fff;box-shadow:0 3px 0 var(--leaf-deep)}
+.rail button .icon{width:1.4em;height:1.4em}
+.rail button.done::after{content:"\2713";font-size:1.1em}
+.rail button:active{transform:translateY(2px)}
+
+/* ---- Meter ---- */
+.meter{display:flex;align-items:center;gap:.75rem;background:var(--paper);border:3px solid var(--bg-2);
+  border-radius:16px;padding:.625rem .875rem;margin-top:.75rem}
+.meter .icon{width:1.6em;height:1.6em;color:var(--cta)}
+.meter .bar{flex:1;height:1rem;background:var(--bg-2);border-radius:999px;overflow:hidden}
+.meter .fill{height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#B8450F,#1D4ED8,#5B21B6,#0E7490);transition:width .35s ease}
+.meter .pts{font-weight:700;font-size:1.125rem;min-width:5.5rem;text-align:right;color:var(--leaf-deep)}
+.meter.pop{animation:pop .4s ease}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.03)}100%{transform:scale(1)}}
+
+/* ---- Screens ---- */
+.screen{display:none;animation:rise .25s ease}
+.screen.on{display:block}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.card{background:var(--paper);border-radius:20px;padding:1.375rem;box-shadow:var(--shadow);margin-top:.75rem;border-top:0}
+.card h2{margin:0 0 .25rem;font-size:clamp(1.3rem,3.4vw,1.75rem);color:var(--mc);display:flex;align-items:center;gap:.5rem}
+.card h2 .icon{width:1.4em;height:1.4em}
+.card h2:focus{outline:none}
+.lead{font-size:1.0625rem;margin:.2em 0 1em}
+.tag{display:inline-flex;align-items:center;gap:.375rem;background:var(--sun);color:var(--ink);font-weight:700;
+  font-size:.8125rem;padding:.25rem .75rem;border-radius:999px;margin-bottom:.5rem}
+
+/* ---- Question box ---- */
+.ask{border:3px solid var(--bg-2);border-radius:18px;padding:1rem 1.125rem;background:var(--paper)}
+.ask.solved{border-color:var(--ok)}
+.qnum{font-weight:700;color:var(--muted);font-size:.9375rem;margin:0}
+.ask-q{font-size:1.375rem;font-weight:700;margin:.375rem 0 1rem;line-height:1.4}
+.ask-q .thing{display:block;font-size:1.75rem;color:var(--mc);margin-top:.25rem}
+.choices{display:flex;flex-direction:column;gap:.75rem}
+.choices.pair{flex-direction:row}
+.choices.pair .choice{flex:1;justify-content:center;font-size:1.25rem;min-height:72px}
+.choice{text-align:left;border:3px solid var(--bg-2);background:var(--paper);color:var(--ink);font-family:inherit;
+  font-size:1.125rem;font-weight:700;cursor:pointer;min-height:var(--tap);padding:.75rem 1rem;border-radius:14px;
+  box-shadow:0 3px 0 rgba(10,74,52,.12);display:flex;align-items:center;gap:.75rem;transition:background .2s ease,border-color .2s ease}
+.choice .mark{flex:0 0 auto;width:2rem;height:2rem;border-radius:8px;background:var(--bg-2);color:var(--leaf-deep);
+  display:inline-flex;align-items:center;justify-content:center}
+.choice:active{transform:translateY(2px)}
+.choice[data-state="right"]{border-color:var(--ok);background:var(--ok);color:#fff}
+.choice[data-state="right"] .mark{background:#fff;color:var(--ok)}
+.choice[data-state="wrong"]{border-color:var(--warn);background:#FBEAE8}
+.choice[data-state="wrong"] .mark{background:var(--warn);color:#fff}
+.choice.bad{animation:wobble .4s ease}
+.choice:disabled{cursor:default}
+@keyframes wobble{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+.done-steps{margin:0 0 1rem;padding:0;list-style:none;display:flex;flex-direction:column;gap:.375rem}
+.done-steps li{background:#EDF8F1;border:2px solid var(--ok);border-radius:12px;padding:.5rem .75rem;font-weight:700}
+.done-steps li b{color:var(--ok);margin-right:.5rem}
+.ask-fb{margin-top:.875rem;border-radius:14px;padding:.875rem 1rem;font-weight:700;display:none}
+.ask-fb.show{display:block;animation:rise .25s ease}
+.ask-fb.good{background:#EDF8F1;border:3px solid var(--ok);color:var(--ok)}
+.ask-fb.bad{background:#FBEAE8;border:3px solid var(--warn);color:var(--warn)}
+
+/* ---- Buttons ---- */
+.btn{border:none;cursor:pointer;font-family:inherit;font-weight:700;font-size:1.125rem;color:#fff;background:var(--cta);
+  padding:.8125rem 1.625rem;border-radius:14px;min-height:var(--tap);box-shadow:0 4px 0 var(--cta-deep);
+  display:inline-flex;align-items:center;justify-content:center;gap:.5rem}
+.btn:active{transform:translateY(3px)}
+.btn.ghost{background:transparent;color:var(--leaf);box-shadow:none;border:3px solid var(--leaf)}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.btnrow{display:flex;gap:.75rem;flex-wrap:wrap;align-items:center;margin-top:.875rem}
+.mdone{margin-top:1rem;border:3px dashed var(--mc);border-radius:18px;padding:1rem 1.125rem;text-align:center}
+.mdone p{margin:0 0 .5rem;font-size:1.25rem;font-weight:700;color:var(--mc)}
+
+/* ---- Badge and pledge ---- */
+.badge{margin-top:1rem;background:var(--leaf);color:#fff;border-radius:20px;padding:1.25rem;text-align:center}
+.badge h3{margin:0 0 .25rem;font-size:1.5rem;color:#fff}
+.badge .big{font-size:3rem;line-height:1.1;font-weight:700;color:var(--sun);margin:0}
+.badge .rank{display:inline-block;margin-top:.5rem;border:5px double #fff;border-radius:12px;padding:.5rem 1.125rem;font-size:1.1875rem;transform:rotate(-5deg)}
+.badge .mlist{margin:.875rem 0 0;font-size:.9375rem;font-weight:700;color:#fff}
+.pledges{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:.75rem;margin-top:.75rem}
+.pledge{border:3px solid var(--pc);background:var(--paper);color:var(--ink);font-family:inherit;font-weight:700;font-size:1.0625rem;
+  cursor:pointer;min-height:var(--tap);padding:.75rem 1rem;border-radius:14px;text-align:left;display:flex;align-items:center;gap:.75rem;
+  box-shadow:0 3px 0 rgba(10,74,52,.12)}
+.pledge .icon{width:1.75rem;height:1.75rem;flex:0 0 auto;color:var(--pc)}
+.pledge[aria-pressed="true"]{background:#FFF6DD;border-width:5px}
+.promise{margin-top:1rem;border:4px dashed var(--leaf);border-radius:20px;padding:1.25rem;text-align:center}
+.promise p{margin:0}
+.promise .small{font-weight:700;color:var(--muted)}
+.promise .habit{font-size:1.75rem;font-weight:700;color:var(--leaf-deep);line-height:1.25;margin:.25rem 0 .5rem}
+.privacy{font-size:.8125rem;color:var(--muted);margin-top:.75rem;font-weight:700}
+.note{font-size:.8125rem;font-weight:700;color:var(--muted);margin-top:1.125rem}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (max-width:560px){.wrap{padding:.75rem .75rem 3rem}.pill{margin-left:0}.choices.pair{flex-direction:column}}
+/* ---- My day timeline ---- */
+.day{list-style:none;margin:1rem 0 0;padding:0;display:flex;flex-direction:column;gap:.625rem}
+.day li{border:3px solid var(--pc);border-left-width:10px;border-radius:14px;padding:.625rem .875rem;background:var(--paper)}
+.day .when{display:flex;align-items:center;gap:.5rem;font-weight:700;color:var(--pc);font-size:1.0625rem}
+.day .when .icon{width:1.5rem;height:1.5rem}
+.day .what{margin:.25rem 0 0;padding-left:1.25rem;font-weight:700}
+.day .what li{border:0;padding:0;margin:0;background:none;display:list-item;list-style:disc}
+.day .todo{color:var(--muted);font-weight:700;margin:.25rem 0 0}
+</style>
+</head>
+<body>
+<svg class="sr-only" aria-hidden="true"><defs>
+  <g id="i-sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g>
+  <g id="i-book"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/><path d="M8 7h7"/></g>
+  <g id="i-run"><circle cx="14" cy="4" r="2"/><path d="m6 21 3.5-5.5L13 17v4"/><path d="m9.5 15.5 1.5-6.5 4 3 3-1"/><path d="M11 9 7 10l-2 3"/></g>
+  <g id="i-moon"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></g>
+  <g id="i-heart"><path d="M12 20s-7.5-4.6-9-9.5C2 6.7 5.5 4 8.5 5.2 10 5.8 11 7 12 8.2c1-1.2 2-2.4 3.5-3C18.5 4 22 6.7 21 10.5 19.5 15.4 12 20 12 20z"/></g>
+  <g id="i-star"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 9.5l6.1-.9L12 3z"/></g>
+</defs></svg>
+
+<div class="wrap">
+  <header>
+    <div class="stripes" id="stripes" aria-hidden="true"></div>
+    <div class="head-body">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-sun"/></svg>
+      <div>
+        <h1>My Healthy Day</h1>
+        <p class="sub">Citizenship · Year 3 · Healthy month</p>
+      </div>
+      <span class="pill">From breakfast to bedtime</span>
+    </div>
+  </header>
+
+  <nav class="rail" id="rail" aria-label="Parts of the day"></nav>
+
+  <div class="meter" id="meter">
+    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-heart"/></svg>
+    <div class="bar"><div class="fill" id="fill"></div></div>
+    <span class="pts"><span id="dayCount">0</span> points</span>
+  </div>
+
+  <p class="sr-only" id="live" role="status" aria-live="polite"></p>
+
+  <div id="screens"></div>
+
+  <!-- Last screen: the whole day -->
+  <section class="screen" id="sEnd" data-s="4" aria-label="My healthy day">
+    <div class="card">
+      <span class="tag"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"/></svg> My day</span>
+      <h2 tabindex="-1" id="hEnd">My healthy day</h2>
+      <div class="badge">
+        <h3>My Healthy Day</h3>
+        <p class="big"><span id="finalPts">0</span> / <span id="totalPts">0</span></p>
+        <span class="rank" id="rank">Healthy starter</span>
+      </div>
+      <ol class="day" id="day"></ol>
+      <p class="lead" style="margin-top:1.25rem"><b>Show your day to a partner.</b> Which part will you really do tonight?</p>
+      <p class="privacy">This stays on this iPad only, and it disappears when the page closes. Nothing is saved or sent anywhere.</p>
+      <div class="btnrow">
+        <button class="btn ghost" id="again" type="button">Plan another day</button>
+      </div>
+      <p class="note">Citizenship · Year 3 · My Healthy Day</p>
+    </div>
+  </section>
+</div>
+
+<script>
+'use strict';
+(function () {
+  /* ---------- content ----------
+     Checked by check-my-healthy-day.js. a[0] is right; the page shuffles.
+     "show" is how the choice reads on the My day card.
+     Hints teach how to think. They never name the answer. */
+  var PARTS = [
+    { k: 'morning', name: 'Morning', col: '#B8450F', icon: 'i-sun',
+      intro: 'Good morning! A healthy day starts as soon as you wake up.',
+      items: [
+        { q: 'What’s a healthy breakfast?', a: ['Porridge with a banana', 'A bag of sweets', 'Nothing at all'],
+          show: 'Porridge with a banana for breakfast',
+          why: 'Porridge gives you energy for the whole morning, and the banana is one of your 5 a day.',
+          hint: 'Which one has a starchy food and a fruit, to give you energy all morning?' },
+        { q: 'Before you leave home, what do you do?', a: ['Brush my teeth for 2 minutes', 'Go back to bed', 'Play on a tablet'],
+          show: 'Brush my teeth',
+          why: 'Brush in the morning and before bed, for 2 minutes each time.',
+          hint: 'Think about what keeps your teeth clean and strong all day.' }
+      ] },
+    { k: 'school', name: 'At school', col: '#1D4ED8', icon: 'i-book',
+      intro: 'You’re at school. Time to learn, play and eat well.',
+      items: [
+        { q: 'Break time! What snack will you have?', a: ['An apple and some water', 'Crisps and a fizzy drink', 'A chocolate bar'],
+          show: 'An apple and water at break',
+          why: 'Fruit is an every day snack, and water is the best drink.',
+          hint: 'Look for an every day food and the drink with no sugar in it.' },
+        { q: 'You’re in the playground. What will you do?', a: ['Play tag with my friends', 'Sit still the whole time', 'Stay inside on my own'],
+          show: 'Play tag with my friends',
+          why: 'Running and dodging gets your heart beating faster. Playing with friends feels good too.',
+          hint: 'Your body needs about an hour of moving every day. Which one gets you moving?' },
+        { q: 'Lunchtime! Which lunchbox has all the food groups?', a: ['A sandwich, carrot sticks, a yoghurt and water', 'Crisps, a biscuit and juice', 'Just a cake'],
+          show: 'A lunchbox with all the food groups',
+          why: 'Bread for energy, carrots for your 5 a day, yoghurt for your bones and water to drink. That’s everything!',
+          hint: 'Remember Lunchbox Lab. Look for starchy food, fruit or vegetables, dairy and water.' }
+      ] },
+    { k: 'after', name: 'After school', col: '#0E7490', icon: 'i-run',
+      intro: 'School is finished. How will you spend your afternoon?',
+      items: [
+        { q: 'What will you do after school?', a: ['Ride my bike in the park', 'Watch TV for 4 hours', 'Play video games all evening'],
+          show: 'Ride my bike in the park',
+          why: 'Riding a bike makes your legs, heart and lungs stronger.',
+          hint: 'Which one gets your heart beating faster, like in Move It?' },
+        { q: 'You feel worried about something. What can you do?', a: ['Tell an adult I trust', 'Keep it all inside', 'Shout at someone'],
+          show: 'Talk to an adult I trust if I’m worried',
+          why: 'Talking helps. A parent, a teacher or another adult you trust can help you feel better.',
+          hint: 'Who could help you with a big problem? Is it better to keep it in or to share it?' }
+      ] },
+    { k: 'evening', name: 'Evening', col: '#5B21B6', icon: 'i-moon',
+      intro: 'The sun is going down. Time to eat, rest and get ready for bed.',
+      items: [
+        { q: 'Dinner time! Which plate has vegetables on it?', a: ['Chicken, rice and broccoli', 'Chips and ketchup', 'A bowl of ice cream'],
+          show: 'Chicken, rice and broccoli for dinner',
+          why: 'Broccoli is a vegetable, chicken is protein and rice gives you energy. A great plate!',
+          hint: 'Look for something green on the plate.' },
+        { q: 'An hour before bed, what should you do?', a: ['Turn off screens and read a book', 'Watch a scary video', 'Have a big fizzy drink'],
+          show: 'Screens off and a book before bed',
+          why: 'A book helps your brain slow down. Screen light tells your brain it’s still daytime.',
+          hint: 'Your brain needs quiet time before sleep. Which one helps it slow down?' },
+        { q: 'You wake up at 6 o’clock. When should you go to sleep?', a: ['About 8 o’clock at night', 'About midnight', 'About 4 o’clock in the morning'],
+          show: 'Asleep by about 8 o’clock',
+          why: 'From 8 at night to 6 in the morning is 10 hours. That’s about right for your age.',
+          hint: 'Children need about 10 hours of sleep. Count back 10 hours from 6 o’clock.' }
+      ] }
+  ];
+
+  var PER = 10, AFTER_MISS = 5;
+  var TOTAL = PARTS.reduce(function (n, p) { return n + p.items.length * PER; }, 0);
+
+  var $ = function (id) { return document.getElementById(id); };
+  function say(msg) { $('live').textContent = msg; }
+  function shuffle(a) {
+    for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; }
+    return a;
+  }
+  function svg(id) { return '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#' + id + '"/></svg>'; }
+
+  /* ---------- state: memory only, never stored ---------- */
+  var pts, st;   /* st[k] = { i, miss, solved, done, got: [shown choices] } */
+  function reset() {
+    pts = 0; st = {};
+    PARTS.forEach(function (p) { st[p.k] = { i: 0, miss: false, solved: false, done: false, got: [] }; });
+    $('dayCount').textContent = '0'; $('fill').style.width = '0';
+  }
+  function addPts(n) {
+    pts += n;
+    $('dayCount').textContent = pts;
+    $('fill').style.width = Math.round(pts / TOTAL * 100) + '%';
+    var el = $('meter'); el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop');
+  }
+
+  /* ---------- chrome ---------- */
+  PARTS.forEach(function (p) { var s = document.createElement('span'); s.style.background = p.col; $('stripes').appendChild(s); });
+
+  var SCREENS = PARTS.map(function (p) { return 's-' + p.k; }).concat(['sEnd']);
+  PARTS.concat([{ k: 'end', name: 'My day', icon: 'i-star' }]).forEach(function (p, n) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.id = 'rail-' + p.k;
+    b.innerHTML = svg(p.icon) + ' ' + (n + 1) + '. ' + p.name;
+    b.addEventListener('click', function () { show(n); });
+    $('rail').appendChild(b);
+  });
+
+  PARTS.forEach(function (p, n) {
+    var sec = document.createElement('section');
+    sec.className = 'screen'; sec.id = 's-' + p.k; sec.dataset.s = n;
+    sec.setAttribute('aria-label', p.name);
+    sec.style.setProperty('--mc', p.col);
+    sec.innerHTML =
+      '<div class="card">' +
+        '<span class="tag">' + svg(p.icon) + ' Part ' + (n + 1) + ' of ' + PARTS.length + '</span>' +
+        '<h2 tabindex="-1" id="h-' + p.k + '">' + svg(p.icon) + ' ' + p.name + '</h2>' +
+        '<p class="lead">' + p.intro + '</p>' +
+        '<div class="ask" id="ask-' + p.k + '">' +
+          '<p class="qnum" id="qn-' + p.k + '"></p>' +
+          '<p class="ask-q" id="q-' + p.k + '"></p>' +
+          '<div class="choices" id="c-' + p.k + '"></div>' +
+          '<div class="ask-fb" id="fb-' + p.k + '"></div>' +
+        '</div>' +
+        '<div class="btnrow"><button class="btn" id="next-' + p.k + '" type="button" disabled>Next question</button></div>' +
+        '<div class="mdone" id="md-' + p.k + '" hidden><p>' + p.name + ' planned!</p>' +
+          '<button class="btn" id="go-' + p.k + '" type="button">' +
+          (n < PARTS.length - 1 ? 'Next: ' + PARTS[n + 1].name : 'See my healthy day') + '</button></div>' +
+      '</div>';
+    $('screens').appendChild(sec);
+    $('next-' + p.k).addEventListener('click', function () { nextItem(p); });
+    $('go-' + p.k).addEventListener('click', function () { show(n + 1); });
+  });
+
+  function show(n) {
+    SCREENS.forEach(function (id, i) { $(id).classList.toggle('on', i === n); });
+    $('rail').querySelectorAll('button').forEach(function (b, i) {
+      if (i === n) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
+    });
+    if (n === PARTS.length) fillDay();
+    var h = n < PARTS.length ? $('h-' + PARTS[n].k) : $('hEnd');
+    if (h) h.focus();
+  }
+
+  /* ---------- one question at a time ---------- */
+  function feedback(p, good, text) {
+    var fb = $('fb-' + p.k);
+    fb.className = 'ask-fb show ' + (good ? 'good' : 'bad');
+    fb.textContent = text; say(text);
+  }
+
+  function drawItem(p) {
+    var s = st[p.k], it = p.items[s.i];
+    s.miss = false; s.solved = false;
+    $('ask-' + p.k).classList.remove('solved');
+    $('qn-' + p.k).textContent = 'Question ' + (s.i + 1) + ' of ' + p.items.length;
+    var fb = $('fb-' + p.k); fb.className = 'ask-fb'; fb.textContent = '';
+    $('next-' + p.k).disabled = true;
+    $('next-' + p.k).hidden = s.done;
+    $('md-' + p.k).hidden = !s.done;
+    $('q-' + p.k).textContent = it.q;
+    var box = $('c-' + p.k); box.textContent = '';
+    shuffle(it.a.map(function (_, i) { return i; })).forEach(function (src, i) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'choice';
+      b.innerHTML = '<span class="mark">' + 'ABC'.charAt(i) + '</span>';
+      var sp = document.createElement('span'); sp.textContent = it.a[src]; b.appendChild(sp);
+      b.addEventListener('click', function () {
+        if (s.solved || b.getAttribute('data-state') === 'wrong') return;
+        if (src === 0) {
+          s.solved = true;
+          b.setAttribute('data-state', 'right');
+          box.querySelectorAll('button').forEach(function (x) { x.disabled = true; });
+          $('ask-' + p.k).classList.add('solved');
+          addPts(s.miss ? AFTER_MISS : PER);
+          s.got[s.i] = it.show;
+          feedback(p, true, 'Yes! ' + it.why);
+          if (s.i === p.items.length - 1) {
+            s.done = true; $('md-' + p.k).hidden = false; $('next-' + p.k).hidden = true; $('rail-' + p.k).classList.add('done');
+          } else $('next-' + p.k).disabled = false;
+        } else {
+          s.miss = true;
+          b.setAttribute('data-state', 'wrong');
+          b.classList.remove('bad'); void b.offsetWidth; b.classList.add('bad');
+          feedback(p, false, 'Not that one. ' + it.hint);
+        }
+      });
+      box.appendChild(b);
+    });
+  }
+
+  function nextItem(p) {
+    var s = st[p.k];
+    if (s.i < p.items.length - 1) { s.i++; drawItem(p); $('h-' + p.k).focus(); }
+  }
+
+  /* ---------- my day ---------- */
+  function fillDay() {
+    $('finalPts').textContent = pts;
+    $('totalPts').textContent = TOTAL;
+    var share = pts / TOTAL;
+    $('rank').textContent = share >= 0.9 ? 'Healthy hero' : share >= 0.6 ? 'Healthy champion' : share >= 0.3 ? 'Healthy builder' : 'Healthy starter';
+    var day = $('day'); day.textContent = '';
+    PARTS.forEach(function (p) {
+      var li = document.createElement('li'); li.style.setProperty('--pc', p.col);
+      li.innerHTML = '<span class="when">' + svg(p.icon) + ' ' + p.name + '</span>';
+      var got = st[p.k].got.filter(Boolean);
+      if (got.length) {
+        var ul = document.createElement('ul'); ul.className = 'what';
+        got.forEach(function (g) { var x = document.createElement('li'); x.textContent = g; ul.appendChild(x); });
+        li.appendChild(ul);
+      } else {
+        var t = document.createElement('p'); t.className = 'todo'; t.textContent = 'Not planned yet. Tap ' + p.name + ' at the top.';
+        li.appendChild(t);
+      }
+      day.appendChild(li);
+    });
+  }
+
+  $('again').addEventListener('click', function () {
+    reset();
+    PARTS.forEach(function (p) { $('rail-' + p.k).classList.remove('done'); drawItem(p); });
+    show(0);
+  });
+
+  /* ---------- start ---------- */
+  reset();
+  PARTS.forEach(drawItem);
+  show(0);
+})();
+</script>
+</body>
+</html>
