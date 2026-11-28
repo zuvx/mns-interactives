@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Moonlit Library · Room 1: The Story Shelves</title>
+<link rel="stylesheet" href="moonlit.css">
+</head>
+<body data-lesson="u4r1">
+<div class="wrap">
+  <header>
+    <div class="spines"></div>
+    <div class="head-body">
+      <svg class="icon icon-lg head-mark" aria-hidden="true" focusable="false"><use href="#i-owl"></use></svg>
+      <div><h1>The Story Shelves</h1><p class="sub">Room 1 · Fact or fiction, and ABC order</p></div>
+      <div class="pill">Unit 4 · Stage 3 · 3Ri.01 · 3Ri.02 · 3Rv.03</div>
+    </div>
+  </header>
+
+  <div class="toolbar" id="toolbar"></div>
+  <p class="sr-only" id="live" role="status" aria-live="polite"></p>
+
+  <details class="keys">
+    <summary><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-book"></use></svg> Key words: tap to show</summary>
+    <div class="krow">
+      <div class="kcard" data-word="fiction"><div class="ktext"><b>fiction</b><span>A made-up story.</span></div></div>
+      <div class="kcard" data-word="non-fiction"><div class="ktext"><b>non-fiction</b><span>Writing that gives true facts.</span></div></div>
+      <div class="kcard" data-word="title"><div class="ktext"><b>title</b><span>The name of a book.</span></div></div>
+      <div class="kcard" data-word="writer"><div class="ktext"><b>writer</b><span>The person who wrote the book. We also say author.</span></div></div>
+      <div class="kcard" data-word="family name"><div class="ktext"><b>family name</b><span>Your last name. People in your family often share it.</span></div></div>
+      <div class="kcard" data-word="alphabetical order"><div class="ktext"><b>alphabetical order</b><span>In the order of the alphabet: a, b, c, d and so on.</span></div></div>
+    </div>
+  </details>
+
+  <nav class="rail" id="rail" aria-label="Lesson steps"></nav>
+
+  <section class="screen on" data-s="0"><div class="card">
+    <span class="tag"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-moon"></use></svg> Room 1</span>
+    <h2>The story shelves</h2>
+    <p class="lead" data-voice="daniel" data-read="It's night in the library. The doors are locked, but one lamp is still on. A gust of wind has knocked the books off the story shelves! Help Hoot the owl put them back where they belong.">
+      It's night in the library. The doors are locked, but one lamp is still on. A gust of
+      wind has knocked the books off the story shelves! Help <b>Hoot the owl</b> put them back
+      where they belong.</p>
+    <div class="think"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-talk"></use></svg>
+      <div><b>Think.</b> What kind of book do you like best: a story, or a book full of facts?
+      Tell your partner why.</div></div>
+    <div class="btnrow"><button class="btn" type="button" onclick="go(1)">Story or facts?</button></div>
+  </div></section>
+
+  <section class="screen" data-s="1"><div class="card">
+    <span class="tag"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-book"></use></svg> Fact or fiction</span>
+    <h2>Story or true facts?</h2>
+    <p class="lead" data-read="Fiction books tell made-up stories. Non-fiction books give true facts. Read each title. Is it a story, or a book of facts?">
+      <b>Fiction</b> books tell made-up stories. <b>Non-fiction</b> books give true facts.
+      Read each title. Is it a story, or a book of facts?</p>
+    <div id="fnfAsk"></div>
+    <div class="quest"><div class="q">With your group</div>
+      Student's Book page 28, question 1. Which do you like more, fact or fiction books? Give a reason.</div>
+    <div class="btnrow"><button class="btn ghost" type="button" onclick="go(2)">Next: types of story</button></div>
+  </div></section>
+
+  <section class="screen" data-s="2"><div class="card">
+    <span class="tag"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-shelf"></use></svg> Types of story</span>
+    <h2>Which shelf does it belong on?</h2>
+    <p class="lead" data-read="There are lots of types of story. Read the shelf guide. Then read what each book is about, and put it on the right shelf.">
+      There are lots of types of story. Read the shelf guide. Then read what each book is
+      about, and put it on the right shelf.</p>
+    <dl class="guide">
+      <div><dt>fantasy</dt><dd>magic, or a made-up world</dd></div>
+      <div><dt>historical</dt><dd>set a long time ago</dd></div>
+      <div><dt>traditional</dt><dd>an old tale, told again and again</dd></div>
+      <div><dt>realistic</dt><dd>could really happen today</dd></div>
+      <div><dt>comic</dt><dd>silly and funny</dd></div>
+      <div><dt>mystery</dt><dd>a puzzle to solve</dd></div>
+      <div><dt>adventure</dt><dd>an exciting journey</dd></div>
+    </dl>
+    <div id="typeAsk"></div>
+    <div class="btnrow"><button class="btn ghost" type="button" onclick="go(3)">Next: family names</button></div>
+  </div></section>
+
+  <section class="screen" data-s="3"><div class="card">
+    <span class="tag"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-search"></use></svg> ABC order</span>
+    <h2>Family name first</h2>
+    <p class="lead" data-read="In a library, story books are put in order by the writer's family name. On a list, we write the family name first, then a comma, then the first name. Rosa Penwick becomes Penwick, Rosa.">
+      In a library, story books are put in order by the writer's <b>family name</b>. On a list,
+      we write the family name first, then a comma, then the first name.
+      <i>Rosa Penwick</i> becomes <b>Penwick, Rosa</b>.</p>
+    <div id="nameAsk"></div>
+    <div class="quest"><div class="q">In your English book</div>
+      Workbook page 17, question 2.</div>
+    <div class="btnrow"><button class="btn ghost" type="button" onclick="go(4)">Next: the same first letter</button></div>
+  </div></section>
+
+  <section class="screen" data-s="4"><div class="card">
+    <span class="tag"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-search"></use></svg> Second letter</span>
+    <h2>Two names, the same first letter</h2>
+    <p class="lead" data-read="What if two family names start with the same letter? Then check the second letter. Moss comes before Mule, because o comes before u in the alphabet.">
+      What if two family names start with the same letter? Then check the <b>second letter</b>.
+      <i>Moss</i> comes before <i>Mule</i>, because <b>o</b> comes before <b>u</b> in the alphabet.</p>
+    <div id="secondAsk"></div>
+    <div class="btnrow"><button class="btn ghost" type="button" onclick="go(5)">Next: room card</button></div>
+  </div></section>
+
+  <section class="screen" data-s="5"><div class="card">
+    <span class="tag"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-medal"></use></svg> Room card</span>
+    <h2>Light the lamp in Room 1 and earn the Shelf Owl badge</h2>
+    <p class="lead" data-read="Answer these on screen. The last task goes in your English book.">
+      Answer these on screen. The last task goes in your <b>English book</b>.</p>
+    <div id="badgeAsk"></div>
+    <div class="quest"><div class="q">In your English book</div>
+      Pick three writers from the class library. Write their names in alphabetical order,
+      family name first.</div>
+    <div class="mywork" id="mywork"></div>
+    <div class="licence"><h3><svg class="icon icon-lg" aria-hidden="true" focusable="false"><use href="#i-owl"></use></svg> Room 1 · Shelf Owl</h3>
+      <div style="font-weight:700">Stamp this when you can tell fiction from non-fiction and put writers in ABC order.</div>
+      <div><span class="stamp" id="stamp">LAMP LIT</span></div>
+      <div class="btnrow" style="justify-content:center"><button class="btn moon" type="button" id="stampBtn">Light my lamp</button></div>
+    </div>
+    <p class="note">Both rooms finished? The whole library is in <b>charter.html</b>. Teacher: check the
+      book work and the Session summary before you give the badge.</p>
+  </div></section>
+
+  <div class="summary" id="summary" role="region" aria-label="Session summary">
+    <h3>Session summary</h3>
+    <div data-summary-body></div>
+    <p class="privacy">Held in memory only. Nothing is saved and nothing leaves this device. It disappears when the page reloads.</p>
+  </div>
+
+  <p class="note">The Moonlit Library · Stage 3 · Unit 4 A Good Read · Room 1 (3Ri.01, 3Ri.02, 3Rv.03). Works offline. No timers, no leaderboard.</p>
+</div>
+
+<script src="moonlit.js"></script>
+<script>
+(function(){
+  'use strict';
+
+  Station.init([
+    {icon:'moon',   label:'Welcome'},
+    {icon:'book',   label:'Fact or fiction'},
+    {icon:'shelf',  label:'Types of story'},
+    {icon:'search', label:'Family names'},
+    {icon:'search', label:'Second letter'},
+    {icon:'medal',  label:'Room card'}
+  ], {onEnter:function(n){ if(n===5) Station.renderMyWork(); }});
+
+  /* Two-way sorts: each option keeps its own why. */
+  function pair(host, labels, sentence, right, rightWhy, wrongWhy, task){
+    Station.choose(host,{
+      prompt:sentence,
+      options:labels.map(function(l,i){ return {text:l, why: i===right ? rightWhy : wrongWhy}; }),
+      answer:right, task:task
+    });
+  }
+  var FNF=['Fiction','Non-fiction'];
+
+  /* ============ Fact or fiction (invented titles) ============ */
+  var fnf=document.getElementById('fnfAsk');
+  Station.sortInto(fnf,{
+    prompt:'Put each book on its shelf. Drag a title, or tap a title and then a shelf.',
+    targets:[{label:'Fiction', accept:'fiction'},{label:'Non-fiction', accept:'non-fiction'}],
+    items:[
+      {text:'The Dragon Who Lost His Roar', value:'fiction'},
+      {text:'The Secret of the Silver Key', value:'fiction'},
+      {text:'Pirate Pip and the Paper Boat', value:'fiction'},
+      {text:'The Girl Who Could Talk to Cats', value:'fiction'},
+      {text:'All About Volcanoes', value:'non-fiction'},
+      {text:'How Bees Build Their Hives', value:'non-fiction'},
+      {text:'Our Solar System', value:'non-fiction'},
+      {text:'Life in a Rock Pool', value:'non-fiction'}
+    ],
+    nudge:'Ask yourself: is this book telling a made-up story, or true facts?',
+    hint:'Titles that start with How, All About or Life in often belong to books of facts. A character with a name, magic or a secret usually means a story.',
+    praise:'Yes, that shelf fits.', done:'Every book is back on its shelf.',
+    task:'U4R1 Fact or fiction shelves'
+  });
+  pair(fnf, FNF, 'A book called Sharks of the Deep Sea has photos of real sharks and a contents page. What is it?', 1,
+    'Yes. Real photos and a contents page are clues for a book of facts.',
+    'A story has made-up characters and things that happen. Check the clues again: real photos, a contents page.',
+    'U4R1 Sharks book');
+
+  /* ============ Types of fiction (own one-line blurbs) ============ */
+  var types=document.getElementById('typeAsk');
+  Station.sortInto(types,{
+    prompt:'Put each book on the right shelf. Drag it, or tap the book and then the shelf.',
+    targets:[
+      {label:'fantasy', accept:'fantasy', max:1},
+      {label:'historical', accept:'historical', max:1},
+      {label:'traditional', accept:'traditional', max:1},
+      {label:'realistic', accept:'realistic', max:1},
+      {label:'comic', accept:'comic', max:1},
+      {label:'mystery', accept:'mystery', max:1},
+      {label:'adventure', accept:'adventure', max:1}
+    ],
+    items:[
+      {text:'A girl finds a door to a land where the trees can talk.', value:'fantasy'},
+      {text:'A boy lives in a castle a thousand years ago and helps build the walls.', value:'historical'},
+      {text:'An old tale, told for hundreds of years, about a clever fox and a greedy crow.', value:'traditional'},
+      {text:'Two friends fall out at school and try to fix it.', value:'realistic'},
+      {text:'A silly dog keeps eating the family’s socks, and everyone laughs.', value:'comic'},
+      {text:'Someone has taken the class hamster. Follow the clues to find out who.', value:'mystery'},
+      {text:'Three children sail across a stormy sea to find a lost island.', value:'adventure'}
+    ],
+    nudge:'Find the clue word in the book, then check the shelf guide.',
+    hint:'Underline one clue with your finger: magic, long ago, an old tale, school, silly, clues or a journey. Then find the shelf whose meaning has the same idea.',
+    praise:'Yes, that is its shelf.', done:'All seven types are on their shelves.',
+    task:'U4R1 Types of story'
+  });
+  Station.choose(types,{
+    prompt:'Which type of story could really happen today?',
+    options:[
+      {text:'realistic', why:'Yes. A realistic story has things that could happen to you.'},
+      {text:'fantasy', why:'Fantasy has magic or made-up worlds, so it could not really happen.'},
+      {text:'historical', why:'Historical stories are set a long time ago, not today.'}
+    ],
+    answer:0, task:'U4R1 Could happen today'
+  });
+  Station.choose(types,{
+    prompt:'A story has a talking dragon and a magic sword. What type is it?',
+    options:[
+      {text:'mystery', why:'A mystery is a puzzle to solve. Is there a puzzle here, or magic?'},
+      {text:'fantasy', why:'Yes. Magic and talking dragons belong to fantasy.'},
+      {text:'realistic', why:'Realistic stories could really happen. Can dragons talk?'}
+    ],
+    answer:1, task:'U4R1 Dragon and sword'
+  });
+
+  /* ============ Family name first ============ */
+  var names=document.getElementById('nameAsk');
+  Station.choose(names,{
+    prompt:'Ravi Kettle wrote a book. How do we write his name on a library list?',
+    options:[
+      {text:'Kettle, Ravi', why:'Yes. The family name comes first, then a comma, then the first name.'},
+      {text:'Ravi, Kettle', why:'Ravi is his first name. On a library list the family name comes first.'},
+      {text:'Ravi Kettle', why:'That is how we say his name, but a library list puts the family name first.'}
+    ],
+    answer:0, task:'U4R1 Kettle name first'
+  });
+  Station.ask(names,{
+    prompt:'Write Tom Bramble’s name the library way, family name first.',
+    answers:['Bramble, Tom'],
+    nudge:'Which part of his name is his family name?',
+    hint:'Write the family name, then a comma, then the first name.',
+    praise:'Yes. That is how it goes on a library list.',
+    task:'U4R1 Bramble name first'
+  });
+  Station.order(names,{
+    prompt:'Put these writers in alphabetical order by family name. Tap one card, then another, to swap them.',
+    items:[
+      {text:'Sparrow, Mia', pos:4},
+      {text:'Appleby, Jo', pos:1},
+      {text:'Kettle, Ravi', pos:3},
+      {text:'Dunmore, Lee', pos:2}
+    ],
+    nudge:'Say the alphabet and stop at each first letter.',
+    hint:'Look at the first letter of each family name only. Find the one nearest to a, then the next, and keep going.',
+    praise:'Yes, that is alphabetical order.',
+    task:'U4R1 Order by first letter'
+  });
+
+  /* ============ Second letter ============ */
+  var second=document.getElementById('secondAsk');
+  Station.choose(second,{
+    prompt:'Marsh, Leo and Mole, Ann both start with M. Which comes first on the shelf?',
+    options:[
+      {text:'Mole, Ann', why:'Both start with M, so check the second letters. Is o before a in the alphabet?'},
+      {text:'Marsh, Leo', why:'Yes. The second letters are a and o, and a comes first.'}
+    ],
+    answer:1, task:'U4R1 Marsh or Mole'
+  });
+  Station.ask(second,{
+    prompt:'Two family names start with the same letter. Which letter do you check next?',
+    answers:['second','the second','second letter','the second letter','2nd','2nd letter','the 2nd letter','2','two','next','the next one','the next letter'],
+    nudge:'Think about Moss and Mule at the top of this screen.',
+    hint:'Point to the M in Moss. Now move your finger one letter to the right. Which place in the word is that?',
+    praise:'Yes. When the first letters match, the second letter decides.',
+    task:'U4R1 Which letter next'
+  });
+  Station.order(second,{
+    prompt:'All of these start with B. Put them in alphabetical order.',
+    items:[
+      {text:'Brook, Ella', pos:4},
+      {text:'Bird, Kit', pos:2},
+      {text:'Blake, Zara', pos:3},
+      {text:'Bell, Omar', pos:1}
+    ],
+    nudge:'The first letters are all the same. Check the second letter of each name.',
+    hint:'Write the second letters in a row on your whiteboard. Put those letters in alphabet order, then match the names to them.',
+    praise:'Yes. You used the second letter.',
+    task:'U4R1 Order by second letter'
+  });
+  Station.order(second,{
+    prompt:'A mixed shelf. Put these writers in alphabetical order.',
+    items:[
+      {text:'Hill, Ada', pos:5},
+      {text:'Fox, Ben', pos:3},
+      {text:'Cobb, Isla', pos:1},
+      {text:'Hart, Noor', pos:4},
+      {text:'Fern, Zac', pos:2}
+    ],
+    nudge:'Start with the first letters. Two pairs share a first letter.',
+    hint:'Sort by first letter first. Where two names share a first letter, check their second letters to decide.',
+    praise:'Yes. That shelf is in perfect order.',
+    task:'U4R1 Mixed shelf'
+  });
+
+  /* ============ Room card ============ */
+  var badgeHost=document.getElementById('badgeAsk');
+  pair(badgeHost, FNF, 'Planets and Stars: A Space Guide. Fiction or non-fiction?', 1,
+    'Yes. A guide gives true facts about space.',
+    'A story has characters and things that happen. A guide tells you true things.',
+    'U4R1 Card space guide');
+  Station.choose(badgeHost,{
+    prompt:'A tale told for hundreds of years about three goats and a troll under a bridge. What type is it?',
+    options:[
+      {text:'historical', why:'Historical stories are about real times long ago. Are trolls real?'},
+      {text:'realistic', why:'Realistic stories could happen today. Have you met a troll?'},
+      {text:'traditional', why:'Yes. An old tale told again and again is a traditional story.'}
+    ],
+    answer:2, task:'U4R1 Card goats and troll'
+  });
+  Station.choose(badgeHost,{
+    prompt:'Which writer goes first on the shelf?',
+    options:[
+      {text:'Todd, Sam', why:'All three start with T. Check the second letters: which comes first in the alphabet?'},
+      {text:'Tan, Ella', why:'Yes. All three start with T, and a comes before o and y.'},
+      {text:'Tyler, Jo', why:'All three start with T. Check the second letters: which comes first in the alphabet?'}
+    ],
+    answer:1, task:'U4R1 Card first on the shelf'
+  });
+
+})();
+</script>
+</body>
+</html>

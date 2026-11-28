@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Moonlit Library · The Whole Library</title>
+<link rel="stylesheet" href="moonlit.css">
+<style>
+  /* The library: a bookcase with one shelf per week. Each room is a book
+     standing on its shelf; a room the class has earned glows like a lamp. */
+  .case{max-width:46rem;margin:1rem auto 0;background:#5B3A1E;border-radius:14px 14px 6px 6px;
+    padding:.75rem .75rem .25rem;box-shadow:var(--shadow)}
+  .shelf{margin-bottom:.75rem}
+  .shelf h3{margin:0 0 .375rem;color:var(--moon);font-size:1rem;letter-spacing:.3px}
+  .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem;padding-bottom:.625rem;
+    border-bottom:8px solid #3E2713}
+  .room{background:var(--paper);border:4px solid var(--vellum-2);border-radius:8px 14px 14px 8px;
+    border-left-width:12px;overflow:hidden;display:flex;flex-direction:column;
+    transition:border-color .25s var(--ease-out),box-shadow .25s var(--ease-out)}
+  .room .in{padding:.75rem 1rem 1rem;text-align:center;display:flex;flex-direction:column;flex:1}
+  .room .mark{width:3.25rem;height:3.25rem;margin:0 auto .375rem;border-radius:50%;
+    background:var(--paper);border:3px solid var(--vellum-2);color:var(--dusk);
+    display:flex;align-items:center;justify-content:center}
+  .room .mark .icon{width:1.875rem;height:1.875rem}
+  .room h4{margin:.125rem 0;color:var(--night);font-size:1.125rem;font-family:var(--display)}
+  .room .obj{font-size:.8125rem;font-weight:700;color:var(--slate)}
+  .room .can{font-size:.9375rem;margin:.375rem 0 .5rem;flex:1}
+  .room button{border:3px solid var(--night);background:var(--paper);color:var(--night);
+    font-family:var(--display);font-weight:700;font-size:1rem;cursor:pointer;
+    min-height:var(--tap);padding:.5rem 1rem;border-radius:12px;width:100%}
+  .room a{display:inline-flex;align-items:center;justify-content:center;min-height:var(--tap-min);
+    color:var(--night);font-weight:700;margin-top:.25rem}
+  .room .soon{min-height:var(--tap);display:flex;align-items:center;justify-content:center;
+    border:3px dashed var(--vellum-2);border-radius:12px;font-weight:700;color:var(--slate)}
+  .room.later{background:var(--vellum)}
+  .room.later .mark{color:var(--slate)}
+  .room[data-earned="true"]{border-color:var(--moon-deep);box-shadow:0 0 0 4px var(--moon)}
+  .room[data-earned="true"] .mark{border-color:var(--moon-deep);background:var(--moon);color:var(--ink)}
+  .room[data-earned="true"] button{background:var(--lamp);border-color:var(--lamp-deep);color:#fff}
+  @media (max-width:560px){ .row{grid-template-columns:1fr} }
+
+  .full{margin-top:1.25rem;background:var(--night);color:var(--paper);border-radius:18px;
+    padding:1.5rem;text-align:center;opacity:.5;transition:opacity .4s var(--ease-out)}
+  .full.on{opacity:1}
+  .full h2{margin:0 0 .5rem;color:var(--paper);font-size:1.5rem}
+  .full .stamp{opacity:0}
+  .full.on .stamp{opacity:1;animation:thud .4s ease-out}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="spines"></div>
+    <div class="head-body">
+      <svg class="icon icon-lg head-mark" aria-hidden="true" focusable="false"><use href="#i-shelf"></use></svg>
+      <div><h1>The Moonlit Library</h1><p class="sub">Unit 4 · A Good Read · Seven rooms, seven badges</p></div>
+      <div class="pill">Stage 3</div>
+    </div>
+  </header>
+
+  <div class="toolbar" id="toolbar"></div>
+  <p class="sr-only" id="live" role="status" aria-live="polite"></p>
+
+  <div class="card">
+    <h2>Light the library, one room at a time</h2>
+    <p class="lead">Each room is one part of the unit. A room's lamp is lit when the class can
+      <b>explain</b> the idea, not when someone finishes first. Tap a room when the class has earned it.</p>
+
+    <div class="case" id="case"></div>
+
+    <div class="full" id="full">
+      <h2>The whole library is lit</h2>
+      <div style="font-weight:700">Every room has its lamp on.</div>
+      <div><span class="stamp">LIBRARY LIT</span></div>
+    </div>
+
+    <p class="note">Teacher: project this at the start of each week so the class sees the whole unit.
+      Rooms are tapped in class and are <b>not saved</b>. Reloading the page clears them, by design.
+      Record the real badges on the printed room card. Rooms without a link are built later in the unit.</p>
+  </div>
+
+  <p class="note">The Moonlit Library · Collins International Primary English Stage 3 · Unit 4 A Good Read. Works offline. No timers, no leaderboard.</p>
+</div>
+
+<script src="moonlit.js"></script>
+<script>
+(function(){
+  'use strict';
+  Station.init([{icon:'shelf', label:'Library'}]);
+
+  /* file:null = a room still to be built. It shows on the shelf so the class
+     sees the whole unit, but has no button and no link yet. */
+  var SHELVES=[
+    {week:'Week 14 · Unit 4 week 1', rooms:[
+      {n:1, room:'The Story Shelves', badge:'Shelf Owl', mark:'owl', obj:'3Ri.01 · 3Ri.02 · 3Rv.03',
+       can:'Can tell fiction from non-fiction, name types of story and put writers in ABC order.',
+       file:'L1-fact-fiction-and-abc-the-story-shelves.html'},
+      {n:2, room:'The Reading Nook', badge:'Review Lamp', mark:'lamp', obj:'3Ri.12 · 3Ra.03 · 3Ri.06 · 3Wv.07',
+       can:'Can read a cover, predict, find facts in a review and swap a tired word.',
+       file:'L2-covers-and-reviews-the-reading-nook.html'}]},
+    {week:'Week 15 · Review week', rooms:[
+      {n:3, room:'The Lamp Room', badge:'Moon Reader', mark:'moon', obj:'Week 1 review',
+       can:'Can use everything from the first week in a mixed quiz.', file:null, soon:'Coming in Week 15'}]},
+    {week:'Week 16 · Unit 4 week 2', rooms:[
+      {n:4, room:'The Map Room', badge:'Trail Finder', mark:'search', obj:'Reading and sentences',
+       can:'Can predict a story, use a dictionary and join ideas with and, so and because.', file:null, soon:'Coming in January'},
+      {n:5, room:'The Word Workshop', badge:'Word Builder', mark:'puzzle', obj:'Prefixes, suffixes, verbs',
+       can:'Can add prefixes and suffixes, and put verbs in the past and the future.', file:null, soon:'Coming in January'}]},
+    {week:'Week 17 · Unit 4 week 3', rooms:[
+      {n:6, room:'The Story Stage', badge:'Voice Star', mark:'talk', obj:'Reading aloud',
+       can:'Can read aloud with expression and spot characters, setting and speech.', file:null, soon:'Coming in January'},
+      {n:7, room:'The Review Desk', badge:'Review Quill', mark:'quill', obj:'Spelling and reviews',
+       can:'Can spell c, k, ck, g and j words and plan a book review.', file:null, soon:'Coming in January'}]}
+  ];
+  var ROOMS=[].concat.apply([], SHELVES.map(function(s){ return s.rooms; }));
+
+  var host=document.getElementById('case');
+  var earned={};
+  var live=document.getElementById('live');
+  var built=ROOMS.filter(function(t){ return t.file; });
+
+  SHELVES.forEach(function(s){
+    var shelf=document.createElement('div');
+    shelf.className='shelf';
+    shelf.innerHTML='<h3>'+s.week+'</h3><div class="row"></div>';
+    var row=shelf.querySelector('.row');
+    s.rooms.forEach(function(t){
+      var d=document.createElement('div');
+      d.className='room'+(t.file?'':' later');
+      d.setAttribute('data-earned','false');
+      d.innerHTML=
+        '<div class="in">'+
+          '<div class="mark">'+Station.icon(t.mark)+'</div>'+
+          '<div class="obj">Room '+t.n+' · '+t.obj+'</div>'+
+          '<h4>'+t.room+'</h4>'+
+          '<div class="obj">Badge: '+t.badge+'</div>'+
+          '<p class="can">'+t.can+'</p>'+
+          (t.file
+            ? '<button type="button" aria-pressed="false">Lamp not lit yet</button>'+
+              '<a href="'+t.file+'">Go to room '+t.n+'</a>'
+            : '<div class="soon">'+t.soon+'</div>')+
+        '</div>';
+      if(t.file){
+        var btn=d.querySelector('button');
+        btn.setAttribute('aria-label','Light the lamp in room '+t.n+', '+t.room);
+        btn.addEventListener('click',function(){
+          earned[t.n]=!earned[t.n];
+          d.setAttribute('data-earned', String(earned[t.n]));
+          btn.setAttribute('aria-pressed', String(earned[t.n]));
+          btn.textContent = earned[t.n] ? 'Lamp lit' : 'Lamp not lit yet';
+          // The whole-library stamp waits until all seven rooms exist and are lit.
+          var all=built.every(function(r){ return earned[r.n]; }) && built.length===ROOMS.length;
+          document.getElementById('full').classList.toggle('on', all);
+          if(live) live.textContent = all ? 'Every room is lit. The whole library is lit.'
+            : 'Room '+t.n+' '+(earned[t.n]?'lit':'dark again')+'.';
+        });
+      }
+      row.appendChild(d);
+    });
+    host.appendChild(shelf);
+  });
+})();
+</script>
+</body>
+</html>

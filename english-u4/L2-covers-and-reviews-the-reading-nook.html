@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Moonlit Library · Room 2: The Reading Nook</title>
+<link rel="stylesheet" href="moonlit.css">
+</head>
+<body data-lesson="u4r2">
+<div class="wrap">
+  <header>
+    <div class="spines"></div>
+    <div class="head-body">
+      <svg class="icon icon-lg head-mark" aria-hidden="true" focusable="false"><use href="#i-lamp"></use></svg>
+      <div><h1>The Reading Nook</h1><p class="sub">Room 2 · Covers, reviews and stronger words</p></div>
+      <div class="pill">Unit 4 · Stage 3 · 3Ri.12 · 3Ra.03 · 3Ri.06 · 3Wv.07</div>
+    </div>
+  </header>
+
+  <div class="toolbar" id="toolbar"></div>
+  <p class="sr-only" id="live" role="status" aria-live="polite"></p>
+
+  <details class="keys">
+    <summary><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-book"></use></svg> Key words: tap to show</summary>
+    <div class="krow">
+      <div class="kcard" data-word="author"><div class="ktext"><b>author</b><span>The person who wrote the words.</span></div></div>
+      <div class="kcard" data-word="illustrator"><div class="ktext"><b>illustrator</b><span>The person who drew the pictures.</span></div></div>
+      <div class="kcard" data-word="predict"><div class="ktext"><b>predict</b><span>Use clues to guess what will happen.</span></div></div>
+      <div class="kcard" data-word="review"><div class="ktext"><b>review</b><span>Writing that tells you about a book and what someone thinks of it.</span></div></div>
+      <div class="kcard" data-word="plot"><div class="ktext"><b>plot</b><span>What happens in the story.</span></div></div>
+      <div class="kcard" data-word="setting"><div class="ktext"><b>setting</b><span>Where and when the story happens.</span></div></div>
+      <div class="kcard" data-word="opinion"><div class="ktext"><b>opinion</b><span>What someone thinks or feels. Other people may not agree.</span></div></div>
+    </div>
+  </details>
+
+  <nav class="rail" id="rail" aria-label="Lesson steps"></nav>
+
+  <section class="screen on" data-s="0"><div class="card">
+    <span class="tag"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-moon"></use></svg> Room 2</span>
+    <h2>The reading nook</h2>
+    <p class="lead" data-voice="daniel" data-read="Behind the tall shelves there's a cosy reading nook, with cushions and a little lamp. Hoot the owl has left a book cover and a book review on the cushions. Read them carefully to light the lamp.">
+      Behind the tall shelves there's a cosy reading nook, with cushions and a little lamp.
+      Hoot the owl has left a <b>book cover</b> and a <b>book review</b> on the cushions.
+      Read them carefully to light the lamp.</p>
+    <div class="think"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-talk"></use></svg>
+      <div><b>Think.</b> Have you ever picked a book because of its cover? What made you want to read it?</div></div>
+    <div class="btnrow"><button class="btn" type="button" onclick="go(1)">The cover</button></div>
+  </div></section>
+
+  <section class="screen" data-s="1"><div class="card">
+    <span class="tag"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-cover"></use></svg> The cover</span>
+    <h2>What's on a book cover?</h2>
+    <p class="lead" data-read="A book cover tells you a lot before you start reading. It has the title, the author, the illustrator and a picture. Put each label on the right part of this cover.">
+      A book cover tells you a lot before you start reading. It has the <b>title</b>, the
+      <b>author</b>, the <b>illustrator</b> and a <b>picture</b>. Put each label on the right
+      part of this cover.</p>
+    <div id="coverAsk" class="cover-board"></div>
+    <div class="btnrow"><button class="btn ghost" type="button" onclick="go(2)">Next: predict</button></div>
+  </div></section>
+
+  <section class="screen" data-s="2"><div class="card">
+    <span class="tag"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-search"></use></svg> Predict</span>
+    <h2>What will happen?</h2>
+    <p class="lead" data-read="When you predict, you use clues to guess what will happen. The clues are on the cover, and in the blurb. The blurb is the short text on the back of the book.">
+      When you <b>predict</b>, you use clues to guess what will happen. The clues are on the
+      cover and in the <b>blurb</b>, the short text on the back of the book.</p>
+    <div class="passage blurb" data-voice="daniel" data-read="Milo and the Moon Kite. Milo's grandad gives him an old kite with a long silver tail. Only fly it when the Moon is full, says Grandad. But Milo can't wait. One windy night, he runs to the hill with the kite. The silver tail starts to glow, and Milo's feet lift off the grass.">
+      <h3>Milo and the Moon Kite</h3>
+      <p>Milo's grandad gives him an old kite with a long silver tail. &ldquo;Only fly it when
+        the Moon is full,&rdquo; says Grandad.</p>
+      <p>But Milo can't wait. One windy night, he runs to the hill with the kite. The silver
+        tail starts to glow, and Milo's feet lift off the grass&hellip;</p>
+    </div>
+    <div id="predictAsk"></div>
+    <div class="quest"><div class="q">In your English book</div>
+      PCM 7, <i>Judging a book by its cover</i>, on the cover your teacher shows you.
+      Write: <i>I think this book will be about&hellip; because&hellip;</i></div>
+    <div class="btnrow"><button class="btn ghost" type="button" onclick="go(3)">Next: book reviews</button></div>
+  </div></section>
+
+  <section class="screen" data-s="3"><div class="card">
+    <span class="tag"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-book"></use></svg> Reviews</span>
+    <h2>What is a book review for?</h2>
+    <p class="lead" data-read="A book review tells you about a book: the characters, the plot and the setting. It also gives the writer's opinion, what they think of the book. Read Hoot's review.">
+      A book review tells you about a book: the <b>characters</b>, the <b>plot</b> and the
+      <b>setting</b>. It also gives the writer's <b>opinion</b>, what they think of the book.
+      Read Hoot's review.</p>
+    <div class="passage" data-voice="daniel" data-read="The Clock Tower Cat, by Nell Hardy. Reviewed by Hoot the owl. This story is about Pebble, a small grey cat. Pebble lives at the top of an old clock tower in a busy town by the sea. Every night he watches the boats from his window. One night, the big clock stops. If it isn't fixed by morning, the whole town will wake up late! Pebble can't fix it alone, so he asks the town's mice for help. I think this book is brilliant. It's funny and a little bit spooky. Pebble is shy at the start, but he gets braver and braver. If you like animal stories with a puzzle to solve, you'll adore this one.">
+      <h3>The Clock Tower Cat <span class="by">by Nell Hardy</span></h3>
+      <p class="reviewer">Reviewed by Hoot the owl</p>
+      <p>This story is about Pebble, a small grey cat. Pebble lives at the top of an old clock
+        tower in a busy town by the sea. Every night he watches the boats from his window.</p>
+      <p>One night, the big clock stops. If it isn't fixed by morning, the whole town will wake
+        up late! Pebble can't fix it alone, so he asks the town's mice for help.</p>
+      <p>I think this book is brilliant. It's funny and a little bit spooky. Pebble is shy at
+        the start, but he gets braver and braver. If you like animal stories with a puzzle to
+        solve, you'll adore this one.</p>
+    </div>
+    <div id="reviewAsk"></div>
+    <div class="btnrow"><button class="btn ghost" type="button" onclick="go(4)">Next: find it fast</button></div>
+  </div></section>
+
+  <section class="screen" data-s="4"><div class="card">
+    <span class="tag"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-search"></use></svg> Find it fast</span>
+    <h2>Key words help you find answers</h2>
+    <p class="lead" data-read="To find an answer fast, pick the key word in the question. Then hunt for that word in the review.">
+      To find an answer fast, pick the <b>key word</b> in the question. Then hunt for that word
+      in the review.</p>
+    <details class="again" open>
+      <summary>Hoot's review</summary>
+      <div class="passage" data-voice="daniel" data-read="The Clock Tower Cat, by Nell Hardy. Reviewed by Hoot the owl. This story is about Pebble, a small grey cat. Pebble lives at the top of an old clock tower in a busy town by the sea. Every night he watches the boats from his window. One night, the big clock stops. If it isn't fixed by morning, the whole town will wake up late! Pebble can't fix it alone, so he asks the town's mice for help. I think this book is brilliant. It's funny and a little bit spooky. Pebble is shy at the start, but he gets braver and braver. If you like animal stories with a puzzle to solve, you'll adore this one.">
+        <h3>The Clock Tower Cat <span class="by">by Nell Hardy</span></h3>
+        <p class="reviewer">Reviewed by Hoot the owl</p>
+        <p>This story is about Pebble, a small grey cat. Pebble lives at the top of an old clock
+          tower in a busy town by the sea. Every night he watches the boats from his window.</p>
+        <p>One night, the big clock stops. If it isn't fixed by morning, the whole town will wake
+          up late! Pebble can't fix it alone, so he asks the town's mice for help.</p>
+        <p>I think this book is brilliant. It's funny and a little bit spooky. Pebble is shy at
+          the start, but he gets braver and braver. If you like animal stories with a puzzle to
+          solve, you'll adore this one.</p>
+      </div>
+    </details>
+    <div id="findAsk"></div>
+    <div class="quest"><div class="q">In your English book</div>
+      Workbook page 18, then the book chart on Student's Book page 32.</div>
+    <div class="btnrow"><button class="btn ghost" type="button" onclick="go(5)">Next: short forms</button></div>
+  </div></section>
+
+  <section class="screen" data-s="5"><div class="card">
+    <span class="tag"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-pen"></use></svg> Short forms</span>
+    <h2>Two words squashed into one</h2>
+    <p class="lead" data-read="Writers often squash two words into one. The apostrophe shows where letters are missing. Do not becomes don't. The apostrophe takes the place of the letter o.">
+      Writers often squash two words into one. The <b>apostrophe</b> <span class="apos">'</span>
+      shows where letters are missing. <i>do not</i> becomes <b>don't</b>: the apostrophe takes
+      the place of the letter <b>o</b>.</p>
+    <div id="shortAsk"></div>
+    <div class="btnrow"><button class="btn ghost" type="button" onclick="go(6)">Next: stronger words</button></div>
+  </div></section>
+
+  <section class="screen" data-s="6"><div class="card">
+    <span class="tag"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-star"></use></svg> Stronger words</span>
+    <h2>Wake up the tired words</h2>
+    <p class="lead" data-read="Some words get used so much that they sound tired: good, nice, likes, don't like and very big. Swap a tired word for a stronger one, and your writing comes alive.">
+      Some words get used so much that they sound tired: <i>good</i>, <i>nice</i>, <i>likes</i>,
+      <i>don't like</i> and <i>very big</i>. Swap a tired word for a stronger one, and your
+      writing comes alive.</p>
+    <div id="wordAsk"></div>
+    <div class="btnrow"><button class="btn ghost" type="button" onclick="go(7)">Next: room card</button></div>
+  </div></section>
+
+  <section class="screen" data-s="7"><div class="card">
+    <span class="tag"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-medal"></use></svg> Room card</span>
+    <h2>Light the lamp in Room 2 and earn the Review Lamp badge</h2>
+    <p class="lead" data-read="Answer these on screen. The last task goes in your English book.">
+      Answer these on screen. The last task goes in your <b>English book</b>.</p>
+    <div id="badgeAsk"></div>
+    <div class="quest"><div class="q">In your English book</div>
+      Write two sentences about a book you like. Use one stronger word from today.</div>
+    <div class="mywork" id="mywork"></div>
+    <div class="licence"><h3><svg class="icon icon-lg" aria-hidden="true" focusable="false"><use href="#i-lamp"></use></svg> Room 2 · Review Lamp</h3>
+      <div style="font-weight:700">Stamp this when you can read a cover, find facts in a review and swap a tired word.</div>
+      <div><span class="stamp" id="stamp">LAMP LIT</span></div>
+      <div class="btnrow" style="justify-content:center"><button class="btn moon" type="button" id="stampBtn">Light my lamp</button></div>
+    </div>
+    <p class="note">Both rooms finished? The whole library is in <b>charter.html</b>. Teacher: check the
+      book work and the Session summary before you give the badge.</p>
+  </div></section>
+
+  <div class="summary" id="summary" role="region" aria-label="Session summary">
+    <h3>Session summary</h3>
+    <div data-summary-body></div>
+    <p class="privacy">Held in memory only. Nothing is saved and nothing leaves this device. It disappears when the page reloads.</p>
+  </div>
+
+  <p class="note">The Moonlit Library · Stage 3 · Unit 4 A Good Read · Room 2 (3Ri.12, 3Ra.03, 3Ri.06, 3Wv.07). Works offline. No timers, no leaderboard.</p>
+</div>
+
+<script src="moonlit.js"></script>
+<script>
+(function(){
+  'use strict';
+
+  Station.init([
+    {icon:'moon',   label:'Welcome'},
+    {icon:'cover',  label:'The cover'},
+    {icon:'search', label:'Predict'},
+    {icon:'book',   label:'Reviews'},
+    {icon:'search', label:'Find it fast'},
+    {icon:'pen',    label:'Short forms'},
+    {icon:'star',   label:'Stronger words'},
+    {icon:'medal',  label:'Room card'}
+  ], {onEnter:function(n){ if(n===7) Station.renderMyWork(); }});
+
+  var FO=['Fact','Opinion'], FNF=['Fiction','Non-fiction'];
+  function pair(host, labels, sentence, right, rightWhy, wrongWhy, task){
+    Station.choose(host,{
+      prompt:sentence,
+      options:labels.map(function(l,i){ return {text:l, why: i===right ? rightWhy : wrongWhy}; }),
+      answer:right, task:task
+    });
+  }
+
+  /* ============ The cover (an invented book, drawn here) ============ */
+  var KITE='<svg viewBox="0 0 120 80" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+
+    '<path d="M104 10a12 12 0 1 0 6 20 10 10 0 0 1-6-20Z" fill="#F2C14E" stroke="#A87B12"/>'+
+    '<path d="M62 8 74 22 62 40 50 22Z"/><path d="M62 8v32M50 22h24"/>'+
+    '<path d="M62 40c-4 8 4 12 0 20" stroke-dasharray="3 4"/>'+
+    '<path d="M62 40 34 62"/><circle cx="30" cy="58" r="4"/><path d="M30 62v10M30 72l-4 6M30 72l4 6M30 66l4-4"/></svg>';
+  Station.label(document.getElementById('coverAsk'),{
+    prompt:'Label the cover. Drag each label onto the part it names, or tap a label and then the part.',
+    targets:[
+      {label:'Part A', aria:'Part A: the big words at the top, Milo and the Moon Kite', accept:'title', max:1,
+       html:'<span class="cv-title">Milo and the Moon Kite</span>'},
+      {label:'Part B', aria:'Part B: the drawing of a boy and a kite under the Moon', accept:'picture', max:1, html:KITE},
+      {label:'Part C', aria:'Part C: the words by Asha Reed', accept:'author', max:1,
+       html:'<span class="cv-by">by Asha Reed</span>'},
+      {label:'Part D', aria:'Part D: the words pictures by Ben Ortiz', accept:'illustrator', max:1,
+       html:'<span class="cv-by">pictures by Ben Ortiz</span>'}
+    ],
+    items:[
+      {text:'title', value:'title'}, {text:'picture', value:'picture'},
+      {text:'author', value:'author'}, {text:'illustrator', value:'illustrator'}
+    ],
+    nudge:'Read the words on each part. What job does that part do?',
+    hint:'The name of the book is the biggest writing. The word by tells you who wrote it. Pictures by tells you who drew it.',
+    praise:'Yes, that label fits.', done:'Every part of the cover is labelled.',
+    task:'U4R2 Label the cover'
+  });
+  Station.choose(document.getElementById('coverAsk'),{
+    prompt:'What does an illustrator do?',
+    options:[
+      {text:'Writes the words', why:'That is the author’s job.'},
+      {text:'Draws the pictures', why:'Yes. The illustrator drew the pictures, so their name goes on the cover too.'},
+      {text:'Sells the book', why:'A bookshop sells books. The illustrator’s name is on the cover for another reason.'}
+    ],
+    answer:1, task:'U4R2 Illustrator job'
+  });
+
+  /* ============ Predict ============ */
+  var pr=document.getElementById('predictAsk');
+  Station.choose(pr,{
+    prompt:'Which is the best prediction? Use the clues.',
+    options:[
+      {text:'Milo will stay at home and tidy his bedroom.', why:'The blurb says he runs to the hill. A good prediction fits the clues.'},
+      {text:'Milo will fly up into the night sky with the kite.', why:'Yes. The glowing tail and Milo’s feet lifting off the grass are strong clues.'},
+      {text:'Milo will find a dinosaur at school.', why:'Nothing on the cover or in the blurb is about a dinosaur. Use the clues.'}
+    ],
+    answer:1, task:'U4R2 Best prediction'
+  });
+  Station.choose(pr,{
+    prompt:'Which clue in the blurb tells you something magic might happen?',
+    options:[
+      {text:'Milo’s grandad gives him a kite.', why:'Grandads give presents in real life too. Which clue could only happen by magic?'},
+      {text:'It’s a windy night.', why:'Windy nights are real. Find something that couldn’t really happen.'},
+      {text:'The silver tail starts to glow.', why:'Yes. A kite tail that glows is a clue that magic is coming.'}
+    ],
+    answer:2, task:'U4R2 Magic clue'
+  });
+  pair(pr, FNF, 'Is Milo and the Moon Kite fiction or non-fiction?', 0,
+    'Yes. A kite can’t really lift a boy up to the Moon, so it’s a made-up story.',
+    'A book of facts tells true things. Can a kite really lift a boy off the grass?',
+    'U4R2 Milo fiction');
+
+  /* ============ What a review is for ============ */
+  var rv=document.getElementById('reviewAsk');
+  Station.sortInto(rv,{
+    prompt:'Which part of a review is each one? Drag it into a basket, or tap it and then a basket.',
+    targets:[{label:'Characters', accept:'character'},{label:'Plot', accept:'plot'},
+             {label:'Setting', accept:'setting'},{label:'Opinion', accept:'opinion'}],
+    items:[
+      {text:'Pebble, a small grey cat', value:'character'},
+      {text:'the town’s mice', value:'character'},
+      {text:'the big clock stops', value:'plot'},
+      {text:'Pebble can’t fix it alone', value:'plot'},
+      {text:'an old clock tower', value:'setting'},
+      {text:'a busy town by the sea', value:'setting'},
+      {text:'I think this book is brilliant.', value:'opinion'},
+      {text:'you’ll adore this one', value:'opinion'}
+    ],
+    nudge:'Ask yourself: is it who, what happens, where, or what the writer thinks?',
+    hint:'Who is it about? That goes with the characters. What happens? That is the plot. Where is it? That is the setting. Words like I think show what someone feels.',
+    praise:'Yes.', done:'All sorted. A review covers characters, plot, setting and an opinion.',
+    task:'U4R2 Review parts'
+  });
+  Station.choose(rv,{
+    prompt:'Why do people write book reviews?',
+    options:[
+      {text:'To teach spelling rules', why:'Spelling rules are in your Word book. A review is about one book.'},
+      {text:'To tell you how the story ends', why:'A good review keeps the ending secret, so you want to find out.'},
+      {text:'To help others choose a book', why:'Yes. It tells you about the book and what the writer thinks, so you can decide.'}
+    ],
+    answer:2, task:'U4R2 Why reviews'
+  });
+
+  /* ============ Find it fast: answers come from the review ============ */
+  var fd=document.getElementById('findAsk');
+  Station.ask(fd,{
+    prompt:'Who wrote The Clock Tower Cat?', fromText:true,
+    answers:['Nell Hardy','Hardy'],
+    nudge:'The key word is wrote. Find the title first.',
+    hint:'After a title, the little word by tells you who wrote it. Read the name straight after the title.',
+    praise:'Yes. You found it next to the title.',
+    task:'U4R2 Who wrote it'
+  });
+  Station.ask(fd,{
+    prompt:'What is the cat’s name?', fromText:true,
+    answers:['Pebble'],
+    nudge:'The key word is cat. Find it near the start of the review.',
+    hint:'Find the words a small grey cat. The name comes just before them.',
+    praise:'Yes.',
+    task:'U4R2 Cat name'
+  });
+  Station.ask(fd,{
+    prompt:'Where does Pebble live? Write the place.', fromText:true,
+    answers:['an old clock tower','clock tower','a clock tower','the clock tower','in a clock tower','in an old clock tower','old clock tower','tower','at the top of an old clock tower'],
+    accept:function(v){ return /tower/.test(Station.norm(v)); },
+    nudge:'The key word is live. Find lives in the review.',
+    hint:'Read the sentence with lives in it. The place comes after the words at the top of.',
+    praise:'Yes. You found the key word and read on.',
+    task:'U4R2 Where Pebble lives'
+  });
+  Station.choose(fd,{
+    prompt:'Who does Pebble ask for help?',
+    options:[
+      {text:'The boats', why:'Pebble watches the boats. Find the word help and read that sentence.'},
+      {text:'The town’s mice', why:'Yes. The key word help led you to the right sentence.'},
+      {text:'His grandad', why:'There’s a grandad in the other book. Find the word help in this review.'}
+    ],
+    answer:1, task:'U4R2 Asks for help'
+  });
+  pair(fd, FO, 'Fact or opinion? "It’s funny and a little bit spooky."', 1,
+    'Yes. That is what Hoot thinks. Someone else might not find it funny.',
+    'Could everyone check that and agree? Someone else might not find it funny.',
+    'U4R2 Funny and spooky');
+
+  /* ============ Short forms ============ */
+  var sh=document.getElementById('shortAsk');
+  Station.highlight(sh,{
+    prompt:'Tap every short form, the words with an apostrophe.',
+    pens:[{id:'short', label:'short form'}],
+    sentences:[
+      'Hoot [can\'t:short] reach the top shelf.',
+      'This book [isn\'t:short] on the right shelf.',
+      'The mice [don\'t:short] like the dark.'
+    ],
+    nudge:'Find a word with an apostrophe in it.',
+    blank:'That word has no apostrophe. Keep hunting.',
+    hint:'An apostrophe looks like a little flying comma. Run your finger along each line until you meet one.',
+    praise:'Yes, that is a short form.', done:'All three short forms found.',
+    task:'U4R2 Find short forms'
+  });
+  Station.choose(sh,{
+    prompt:'can\'t is short for...',
+    options:[
+      {text:'can it', why:'can it has no not in it. A short form with n\'t always hides a not.'},
+      {text:'cannot', why:'Yes. The apostrophe takes the place of the missing n and o.'},
+      {text:'could not', why:'could not becomes couldn\'t. Check the first word: can or could?'}
+    ],
+    answer:1, task:'U4R2 cant means'
+  });
+  Station.choose(sh,{
+    prompt:'isn\'t is short for...',
+    options:[
+      {text:'it is', why:'it is becomes it\'s. A short form with n\'t always hides a not.'},
+      {text:'I am not', why:'I am not becomes I\'m not. Which word starts isn\'t?'},
+      {text:'is not', why:'Yes. The apostrophe takes the place of the o.'}
+    ],
+    answer:2, task:'U4R2 isnt means'
+  });
+  Station.ask(sh,{
+    prompt:'Write is not as one short word.',
+    answers:['isn\'t'],
+    accept:function(v){ return /^isn['’]t[.!]?$/i.test(String(v).trim()); },
+    nudge:'Squash the two words together, leave out one letter, and don\'t forget the apostrophe.',
+    hint:'Write is and not side by side. Take out the o and put an apostrophe where it was.',
+    praise:'Yes, with the apostrophe in the right place.',
+    task:'U4R2 Write isnt'
+  });
+  Station.ask(sh,{
+    prompt:'Write cannot as a short form.',
+    answers:['can\'t'],
+    accept:function(v){ return /^can['’]t[.!]?$/i.test(String(v).trim()); },
+    nudge:'Remember the apostrophe where letters are missing.',
+    hint:'Write cannot. Take out the n and the o in the middle, and put an apostrophe in their place.',
+    praise:'Yes, with the apostrophe in the right place.',
+    task:'U4R2 Write cant'
+  });
+
+  /* ============ Stronger words ============ */
+  var wd=document.getElementById('wordAsk');
+  Station.memory(wd,{
+    prompt:'Find the pairs. Match each tired word with a stronger word that means the same, only more.',
+    kind:'stronger',
+    pairs:[['good','brilliant'],['nice','delightful'],['likes','adores'],['very big','enormous'],['don\'t like','can\'t stand']],
+    nudge:'Those two don\'t match. Find a tired word and a stronger word that mean the same thing.',
+    hint:'Remember where each card was. Turn over a tired word first, then hunt for the strong word that means the same, only more.',
+    praise:'A pair!', done:'All five pairs found. Your writing will sparkle.',
+    task:'U4R2 Stronger word pairs'
+  });
+  Station.choose(wd,{
+    prompt:'Pick a stronger word for nice: "We had a nice time at the library."',
+    options:[
+      {text:'okay', why:'okay means not bad and not great. That’s weaker than nice.'},
+      {text:'quiet', why:'quiet tells us how loud it was, not how good the time was.'},
+      {text:'wonderful', why:'Yes. wonderful says the time was really, really good.'}
+    ],
+    answer:2, task:'U4R2 Stronger nice'
+  });
+  Station.choose(wd,{
+    prompt:'Which sentence has a stronger word for likes?',
+    options:[
+      {text:'Amir adores comic books.', why:'Yes. adores means he likes them a lot.'},
+      {text:'Amir likes comic books.', why:'That still uses the tired word.'},
+      {text:'Amir reads comic books.', why:'reads tells us what he does, not how much he likes them.'}
+    ],
+    answer:0, task:'U4R2 Stronger likes'
+  });
+  Station.ask(wd,{
+    prompt:'Write a stronger word for very big.',
+    answers:['enormous','huge','gigantic','giant','massive','colossal','vast','immense','tremendous','mighty','ginormous','humongous','mammoth','monstrous','towering'],
+    nudge:'Think of a word that means really, really big.',
+    hint:'Think of the biggest animal you know. Which describing word fits it?',
+    praise:'Yes, that is much stronger.',
+    task:'U4R2 Stronger very big'
+  });
+
+  /* ============ Room card ============ */
+  var badgeHost=document.getElementById('badgeAsk');
+  Station.choose(badgeHost,{
+    prompt:'Which part of a cover tells you who drew the pictures?',
+    options:[
+      {text:'The title', why:'The title is the name of the book.'},
+      {text:'The blurb', why:'The blurb is on the back and tells you a little about the story.'},
+      {text:'The illustrator’s name', why:'Yes. The illustrator drew the pictures.'}
+    ],
+    answer:2, task:'U4R2 Card who drew it'
+  });
+  Station.choose(badgeHost,{
+    prompt:'A book review tells you about the characters, the plot, the setting and...',
+    options:[
+      {text:'what the writer thinks of the book', why:'Yes. The opinion helps you decide.'},
+      {text:'how much the book costs', why:'Price tags are in shops. A review talks about the story.'},
+      {text:'how many pages it has', why:'You can count pages yourself. A review talks about the story.'}
+    ],
+    answer:0, task:'U4R2 Card review parts'
+  });
+  Station.choose(badgeHost,{
+    prompt:'Pick the right short form: "Hoot ___ find her glasses."',
+    options:[
+      {text:'cant', why:'That one has no apostrophe. Where are letters missing?'},
+      {text:'can\'t', why:'Yes. The apostrophe sits where the n and o were.'},
+      {text:'ca\'nt', why:'The apostrophe is in the wrong place. It goes where the missing letters were.'}
+    ],
+    answer:1, task:'U4R2 Card short form'
+  });
+
+})();
+</script>
+</body>
+</html>
