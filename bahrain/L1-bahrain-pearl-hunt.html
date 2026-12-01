@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pearl Hunt: Bahrain</title>
+<meta name="description" content="Year 3 Citizenship, Bahrain month: a trivia game for groups of 3, 4 or 5 sharing one iPad. Spin the wheel, answer, and collect six pearls. No network, no data collected.">
+<style>
+/* ============================================================
+   Pearl Hunt: Citizenship, Year 3 (Bahrain month)
+   One iPad per group, passed round the table.
+   Shell from Healthy Heroes Game Show; palette and rules in
+   design-system/mns-classroom/pages/pearl-hunt.md.
+   NO external requests. No @font-face, no CDN, nothing off-device.
+   ============================================================ */
+:root{
+  --bg:#FBF6EC; --bg-2:#EFE3CC; --paper:#FFFFFF;
+  --sea:#0B4F6C; --sea-deep:#06354A;
+  --red:#B3261E; --red-deep:#8A1C14;
+  --sun:#F2C14E;
+  --ink:#1F2937; --muted:#57534E;
+  --ok:#257048; --warn:#B3261E;
+  --mc:var(--sea);
+  --shadow:0 8px 0 rgba(6,53,74,.12);
+  --tap:56px; --tap-min:48px;
+  --school:'Century Gothic','CenturyGothic','Futura','Avenir Next','URW Gothic',
+           'Questrial','Didact Gothic','Trebuchet MS',system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;font-size:17px}
+body{margin:0;font-family:var(--school);font-size:1rem;line-height:1.5;color:var(--ink);
+  background:var(--bg);min-height:100vh;
+  background-image:
+    radial-gradient(circle at 8% 10%, rgba(242,193,78,.22), transparent 28%),
+    radial-gradient(circle at 94% 6%, rgba(179,38,30,.10), transparent 26%),
+    radial-gradient(circle at 50% 100%, rgba(11,79,108,.12), transparent 36%)}
+h1,h2,h3{font-weight:700;margin-top:0}
+.wrap{max-width:1240px;margin:0 auto;padding:1rem 1.125rem 3rem}
+:focus-visible{outline:4px solid var(--sea);outline-offset:3px;border-radius:8px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.icon{width:1em;height:1em;display:inline-block;vertical-align:-.125em;fill:none;stroke:currentColor;
+  stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---- Header ---- */
+header{border-radius:22px;overflow:hidden;box-shadow:var(--shadow)}
+.head-body{background:var(--red);color:#fff;padding:.875rem 1.375rem;display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+.flag{width:4.5rem;height:2.7rem;border-radius:6px;box-shadow:0 0 0 3px #fff;flex:0 0 auto}
+.head-body h1{margin:0;font-size:clamp(1.5rem,4vw,2.25rem)}
+.head-body .sub{margin:0;font-weight:700;font-size:.9375rem;opacity:.94}
+.pill{margin-left:auto;background:var(--sun);color:var(--ink);font-weight:700;padding:.5rem .875rem;
+  border-radius:999px;font-size:.9375rem;box-shadow:0 3px 0 #B8901F}
+
+/* ---- Rail ---- */
+.rail{display:flex;gap:.5rem;margin:.875rem 0 .25rem;flex-wrap:wrap}
+.rail button{flex:1 1 0;min-width:140px;min-height:var(--tap-min);border:3px solid transparent;cursor:pointer;
+  font-family:inherit;font-weight:700;font-size:.9375rem;padding:.5rem;border-radius:12px;background:var(--bg-2);
+  color:var(--sea-deep);box-shadow:0 3px 0 rgba(6,53,74,.14);display:flex;align-items:center;justify-content:center;gap:.375rem}
+.rail button[aria-current="step"]{background:var(--sea);color:#fff;box-shadow:0 3px 0 var(--sea-deep)}
+.rail button .icon{width:1.4em;height:1.4em}
+.rail button:active{transform:translateY(2px)}
+
+/* ---- Screens and cards ---- */
+.screen{display:none;animation:rise .25s ease}
+.screen.on{display:block}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.card{background:var(--paper);border-radius:20px;padding:1.375rem;box-shadow:var(--shadow);margin-top:.75rem}
+.card h2{margin:0 0 .25rem;font-size:clamp(1.3rem,3.2vw,1.75rem);color:var(--mc);display:flex;align-items:center;gap:.5rem}
+.card h2 .icon{width:1.4em;height:1.4em}
+.card h2:focus{outline:none}
+.lead{font-size:1.125rem;margin:.2em 0 1em}
+.big-line{font-size:clamp(1.4rem,3.4vw,2rem);font-weight:700;line-height:1.3;margin:.25rem 0 1rem}
+.tag{display:inline-flex;align-items:center;gap:.375rem;background:var(--sun);color:var(--ink);font-weight:700;
+  font-size:.875rem;padding:.25rem .75rem;border-radius:999px;margin-bottom:.5rem}
+.rules{margin:0 0 1rem;padding-left:1.25rem;font-size:1.0625rem}
+.rules li{margin-bottom:.375rem}
+
+/* ---- Buttons ---- */
+.btn{border:none;cursor:pointer;font-family:inherit;font-weight:700;font-size:1.125rem;color:#fff;background:var(--sea);
+  padding:.8125rem 1.625rem;border-radius:14px;min-height:var(--tap);box-shadow:0 4px 0 var(--sea-deep);
+  display:inline-flex;align-items:center;justify-content:center;gap:.5rem}
+.btn:active{transform:translateY(3px)}
+.btn.ghost{background:var(--paper);color:var(--sea);box-shadow:none;border:3px solid var(--sea)}
+.btn.go{background:var(--ok);box-shadow:0 4px 0 #18492F}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.btnrow{display:flex;gap:.75rem;flex-wrap:wrap;align-items:center;margin-top:1rem}
+.tool{border:3px solid var(--sea);background:var(--paper);color:var(--sea);font-family:inherit;font-weight:700;
+  font-size:1.5rem;cursor:pointer;min-height:64px;min-width:88px;padding:.5rem 1rem;border-radius:14px}
+.tool small{display:block;font-size:.8125rem}
+.tool[aria-pressed="true"]{background:var(--sea);color:#fff}
+
+/* ---- Players ---- */
+.players{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:.625rem;margin-top:.75rem}
+.player{border:4px solid var(--bg-2);border-radius:16px;background:var(--paper);padding:.625rem .625rem .5rem;text-align:center;position:relative}
+.player .pn{font-weight:700;font-size:1.0625rem;color:var(--sea-deep)}
+.player .pn b{display:inline-flex;align-items:center;justify-content:center;width:1.75rem;height:1.75rem;border-radius:50%;
+  background:var(--sea);color:#fff;font-size:.9375rem;margin-right:.25rem}
+.pearls{display:flex;justify-content:center;gap:.3rem;margin-top:.375rem}
+.pearls i{width:1.125rem;height:1.125rem;border-radius:50%;border:2px dashed #B9AE98;display:block}
+.pearls i.got{border:2px solid var(--pc);background:radial-gradient(circle at 35% 30%,#fff 0 18%,var(--pc) 60%)}
+.player.now{background:#FFF7E0;border-color:var(--sun);box-shadow:0 0 0 3px var(--sun)}
+.player .turn{position:absolute;top:-.8rem;left:50%;transform:translateX(-50%);background:var(--sun);color:var(--ink);
+  font-size:.75rem;font-weight:700;padding:.125rem .625rem;border-radius:999px;white-space:nowrap}
+.player.pop .pearls{animation:pop .45s ease}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.25)}100%{transform:scale(1)}}
+
+/* ---- Wheel ---- */
+.stage{display:grid;grid-template-columns:minmax(260px,5fr) 7fr;gap:1rem;align-items:start;margin-top:1rem}
+.wheel-box{display:flex;flex-direction:column;align-items:center;gap:1rem}
+.wheel-wrap{position:relative;width:300px;height:300px}
+.pointer{position:absolute;top:-6px;left:50%;transform:translateX(-50%);width:0;height:0;z-index:2;
+  border-left:18px solid transparent;border-right:18px solid transparent;border-top:34px solid var(--ink)}
+.wheel{width:100%;height:100%;border-radius:50%;border:8px solid var(--paper);box-shadow:var(--shadow),0 0 0 4px var(--bg-2);
+  position:relative;transition:transform 2.6s cubic-bezier(.17,.67,.22,1)}
+.seg{position:absolute;left:50%;top:50%;width:0;height:0}
+.seg span{position:absolute;left:-42px;width:84px;top:-124px;height:64px;text-align:center;color:#fff;
+  font-weight:700;font-size:15px;line-height:1.1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.seg .icon{width:26px;height:26px}
+.hub{position:absolute;left:50%;top:50%;width:22%;height:22%;transform:translate(-50%,-50%);border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#fff 0 20%,#E8E2D6 70%);box-shadow:0 0 0 4px var(--bg-2)}
+#spin{font-size:1.375rem;padding:.875rem 2.5rem}
+
+/* ---- Game card ---- */
+.gcard{border:4px dashed var(--bg-2);border-radius:20px;padding:1.25rem;min-height:320px;background:var(--paper)}
+.gcard.live{border-style:solid;border-color:var(--mc)}
+.gcard .empty{color:var(--muted);font-weight:700;font-size:1.25rem;text-align:center;margin-top:4rem}
+.ctitle{display:flex;align-items:center;gap:.5rem;font-size:1.5rem;font-weight:700;color:var(--mc);margin:0 0 .25rem}
+.ctitle .icon{width:1.4em;height:1.4em}
+.who{font-weight:700;color:var(--muted);margin:0 0 .75rem}
+.pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.625rem;margin-top:.5rem}
+.pick button{border:none;cursor:pointer;font-family:inherit;font-weight:700;font-size:1.0625rem;color:#fff;background:var(--cc);
+  min-height:var(--tap);border-radius:14px;padding:.625rem;display:flex;align-items:center;justify-content:center;gap:.5rem}
+.pick button .icon{width:1.4em;height:1.4em}
+.pass{text-align:center;padding:1rem 0}
+.pass .big-line{color:var(--sea-deep)}
+
+/* ---- Question box (scanner anchors: .ask .ask-q .choices .choice) ---- */
+.ask{border:3px solid var(--bg-2);border-radius:18px;padding:1rem 1.125rem;background:var(--paper)}
+.ask.solved{border-color:var(--ok)}
+.ask-q{font-size:1.4rem;font-weight:700;margin:.25rem 0 1rem;line-height:1.35}
+.choices{display:flex;flex-direction:column;gap:.75rem}
+.choice{text-align:left;border:3px solid var(--bg-2);background:var(--paper);color:var(--ink);font-family:inherit;
+  font-size:1.1875rem;font-weight:700;cursor:pointer;min-height:var(--tap);padding:.75rem 1rem;border-radius:14px;
+  box-shadow:0 3px 0 rgba(6,53,74,.12);display:flex;align-items:center;gap:.75rem;transition:background .2s ease,border-color .2s ease}
+.choice .mark{flex:0 0 auto;width:2.125rem;height:2.125rem;border-radius:8px;background:var(--bg-2);color:var(--sea-deep);
+  display:inline-flex;align-items:center;justify-content:center}
+.choice:active{transform:translateY(2px)}
+.choice[data-state="right"]{border-color:var(--ok);background:var(--ok);color:#fff}
+.choice[data-state="right"] .mark{background:#fff;color:var(--ok)}
+.choice[data-state="wrong"]{border-color:var(--warn);background:#FBEAE8}
+.choice[data-state="wrong"] .mark{background:var(--warn);color:#fff}
+.choice.bad{animation:wobble .4s ease}
+.choice:disabled{cursor:default}
+@keyframes wobble{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+.ask-fb{margin-top:.875rem;border-radius:14px;padding:.875rem 1rem;font-weight:700;font-size:1.0625rem;display:none}
+.ask-fb.show{display:block;animation:rise .25s ease}
+.ask-fb.good{background:#EDF8F1;border:3px solid var(--ok);color:var(--ok)}
+.ask-fb.bad{background:#FBEAE8;border:3px solid var(--warn);color:var(--warn)}
+
+/* ---- Results ---- */
+.podium{list-style:none;padding:0;margin:.75rem 0 0;display:flex;flex-direction:column;gap:.5rem}
+.podium li{display:flex;align-items:center;gap:.75rem;border:4px solid var(--bg-2);border-radius:14px;padding:.5rem .875rem;font-weight:700;font-size:1.125rem;flex-wrap:wrap}
+.podium .place{width:2.5rem;height:2.5rem;border-radius:50%;background:var(--sea);color:#fff;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.podium .pearls{margin:0 0 0 auto}
+.podium li.first{background:#FFF7E0;border-color:var(--sun)}
+.podium .icon{width:1.5em;height:1.5em;color:#B8901F}
+.missed{margin:.5rem 0 0;padding-left:1.25rem}
+.missed li{margin-bottom:.25rem}
+details.teacher{margin-top:1.25rem;border:3px solid var(--bg-2);border-radius:14px;padding:.25rem 1rem}
+details.teacher summary{cursor:pointer;font-weight:700;min-height:var(--tap-min);display:flex;align-items:center;color:var(--sea-deep)}
+details.teacher li{margin-bottom:.375rem}
+.note{font-size:.875rem;font-weight:700;color:var(--muted);margin-top:1rem}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (max-width:820px){.stage{grid-template-columns:1fr}.pill{margin-left:0}}
+@media (max-width:560px){.wrap{padding:.75rem .75rem 3rem}}
+</style>
+</head>
+<body>
+<svg class="sr-only" aria-hidden="true"><defs>
+  <g id="i-pin"><path d="M12 21s-6-5.5-6-11a6 6 0 0 1 12 0c0 5.5-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/></g>
+  <g id="i-flag"><path d="M5 21V4"/><path d="M5 4h13l-3 4 3 4H5"/></g>
+  <g id="i-pearl"><circle cx="12" cy="12" r="7"/><path d="M9.5 10a3 3 0 0 1 2.5-2"/></g>
+  <g id="i-food"><path d="M3 12h18a9 9 0 0 1-18 0z"/><path d="M8 8.5c0-2 2-2 2-4M13 8.5c0-2 2-2 2-4"/></g>
+  <g id="i-leaf"><path d="M5 19c0-9 6-14 15-14 0 9-5 15-14 15"/><path d="M5 19 13 11"/></g>
+  <g id="i-team"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M15 14.5c3 0 6 1.8 6 5.5"/></g>
+  <g id="i-wheel"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4"/></g>
+  <g id="i-crown"><path d="M3 18h18L19.5 7l-4.5 4-3-6-3 6-4.5-4z"/></g>
+</defs></svg>
+
+<div class="wrap">
+  <header>
+    <div class="head-body">
+      <svg class="flag" viewBox="0 0 75 45" aria-hidden="true"><rect width="75" height="45" fill="#CE1126"/>
+        <path fill="#fff" d="M0 0H20L30 4.5 20 9 30 13.5 20 18 30 22.5 20 27 30 31.5 20 36 30 40.5 20 45H0Z"/></svg>
+      <div>
+        <h1>Pearl Hunt: Bahrain</h1>
+        <p class="sub">Citizenship · Year 3 · Bahrain month</p>
+      </div>
+      <span class="pill">Pearls found: <span id="pearlCount">0</span></span>
+    </div>
+  </header>
+
+  <nav class="rail" id="rail" aria-label="Parts of the game">
+    <button type="button" data-go="0"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-team"/></svg> 1. Players</button>
+    <button type="button" data-go="1"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wheel"/></svg> 2. Play</button>
+    <button type="button" data-go="2"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-crown"/></svg> 3. Results</button>
+  </nav>
+
+  <p class="sr-only" id="live" role="status" aria-live="polite"></p>
+
+  <!-- 1. Players -->
+  <section class="screen" id="s0" data-s="0" aria-label="Players">
+    <div class="card">
+      <span class="tag">Get ready</span>
+      <h2 tabindex="-1">How many players in your group?</h2>
+      <div class="btnrow" id="nPlayers" role="group" aria-label="Number of players"></div>
+      <p class="lead" style="margin-top:1rem">Sit in a circle in this order. Each player is a Bahrain animal:</p>
+      <div class="players" id="preview"></div>
+      <p class="big-line" style="margin-top:1.25rem">How to play</p>
+      <ol class="rules">
+        <li>Spin the wheel. It picks a colour.</li>
+        <li>Answer the question by yourself. Everyone else: no telling!</li>
+        <li>Right first time? You win the pearl of that colour.</li>
+        <li>Then pass the iPad to the next player.</li>
+        <li>The first player with all 6 pearls wins!</li>
+      </ol>
+      <div class="btnrow"><button class="btn go" type="button" id="start">Start the hunt!</button></div>
+      <details class="teacher">
+        <summary>Teacher: how to run the hour</summary>
+        <ul>
+          <li><b>0 to 5 min</b> What do we know about Bahrain? Talk partners, then ideas on the board.</li>
+          <li><b>5 to 20 min</b> The slides.</li>
+          <li><b>20 to 50 min</b> Pearl Hunt. Groups of 3, 4 or 5, one iPad each. If nobody has 6 pearls when time is up, tap <b>Results</b>: most pearls wins.</li>
+          <li>If the wheel lands on a pearl the player already has, they choose a colour they still need. So every right answer first time brings a new pearl.</li>
+          <li>A wrong answer shows a hint and the player tries again. Getting it right after a hint doesn’t win the pearl, but the turn still counts.</li>
+          <li><b>50 to 60 min</b> Results. The Results screen lists the questions the group got wrong first time: go through two or three with the class.</li>
+        </ul>
+      </details>
+    </div>
+  </section>
+
+  <!-- 2. Play -->
+  <section class="screen" id="s1" data-s="1" aria-label="Play">
+    <div class="card">
+      <h2 tabindex="-1" style="margin:0"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pearl"/></svg> The hunt</h2>
+      <div class="players" id="board" style="margin-top:1.25rem"></div>
+      <div class="stage">
+        <div class="wheel-box">
+          <div class="wheel-wrap">
+            <div class="pointer" aria-hidden="true"></div>
+            <div class="wheel" id="wheel" aria-hidden="true"></div>
+            <div class="hub" aria-hidden="true"></div>
+          </div>
+          <button class="btn" type="button" id="spin">Spin!</button>
+        </div>
+        <div class="gcard" id="card"><p class="empty" id="empty"></p></div>
+      </div>
+      <div class="btnrow"><button class="btn ghost" type="button" data-to="2">Time’s up: see the results</button></div>
+    </div>
+  </section>
+
+  <!-- 3. Results -->
+  <section class="screen" id="s2" data-s="2" aria-label="Results">
+    <div class="card">
+      <span class="tag">Well done, pearl hunters!</span>
+      <h2 tabindex="-1"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" style="color:#B8901F"><use href="#i-crown"/></svg> <span id="winLine">The results</span></h2>
+      <ol class="podium" id="podium"></ol>
+      <p class="big-line" style="margin-top:1.25rem;font-size:1.25rem">Questions to talk about</p>
+      <p class="lead" id="missedNone">Your group got every question right first time. Amazing!</p>
+      <ol class="missed" id="missed"></ol>
+      <div class="btnrow"><button class="btn ghost" type="button" id="again">New game</button></div>
+      <p class="note">Nothing is saved or sent anywhere. The game disappears when the page closes.</p>
+    </div>
+  </section>
+</div>
+
+<script>
+'use strict';
+(function () {
+  /* ---------- content ----------
+     Read by check-bahrain-pearl-hunt.js, so the page and the key cannot drift.
+     Every fact comes from ../SOURCE-NOTES.md.
+     Q: [category, question, answers (a[0] is right; the page shuffles), why, hint].
+     Hints teach how to think and never name the answer. */
+  var PLAYERS = ['Falcon', 'Oryx', 'Dugong', 'Turtle', 'Flamingo'];
+
+  var CATS = [
+    { k: 'place', name: 'Places', wheel: 'Places', col: '#0E7490', icon: 'i-pin' },
+    { k: 'flag', name: 'Flag and symbols', wheel: 'Flag', col: '#C8102E', icon: 'i-flag' },
+    { k: 'pearl', name: 'Pearls and history', wheel: 'Pearls', col: '#6D28D9', icon: 'i-pearl' },
+    { k: 'food', name: 'Food', wheel: 'Food', col: '#C2410C', icon: 'i-food' },
+    { k: 'nature', name: 'Nature and animals', wheel: 'Nature', col: '#257048', icon: 'i-leaf' },
+    { k: 'people', name: 'People and culture', wheel: 'People', col: '#1D4ED8', icon: 'i-team' }
+  ];
+
+  var Q = [
+    ['place', 'What is the capital city of Bahrain?', ['Manama', 'London', 'Cairo'],
+      'Manama is the capital. It’s the biggest city, with the souq and Bab Al Bahrain.',
+      'Only one of these cities is in Bahrain. Which one have you visited or seen on signs here?'],
+    ['place', 'Bahrain is a small country made of lots of...', ['Islands', 'Mountains', 'Forests'],
+      'Bahrain is made of more than 30 islands, with sea all around.',
+      'Remember the map on the slides. What did you see all around Bahrain?'],
+    ['place', 'Which sea is Bahrain in?', ['The Arabian Gulf', 'The Atlantic Ocean', 'The Arctic Ocean'],
+      'Bahrain is in the Arabian Gulf, between Saudi Arabia and Qatar.',
+      'One of these seas is near Saudi Arabia and Qatar. The other two are very far away and one is icy cold.'],
+    ['place', 'A long bridge over the sea joins Bahrain to which country?', ['Saudi Arabia', 'England', 'China'],
+      'The King Fahd Causeway joins Bahrain to Saudi Arabia. You can drive across the sea!',
+      'A bridge can only go to a country that’s very close. Which one is a near neighbour?'],
+    ['place', 'Which country is one of Bahrain’s neighbours?', ['Qatar', 'Australia', 'Brazil'],
+      'Qatar and Saudi Arabia are Bahrain’s neighbours across the water.',
+      'Neighbours live close by. Which country is also in the Gulf?'],
+    ['place', 'What is Bab Al Bahrain?', ['A big old gateway into the souq', 'A fishing boat', 'A kind of sweet'],
+      'Bab Al Bahrain is a big old gateway in Manama. You walk through it into the souq.',
+      'Bab is an Arabic word. Think about how you walk into the souq in Manama.'],
+    ['place', 'Where can you watch a Formula 1 car race in Bahrain?', ['Bahrain International Circuit', 'Bahrain Fort', 'Bab Al Bahrain'],
+      'The race is at Bahrain International Circuit in Sakhir.',
+      'Racing cars need a long, wide track. Which place is built for that?'],
+    ['place', 'What is special about the Bahrain World Trade Center?', ['It has wind turbines between its two towers', 'It is made of sand', 'It floats on the sea'],
+      'The two towers have three wind turbines between them. The wind helps make electricity.',
+      'Picture the two tall towers in Manama. What is joining them in the middle?'],
+
+    ['flag', 'What colours are on Bahrain’s flag?', ['Red and white', 'Blue and yellow', 'Green and black'],
+      'Bahrain’s flag is red and white.',
+      'Think of the flags you see all over school and the streets for National Day.'],
+    ['flag', 'How many white points are on Bahrain’s flag?', ['5', '3', '10'],
+      'There are 5 white points on the flag.',
+      'Look at the flag at the top of this screen. Count the points with your finger.'],
+    ['flag', 'What do the five points on the flag stand for?', ['The five pillars of Islam', 'Five cities', 'Five kings'],
+      'The five points stand for the five pillars of Islam.',
+      'In Islamic Studies you learn about five important things Muslims do. What are they called?'],
+    ['flag', 'When is Bahrain’s National Day?', ['16 December', '16 July', '16 March'],
+      'National Day is on 16 December. People put up red and white flags and lights.',
+      'Think about when the streets fill with red and white lights. Is it hot summer, or the cooler time of year?'],
+    ['flag', 'What is the money in Bahrain called?', ['The dinar', 'The pound', 'The dollar'],
+      'The dinar is Bahrain’s money. Its full name is the Bahraini dinar.',
+      'Think about the notes your family uses at the shops here.'],
+    ['flag', 'How many fils make one dinar?', ['1000', '10', '100'],
+      '1000 fils make 1 dinar. So 500 fils is half a dinar.',
+      '500 fils is half a dinar. Double it to make a whole one.'],
+    ['flag', 'What are the small coins in Bahrain called?', ['Fils', 'Pence', 'Cents'],
+      'The small coins are fils. 1000 fils make a dinar.',
+      'Think about the price on a juice box at the shop here. What word comes after the number?'],
+    ['flag', 'Which one is Bahrain’s flag?', ['Red with a white zigzag band', 'Blue with a white cross', 'Green with a yellow star'],
+      'Bahrain’s flag is red, with a white band and a zigzag edge.',
+      'Look up at the top of this screen. What can you see next to the title?'],
+
+    ['pearl', 'For hundreds of years, divers in Bahrain looked for...', ['Pearls', 'Gold coins', 'Dinosaur bones'],
+      'Divers looked for pearls. Bahrain was famous for them all over the world.',
+      'What shiny treasure can grow inside a shell at the bottom of the sea?'],
+    ['pearl', 'Where does a pearl grow?', ['Inside an oyster', 'On a palm tree', 'In the desert sand'],
+      'A pearl grows inside an oyster, a shellfish on the sea bed.',
+      'Pearls come from the sea. Which one of these lives in the sea?'],
+    ['pearl', 'Why did pearl divers hold a heavy stone?', ['To sink down fast', 'To throw at fish', 'To build a house'],
+      'The heavy stone pulled them down to the sea bed fast.',
+      'Is it easy to swim down to the bottom of the sea? What would help you go down?'],
+    ['pearl', 'Why did pearl divers wear a nose clip?', ['To keep water out of their nose', 'To look smart', 'To smell the fish'],
+      'The nose clip stopped water going up their nose.',
+      'What happens when water goes up your nose in the swimming pool?'],
+    ['pearl', 'Pearl divers didn’t have air tanks. How did they breathe?', ['They held their breath', 'They breathed water like fish', 'They used a long straw'],
+      'Divers held their breath under water. They practised for years!',
+      'Put your face in the water. What do you do with your breath?'],
+    ['pearl', 'What is a dhow?', ['A wooden boat', 'A sweet', 'A hat'],
+      'A dhow is a wooden boat. Dhows took the pearl divers out to sea.',
+      'How did pearl divers get out to the middle of the sea?'],
+    ['pearl', 'The Pearling Path in Muharraq is...', ['A special old place the whole world protects', 'A new shopping mall', 'A football pitch'],
+      'It’s a UNESCO World Heritage Site. It tells the story of Bahrain’s pearl divers.',
+      'It tells the story of the pearl divers from long ago. Is it something new, or old and important?'],
+    ['pearl', 'Long ago, which people lived in Bahrain?', ['The Dilmun people', 'The Vikings', 'The Aztecs'],
+      'The Dilmun people lived in Bahrain thousands of years ago. You can still see their burial mounds.',
+      'Think back to the slide about Bahrain Fort and the old burial mounds.'],
+
+    ['food', 'What is machboos?', ['Spiced rice with chicken, fish or meat', 'A cold drink', 'A pudding'],
+      'Machboos is spiced rice with chicken, fish or meat. It’s Bahrain’s best-known meal.',
+      'Machboos is a big main meal for lunch. Which one fills you up at lunchtime?'],
+    ['food', 'Which sweet fruit grows on palm trees in Bahrain?', ['Dates', 'Apples', 'Strawberries'],
+      'Dates grow in big bunches on date palms.',
+      'Look up at a tall palm tree. What hangs down in big brown bunches?'],
+    ['food', 'Guests in Bahrain are often welcomed with...', ['Arabic coffee and dates', 'Popcorn and juice', 'Pizza and chips'],
+      'Guests get gahwa (Arabic coffee) in tiny cups, and dates.',
+      'Think about visiting a family in Bahrain. What do the grown-ups pour into tiny cups?'],
+    ['food', 'What is Bahraini halwa?', ['A sticky sweet', 'A kind of fish', 'A loaf of bread'],
+      'Halwa is a sticky sweet. People eat a little on a spoon.',
+      'Halwa comes in a bowl and you eat a little bit after a meal. Is it something sweet or salty?'],
+    ['food', 'What is gahwa?', ['Arabic coffee', 'Orange juice', 'A milkshake'],
+      'Gahwa is Arabic coffee. It’s served in tiny cups, often with dates.',
+      'Gahwa is hot and served in tiny cups at a majlis. Which drink is that?'],
+    ['food', 'Machboos is cooked with lots of...', ['Spices', 'Chocolate', 'Ice'],
+      'Spices give machboos its strong, warm smell and taste.',
+      'Machboos smells strong and warm. What gives food a strong smell and taste?'],
+    ['food', 'Which food do fishermen bring from the sea around Bahrain?', ['Fish', 'Potatoes', 'Carrots'],
+      'Bahrain has sea all around it, so fish is a big part of the food here.',
+      'Which one lives in the sea? The other two grow in the ground.'],
+
+    ['nature', 'What is the weather like in Bahrain in summer?', ['Very hot', 'Snowy', 'Freezing cold'],
+      'Summers in Bahrain are very hot.',
+      'Think about playtime in June. Do you need a coat, or a hat and lots of water?'],
+    ['nature', 'Does it rain a lot in Bahrain?', ['No, it rarely rains', 'Yes, every day', 'No, it snows instead'],
+      'It rarely rains in Bahrain. Most days are dry and sunny.',
+      'How often do you need an umbrella here?'],
+    ['nature', 'What is a dugong?', ['A sea animal, also called a sea cow', 'A desert bird', 'A kind of tree'],
+      'Dugongs are big, gentle sea animals. They live in the sea around Bahrain and eat sea grass.',
+      'Dugongs eat sea grass. Where does sea grass grow?'],
+    ['nature', 'Which pink birds visit the Hawar Islands?', ['Flamingos', 'Penguins', 'Parrots'],
+      'Flamingos visit the Hawar Islands. They’re pink and stand on one leg.',
+      'These birds are pink and often stand on one long, thin leg.'],
+    ['nature', 'Why is the Tree of Life special?', ['It grows all alone in the desert', 'It has chocolate on it', 'It is made of metal'],
+      'The Tree of Life is about 400 years old and grows all alone in the desert.',
+      'The desert is very dry. What’s surprising about a big green tree there?'],
+    ['nature', 'Which animal swims in the sea around Bahrain?', ['The green turtle', 'The camel', 'The falcon'],
+      'The green turtle swims in the sea around Bahrain.',
+      'Which one has flippers instead of feet or wings?'],
+    ['nature', 'Which desert animal with long, straight horns lives at Al Areen Wildlife Park?', ['The Arabian oryx', 'The elephant', 'The kangaroo'],
+      'The Arabian oryx is a desert animal with long, straight horns.',
+      'Which one comes from the Arabian desert? The other two live in other parts of the world.'],
+    ['nature', 'Which tree grows well in Bahrain and gives us dates?', ['The date palm', 'The oak tree', 'The pine tree'],
+      'The date palm grows all over Bahrain.',
+      'Think of the tall trees with big leaves at the top that you see along the roads here.'],
+
+    ['people', 'Which language do most people speak in Bahrain?', ['Arabic', 'French', 'Japanese'],
+      'People in Bahrain speak Arabic.',
+      'Look at the road signs and shop signs here. Which language is written on them?'],
+    ['people', 'How do you say “hello” in Arabic?', ['Marhaba', 'Bonjour', 'Hola'],
+      'Marhaba means hello in Arabic.',
+      'Think about your Arabic lessons. Which word do you hear when people meet?'],
+    ['people', 'What is a thobe?', ['A long robe', 'A hat', 'A shoe'],
+      'A thobe is a long robe. Many men in Bahrain wear a white one.',
+      'Think about what many dads and uncles here wear on a normal day.'],
+    ['people', 'What is a ghutra?', ['A head scarf', 'A kind of shoe', 'A warm coat'],
+      'A ghutra is a head scarf. A black cord called an agal holds it in place.',
+      'A black cord called an agal goes on top of it. Where on your body would a cord like that go?'],
+    ['people', 'What colour is an agal, the cord that holds a ghutra?', ['Black', 'Pink', 'Green'],
+      'An agal is black.',
+      'Picture a man in a white thobe and ghutra. What colour is the ring on top of his head?'],
+    ['people', 'Many women in Bahrain wear an abaya. What is it?', ['A long black robe', 'A pair of trainers', 'A sun hat'],
+      'An abaya is a long black robe.',
+      'Think back to the clothes on the slides. What do many mums and aunties wear when they go out?'],
+    ['people', 'What is a souq?', ['A market', 'A school', 'A beach'],
+      'A souq is a market. You can buy spices, gold, fabric and sweets there.',
+      'Think about walking through Bab Al Bahrain. What busy place is on the other side?'],
+    ['people', 'What does the name “Bahrain” mean in Arabic?', ['Two seas', 'Big desert', 'Hot sun'],
+      '“Bahrain” means “two seas” in Arabic.',
+      'Bahr is an Arabic word. Bahrain is a country of islands: what is all around it?']
+  ];
+
+  var $ = function (id) { return document.getElementById(id); };
+  var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function say(msg) { $('live').textContent = msg; }
+  function shuffle(a) {
+    for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; }
+    return a;
+  }
+  function svg(id) { return '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#' + id + '"/></svg>'; }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+
+  /* ---------- state: memory only, never stored ---------- */
+  var nPlayers = 4, got, turn, decks, missed, open, spinning, over, rot = 0;
+  function reset() {
+    got = []; for (var i = 0; i < nPlayers; i++) got.push({});
+    turn = 0; decks = {}; missed = []; open = false; spinning = false; over = false;
+    $('pearlCount').textContent = '0';
+    closeCard();
+    drawPlayers();
+  }
+  function draw(k) {
+    if (!decks[k] || !decks[k].length) decks[k] = shuffle(Q.filter(function (q) { return q[0] === k; }));
+    return decks[k].pop();
+  }
+  function count(i) { return Object.keys(got[i]).length; }
+  function name(i) { return PLAYERS[i]; }
+
+  /* ---------- wheel ---------- */
+  var wheel = $('wheel'), SEG = 360 / CATS.length;
+  wheel.style.background = 'conic-gradient(' + CATS.map(function (c, i) {
+    return c.col + ' ' + (i * SEG) + 'deg ' + ((i + 1) * SEG) + 'deg';
+  }).join(',') + ')';
+  CATS.forEach(function (c, i) {
+    var seg = el('div', 'seg'); seg.style.transform = 'rotate(' + (i * SEG + SEG / 2) + 'deg)';
+    seg.innerHTML = '<span>' + svg(c.icon) + c.wheel + '</span>';
+    wheel.appendChild(seg);
+  });
+
+  /* ---------- screens ---------- */
+  var SCREENS = ['s0', 's1', 's2'];
+  function show(n) {
+    SCREENS.forEach(function (id, i) { $(id).classList.toggle('on', i === n); });
+    $('rail').querySelectorAll('button').forEach(function (b, i) {
+      if (i === n) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
+    });
+    if (n === 2) fillResults();
+    var h = $(SCREENS[n]).querySelector('h2'); if (h) h.focus();
+  }
+  $('rail').querySelectorAll('button').forEach(function (b) {
+    b.addEventListener('click', function () { show(+b.dataset.go); });
+  });
+  document.querySelectorAll('[data-to]').forEach(function (b) {
+    b.addEventListener('click', function () { show(+b.dataset.to); });
+  });
+
+  /* ---------- players ---------- */
+  [3, 4, 5].forEach(function (n) {
+    var b = el('button', 'tool', String(n)); b.type = 'button';
+    b.appendChild(el('small', '', 'players'));
+    b.setAttribute('aria-pressed', String(n === nPlayers));
+    b.addEventListener('click', function () {
+      nPlayers = n;
+      $('nPlayers').querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      reset();
+      say(n + ' players. The pearls are back to 0.');
+    });
+    $('nPlayers').appendChild(b);
+  });
+  $('start').addEventListener('click', function () { show(1); $('spin').focus(); });
+
+  function pearlRow(i) {
+    var row = el('div', 'pearls');
+    CATS.forEach(function (c) {
+      var p = el('i'); p.style.setProperty('--pc', c.col); p.title = c.name;
+      if (got[i][c.k]) p.className = 'got';
+      row.appendChild(p);
+    });
+    row.setAttribute('aria-label', count(i) + ' pearls of 6');
+    return row;
+  }
+  function tile(i, live) {
+    var t = el('div', 'player');
+    var pn = el('div', 'pn'); pn.appendChild(el('b', '', String(i + 1))); pn.appendChild(document.createTextNode(name(i)));
+    t.appendChild(pn);
+    t.appendChild(pearlRow(i));
+    if (live && i === turn && !over) { t.classList.add('now'); t.appendChild(el('span', 'turn', 'Your turn')); }
+    return t;
+  }
+  function drawPlayers() {
+    var p = $('preview'), b = $('board');
+    p.textContent = ''; b.textContent = '';
+    for (var i = 0; i < nPlayers; i++) { p.appendChild(tile(i, false)); b.appendChild(tile(i, true)); }
+  }
+  function total() { var s = 0; for (var i = 0; i < nPlayers; i++) s += count(i); return s; }
+
+  /* ---------- spin ---------- */
+  $('spin').addEventListener('click', function () {
+    if (spinning || open || over) return;
+    spinning = true; this.disabled = true;
+    var i = Math.floor(Math.random() * CATS.length);
+    /* Segment i is centred at i*SEG+SEG/2; turn it to the pointer at the top. */
+    var target = (360 - (i * SEG + SEG / 2) + (Math.random() * 30 - 15) + 360) % 360;
+    rot += 360 * 4 + ((target - rot % 360) + 360) % 360;
+    wheel.style.transform = 'rotate(' + rot + 'deg)';
+    say('Spinning...');
+    setTimeout(function () { spinning = false; landed(CATS[i]); }, still ? 0 : 2700);
+  });
+
+  /* ---------- cards ---------- */
+  var card = $('card');
+  function closeCard() {
+    open = false;
+    card.className = 'gcard'; card.style.removeProperty('--mc');
+    card.innerHTML = '<p class="empty" id="empty"></p>';
+    $('empty').textContent = over ? 'Game over! Tap Results.' : name(turn) + ': tap Spin!';
+    $('spin').disabled = spinning || over;
+  }
+  function head(c) {
+    card.className = 'gcard live'; card.style.setProperty('--mc', c.col);
+    card.innerHTML = '';
+    var h = el('p', 'ctitle'); h.innerHTML = svg(c.icon); h.appendChild(document.createTextNode(c.name));
+    card.appendChild(h);
+    card.appendChild(el('p', 'who', name(turn) + ', this one is for you!'));
+  }
+  function landed(c) {
+    open = true; $('spin').disabled = true;
+    if (!got[turn][c.k]) { ask(c); return; }
+    /* Already has this pearl: choose one still needed, so no turn is wasted. */
+    head(c);
+    card.appendChild(el('p', 'lead', 'You already have the ' + c.name + ' pearl. Choose a pearl you still need:'));
+    var pick = el('div', 'pick');
+    CATS.forEach(function (o) {
+      if (got[turn][o.k]) return;
+      var b = el('button'); b.type = 'button'; b.style.setProperty('--cc', o.col);
+      b.innerHTML = svg(o.icon); b.appendChild(document.createTextNode(o.name));
+      b.addEventListener('click', function () { ask(o); });
+      pick.appendChild(b);
+    });
+    card.appendChild(pick);
+    say('You already have that pearl. Choose another colour.');
+  }
+
+  function ask(c) {
+    head(c);
+    var it = draw(c.k);
+    var box = el('div', 'ask');
+    box.appendChild(el('p', 'ask-q', it[1]));
+    var ch = el('div', 'choices'); box.appendChild(ch);
+    var fb = el('div', 'ask-fb'); box.appendChild(fb);
+    card.appendChild(box);
+    var miss = false, done = false, who = turn;
+    shuffle([0, 1, 2]).forEach(function (src, i) {
+      var b = el('button', 'choice'); b.type = 'button';
+      b.appendChild(el('span', 'mark', 'ABC'.charAt(i)));
+      b.appendChild(el('span', '', it[2][src]));
+      b.addEventListener('click', function () {
+        if (done || b.getAttribute('data-state') === 'wrong') return;
+        if (src === 0) {
+          done = true; b.setAttribute('data-state', 'right');
+          ch.querySelectorAll('button').forEach(function (x) { x.disabled = true; });
+          box.classList.add('solved');
+          var msg;
+          if (!miss) {
+            got[who][c.k] = true;
+            msg = 'Yes! ' + it[3] + ' You win the ' + c.name + ' pearl!';
+          } else {
+            msg = 'That’s it! ' + it[3] + ' No pearl this time, but now you know.';
+          }
+          fb.className = 'ask-fb show good'; fb.textContent = msg; say(msg);
+          $('pearlCount').textContent = total();
+          drawPlayers();
+          if (!miss) $('board').children[who].classList.add('pop');
+          finish(who);
+        } else {
+          if (!miss && missed.indexOf(it[1]) === -1) missed.push(it[1]);
+          miss = true; b.setAttribute('data-state', 'wrong');
+          b.classList.remove('bad'); void b.offsetWidth; b.classList.add('bad');
+          fb.className = 'ask-fb show bad'; fb.textContent = 'Not quite. ' + it[4] + ' Try again!'; say(fb.textContent);
+        }
+      });
+      ch.appendChild(b);
+    });
+    say(c.name + ' question for ' + name(turn) + '.');
+  }
+
+  function finish(who) {
+    var row = el('div', 'btnrow');
+    if (count(who) === CATS.length) {
+      over = true; drawPlayers();
+      card.appendChild(el('p', 'big-line', name(who) + ' has all 6 pearls! ' + name(who) + ' wins!'));
+      var res = el('button', 'btn go', 'See the results'); res.type = 'button';
+      res.addEventListener('click', function () { show(2); });
+      row.appendChild(res);
+    } else {
+      var next = (who + 1) % nPlayers;
+      var pass = el('button', 'btn', 'Pass the iPad to ' + name(next)); pass.type = 'button';
+      pass.addEventListener('click', function () {
+        turn = next; drawPlayers(); closeCard(); $('spin').focus();
+        say(name(turn) + ', it’s your turn. Tap Spin!');
+      });
+      row.appendChild(pass);
+    }
+    card.appendChild(row);
+  }
+
+  /* ---------- results ---------- */
+  function fillResults() {
+    var p = $('podium'); p.textContent = '';
+    var order = []; for (var i = 0; i < nPlayers; i++) order.push(i);
+    order.sort(function (a, b) { return count(b) - count(a); });
+    var place = 0, prev = null, best = count(order[0]);
+    order.forEach(function (i, k) {
+      if (count(i) !== prev) { place = k + 1; prev = count(i); }
+      var li = el('li');
+      if (place === 1 && best > 0) li.className = 'first';
+      li.appendChild(el('span', 'place', String(place)));
+      li.appendChild(document.createTextNode(name(i) + ': ' + count(i) + (count(i) === 1 ? ' pearl' : ' pearls')));
+      if (place === 1 && best > 0) li.insertAdjacentHTML('beforeend', svg('i-crown'));
+      li.appendChild(pearlRow(i));
+      p.appendChild(li);
+    });
+    var winners = order.filter(function (i) { return count(i) === best; }).map(name);
+    $('winLine').textContent = best === 0 ? 'The results' :
+      (winners.length === 1 ? winners[0] + ' wins!' : winners.join(' and ') + ' share the win!');
+    var m = $('missed'); m.textContent = '';
+    missed.forEach(function (q) { m.appendChild(el('li', '', q)); });
+    $('missedNone').hidden = missed.length > 0 || total() === 0;
+  }
+
+  $('again').addEventListener('click', function () { reset(); show(0); });
+
+  /* ---------- start ---------- */
+  reset();
+  show(0);
+})();
+</script>
+</body>
+</html>
