@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Moonlit Library · Room 4: The Map Room</title>
+<link rel="stylesheet" href="moonlit.css">
+</head>
+<body data-lesson="u4r4">
+<div class="wrap">
+  <header>
+    <div class="spines"></div>
+    <div class="head-body">
+      <svg class="icon icon-lg head-mark" aria-hidden="true" focusable="false"><use href="#i-search"></use></svg>
+      <div><h1>The Map Room</h1><p class="sub">Room 4 · Verbs, joining words and the dictionary</p></div>
+      <div class="pill">Unit 4 · Stage 3 · 3Rg.07 · 3Rg.08 · 3Wg.05 · 3Rv.01</div>
+    </div>
+  </header>
+
+  <div class="toolbar" id="toolbar"></div>
+  <p class="sr-only" id="live" role="status" aria-live="polite"></p>
+
+  <details class="keys">
+    <summary><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-book"></use></svg> Key words: tap to show</summary>
+    <div class="krow">
+      <div class="kcard" data-word="verb"><div class="ktext"><b>verb</b><span>A doing word. Every sentence has one.</span></div></div>
+      <div class="kcard" data-word="clause"><div class="ktext"><b>clause</b><span>A group of words with a verb in it.</span></div></div>
+      <div class="kcard" data-word="dictionary"><div class="ktext"><b>dictionary</b><span>A book of words in ABC order, with what they mean.</span></div></div>
+      <div class="kcard" data-word="guide words"><div class="ktext"><b>guide words</b><span>The first and last word on a dictionary page.</span></div></div>
+    </div>
+  </details>
+
+  <nav class="rail" id="rail" aria-label="Lesson steps"></nav>
+
+  <section class="screen on" data-s="0"><div class="card">
+    <span class="tag"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-moon"></use></svg> Room 4</span>
+    <h2>The map room</h2>
+    <p class="lead" data-voice="daniel" data-read="Up a winding stair is the map room. Old maps are rolled up on the shelves, and two dictionaries sit on a long desk. Hoot needs help to sort it all out.">
+      Up a winding stair is the map room. Old maps are rolled up on the shelves, and two
+      dictionaries sit on a long desk. Hoot needs help to sort it all out.</p>
+    <div class="think"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-talk"></use></svg>
+      <div><b>Think.</b> Tell your partner one thing you did this morning. Which word in your sentence is the doing word?</div></div>
+    <div class="btnrow"><button class="btn" type="button" onclick="go(1)">Verbs</button></div>
+  </div></section>
+
+  <section class="screen" data-s="1"><div class="card">
+    <span class="tag"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-pen"></use></svg> Verbs</span>
+    <h2>Every sentence needs a verb</h2>
+    <p class="lead" data-read="A verb tells you what someone does. Every sentence has one. Without a verb, it isn't a sentence.">
+      A <b>verb</b> tells you what someone does. Every sentence has one. Without a verb, it
+      isn't a sentence.</p>
+    <div id="verbAsk"></div>
+    <div class="quest"><div class="q">In your English book</div>
+      Student's Book page 33, question 1: find the verb that's missing from each sentence.</div>
+    <div class="btnrow"><button class="btn ghost" type="button" onclick="go(2)">Next: joining words</button></div>
+  </div></section>
+
+  <section class="screen" data-s="2"><div class="card">
+    <span class="tag"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-puzzle"></use></svg> Joining words</span>
+    <h2>Two clauses, one sentence</h2>
+    <p class="lead" data-read="A clause is a group of words with a verb in it. You can join two clauses with a joining word. Because gives a reason. So tells you what happened next. And adds one more idea.">
+      A <b>clause</b> is a group of words with a verb in it. You can join two clauses with a
+      joining word. <b>because</b> gives a reason. <b>so</b> tells you what happened next.
+      <b>and</b> adds one more idea.</p>
+    <div id="joinAsk" class="joiners"></div>
+    <div class="quest"><div class="q">In your English book</div>
+      Workbook page 19, then three sentences of your own: one with and, one with so, one with because.</div>
+    <div class="btnrow"><button class="btn ghost" type="button" onclick="go(3)">Next: the dictionary</button></div>
+  </div></section>
+
+  <section class="screen" data-s="3"><div class="card">
+    <span class="tag"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-book"></use></svg> The dictionary</span>
+    <h2>Find it in the dictionary</h2>
+    <p class="lead" data-read="A dictionary lists words in ABC order. If two words start with the same letter, look at the second letter. The guide words at the top show the first and last word on the page.">
+      A dictionary lists words in <b>ABC order</b>. If two words start with the same letter,
+      look at the <b>second letter</b>. The <b>guide words</b> at the top show the first and
+      last word on the page.</p>
+    <div id="abcAsk"></div>
+    <div class="passage dict" data-voice="daniel" data-read="Glimmer: a small, soft light that comes and goes. Hoot: the call of an owl. Inky: very dark, like ink. Lantern: a lamp in a case with a handle, so you can carry it.">
+      <p class="guide"><span>glimmer</span><span>lantern</span></p>
+      <dl>
+        <dt>glimmer</dt><dd>a small, soft light that comes and goes</dd>
+        <dt>hoot</dt><dd>the call of an owl</dd>
+        <dt>inky</dt><dd>very dark, like ink</dd>
+        <dt>lantern</dt><dd>a lamp in a case with a handle, so you can carry it</dd>
+      </dl>
+    </div>
+    <div id="dictAsk"></div>
+    <div class="quest"><div class="q">With a real dictionary</div>
+      Find the word <i>atlas</i>. What are the guide words on its page?</div>
+    <div class="btnrow"><button class="btn ghost" type="button" onclick="go(4)">Next: room card</button></div>
+  </div></section>
+
+  <section class="screen" data-s="4"><div class="card">
+    <span class="tag"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-medal"></use></svg> Room card</span>
+    <h2>Light the lamp in Room 4 and earn the Word Finder badge</h2>
+    <p class="lead" data-read="Answer these on screen. The star question is an extra challenge.">
+      Answer these on screen. The star question is an extra challenge.</p>
+    <div id="badgeAsk"></div>
+    <div class="star-q"><p class="star-h"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-star"></use></svg> Star question <span>an extra challenge</span></p>
+      <div id="starAsk"></div></div>
+    <div class="mywork" id="mywork"></div>
+    <div class="licence"><h3><svg class="icon icon-lg" aria-hidden="true" focusable="false"><use href="#i-search"></use></svg> Room 4 · Word Finder</h3>
+      <div style="font-weight:700">Stamp this when you can find a verb, join two clauses and find a word in a dictionary.</div>
+      <div><span class="stamp" id="stamp">LAMP LIT</span></div>
+      <div class="btnrow" style="justify-content:center"><button class="btn moon" type="button" id="stampBtn">Light my lamp</button></div>
+    </div>
+    <p class="note">Next door is Room 5, the Word Workshop. The whole library is in <b>charter.html</b>. Teacher: check the
+      book work and the Session summary before you give the badge.</p>
+  </div></section>
+
+  <div class="summary" id="summary" role="region" aria-label="Session summary">
+    <h3>Session summary</h3>
+    <div data-summary-body></div>
+    <p class="privacy">Held in memory only. Nothing is saved and nothing leaves this device. It disappears when the page reloads.</p>
+  </div>
+
+  <p class="note">The Moonlit Library · Stage 3 · Unit 4 A Good Read · Room 4 (3Rg.07, 3Rg.08, 3Wg.05, 3Rv.01). Works offline. No timers, no leaderboard.</p>
+</div>
+
+<script src="moonlit.js"></script>
+<script>
+(function(){
+  'use strict';
+
+  Station.init([
+    {icon:'moon',   label:'Welcome'},
+    {icon:'pen',    label:'Verbs'},
+    {icon:'puzzle', label:'Joining words'},
+    {icon:'book',   label:'Dictionary'},
+    {icon:'medal',  label:'Room card'}
+  ], {onEnter:function(n){ if(n===4) Station.renderMyWork(); }});
+
+  function host(id){ return document.getElementById(id); }
+
+  /* ============ Verbs ============ */
+  var vb=host('verbAsk');
+  Station.highlight(vb,{
+    prompt:'Tap the verb in each sentence, the word that tells you what someone does.',
+    pens:[{id:'verb', label:'verb'}],
+    sentences:[
+      'Hoot [flies:verb] to the big desk.',
+      'Two mice [carry:verb] a heavy atlas.',
+      'The moon [shines:verb] through the window.'
+    ],
+    nudge:'Ask the word: do you tell me what someone does?',
+    blank:'That word names or describes something. Find the doing word.',
+    hint:'Say the sentence aloud and act it out. The word you act is the verb.',
+    praise:'Yes, that is the verb.', done:'All three verbs found.',
+    task:'U4R4 Find the verbs'
+  });
+  Station.choose(vb,{
+    prompt:'This sentence has no verb. Which word fills the gap? "The mice ___ under the desk."',
+    options:[
+      {text:'quiet', why:'quiet describes something. It isn’t a doing word, so there’s still no verb.'},
+      {text:'hide', why:'Yes. Now the sentence tells you what the mice do.'},
+      {text:'cushion', why:'cushion is a thing. Which word tells you what the mice do?'}
+    ],
+    answer:1, task:'U4R4 Missing verb'
+  });
+  Station.ask(vb,{
+    prompt:'Write a verb to fill the gap: "Hoot ___ a map."',
+    answers:['reads','finds','holds','draws','folds','unfolds','drops','carries','unrolls','rolls','checks','studies',
+      'grabs','needs','wants','has','likes','brings','loses','hides','fetches','marks','follows','uses','spots',
+      'colours','tears','shows','buys','gets','keeps','wins','sells','picks up','puts down','found','held','drew',
+      'dropped','carried','grabbed','needed','wanted','had','liked','brought','lost','hid','used','spotted'],
+    nudge:'Which word could tell you what Hoot does with the map?',
+    hint:'Think of something you could do with a map in your hands. Say the sentence with your word in the gap. Does it sound right?',
+    praise:'Yes, that verb works.',
+    task:'U4R4 Write a verb'
+  });
+
+  /* ============ Joining words: and, so, because ============ */
+  var jn=host('joinAsk');
+  Station.label(jn,{
+    inline:true,
+    prompt:'Drag a joining word into each gap, or tap a word and then the gap.',
+    targets:[
+      {before:'Hoot found a red pencil', after:'Pip found a ruler.', label:'gap after: Hoot found a red pencil', accept:'and', max:1},
+      {before:'The mice lit the lamp', after:'the room was too dark.', label:'gap after: The mice lit the lamp', accept:'because', max:1},
+      {before:'The atlas was too heavy for one mouse,', after:'two mice carried it together.', label:'gap after: The atlas was too heavy for one mouse', accept:'so', max:1},
+      {before:'Hoot yawned', after:'she was very sleepy.', label:'gap after: Hoot yawned', accept:'because', max:1}
+    ],
+    items:[{text:'and', value:'and'},{text:'because', value:'because'},{text:'so', value:'so'},{text:'because', value:'because'}],
+    nudge:'Read the whole sentence with your word in the gap. Does the second part give a reason, a result, or one more idea?',
+    hint:'Ask why. If the second part answers why, use the reason word. If it tells you what happened next, use the result word. If it adds one more thing, use the adding word.',
+    praise:'Yes, that joining word fits.', done:'Four sentences, each with two clauses.',
+    task:'U4R4 Joining words'
+  });
+  Station.choose(jn,{
+    prompt:'Which joining word fits best? "Pip was hungry ___ he ate a biscuit."',
+    options:[
+      {text:'and', why:'and adds one more idea. Here the second part is what happened next, as a result.'},
+      {text:'so', why:'Yes. Pip was hungry, and the biscuit is what happened next.'},
+      {text:'because', why:'because gives a reason. Was Pip hungry because he ate a biscuit? Read it again.'}
+    ],
+    answer:1, task:'U4R4 Joining word result'
+  });
+  Station.choose(jn,{
+    prompt:'Which sentence has more than one clause?',
+    options:[
+      {text:'Hoot reads a map.', why:'There is one verb here, reads, so there is one clause.'},
+      {text:'Hoot reads a map because she is lost.', why:'Yes. Two verbs, reads and is, joined by because.'},
+      {text:'The big old map.', why:'There is no verb here at all, so it isn’t even a sentence.'}
+    ],
+    answer:1, task:'U4R4 More than one clause'
+  });
+
+  /* ============ The dictionary ============ */
+  var ab=host('abcAsk');
+  Station.order(ab,{
+    prompt:'These words all start with c. Put them in dictionary order. Tap a card, then tap another to swap them.',
+    items:[
+      {text:'crayon', pos:4}, {text:'candle', pos:1}, {text:'cushion', pos:5}, {text:'clock', pos:2}, {text:'compass', pos:3}
+    ],
+    nudge:'They all start with the same letter. Which letter do you check next?',
+    hint:'Look at the second letter of each word. Say the alphabet slowly and stop at each second letter you find.',
+    praise:'That is dictionary order.',
+    task:'U4R4 Dictionary order'
+  });
+  Station.choose(ab,{
+    prompt:'Which word comes first in a dictionary?',
+    options:[
+      {text:'moon', why:'All three start with m. Check the second letters. Is o the earliest in the alphabet?'},
+      {text:'mouse', why:'All three start with m. Check the second letters. Is o the earliest in the alphabet?'},
+      {text:'map', why:'Yes. All three start with m, and a comes before o.'}
+    ],
+    answer:2, task:'U4R4 First in the dictionary'
+  });
+
+  var dc=host('dictAsk');
+  Station.choose(dc,{
+    prompt:'Read the dictionary page. What is a lantern?',
+    options:[
+      {text:'A big book of maps', why:'A book of maps is an atlas. Find lantern on the page and read what it says.'},
+      {text:'A lamp you can carry', why:'Yes. The dictionary says it has a handle, so you can carry it.'},
+      {text:'A kind of owl', why:'Find the word lantern on the page. Is there an owl in its meaning?'}
+    ],
+    answer:1, task:'U4R4 Lantern meaning'
+  });
+  Station.ask(dc,{
+    prompt:'Which word on the page means the call of an owl?', fromText:true,
+    answers:['hoot'],
+    nudge:'Read each meaning. Which one is about a bird?',
+    hint:'Find the meaning with the word owl in it. The word in bold just before it is your answer.',
+    praise:'Yes. And it’s Hoot’s name too.',
+    task:'U4R4 Owl call'
+  });
+  Station.choose(dc,{
+    prompt:'The guide words on this page are glimmer and lantern. Which word could be on this page too?',
+    options:[
+      {text:'apple', why:'a comes before g, so this word is on a page nearer the front.'},
+      {text:'jelly', why:'Yes. j comes after g and before l, so it fits between the guide words.'},
+      {text:'nest', why:'n comes after l, so this word is on a page further on.'}
+    ],
+    answer:1, task:'U4R4 Guide words'
+  });
+
+  /* ============ Room card ============ */
+  var bd=host('badgeAsk');
+  Station.choose(bd,{
+    prompt:'A verb tells you...',
+    options:[
+      {text:'the name of a place', why:'A name of a place is a noun.'},
+      {text:'what someone does', why:'Yes. A verb is a doing word.'},
+      {text:'what colour something is', why:'A colour word describes something. It is an adjective.'}
+    ],
+    answer:1, task:'U4R4 Card verb'
+  });
+  Station.choose(bd,{
+    prompt:'Why does tiger come before toast in a dictionary?',
+    options:[
+      {text:'Tigers are bigger than toast.', why:'Size doesn’t matter in a dictionary. Check the letters.'},
+      {text:'i comes before o in the alphabet.', why:'Yes. Both start with t, so the second letter decides.'},
+      {text:'tiger is a shorter word.', why:'Both words have five letters. Look at the second letter of each.'}
+    ],
+    answer:1, task:'U4R4 Card second letter'
+  });
+  Station.ask(host('starAsk'),{
+    prompt:'Join these two sentences with so. Write the new sentence. "Pip is cold. He puts on a scarf."',
+    answers:['Pip is cold, so he puts on a scarf.'],
+    accept:function(v){ return Station.norm(v) === 'pip is cold so he puts on a scarf'; },
+    nudge:'Keep every word from both sentences. Put the joining word between them.',
+    hint:'Take away the full stop after cold. Write the joining word, then the second sentence starting with a small letter.',
+    praise:'Yes. One sentence, two clauses.',
+    task:'U4R4 Star join with so'
+  });
+})();
+</script>
+</body>
+</html>

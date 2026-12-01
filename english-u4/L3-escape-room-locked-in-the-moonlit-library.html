@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Moonlit Library · Room 3: Locked in the Moonlit Library</title>
+<link rel="stylesheet" href="moonlit.css">
+</head>
+<body data-lesson="u4r3">
+<div class="wrap">
+  <header>
+    <div class="spines"></div>
+    <div class="head-body">
+      <svg class="icon icon-lg head-mark" aria-hidden="true" focusable="false"><use href="#i-lock"></use></svg>
+      <div><h1>Locked in the Moonlit Library</h1><p class="sub">Room 3 · An escape room for the whole term</p></div>
+      <div class="pill">Units 1 to 4 · Stage 3 · Term review</div>
+    </div>
+  </header>
+
+  <div class="toolbar" id="toolbar"></div>
+  <p class="sr-only" id="live" role="status" aria-live="polite"></p>
+
+  <nav class="rail" id="rail" aria-label="Escape room steps"></nav>
+
+  <div class="codebar" id="codeStrip" role="group" aria-label="Exit code: 0 of 8 letters found">
+    <span class="codebar-l"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-key"></use></svg> Exit code</span>
+    <div class="slots">
+      <span class="slot" data-n="1" aria-label="Box 1: empty"><i>1</i></span>
+      <span class="slot" data-n="2" aria-label="Box 2: empty"><i>2</i></span>
+      <span class="slot" data-n="3" aria-label="Box 3: empty"><i>3</i></span>
+      <span class="slot" data-n="4" aria-label="Box 4: empty"><i>4</i></span>
+      <span class="slot" data-n="5" aria-label="Box 5: empty"><i>5</i></span>
+      <span class="slot" data-n="6" aria-label="Box 6: empty"><i>6</i></span>
+      <span class="slot" data-n="7" aria-label="Box 7: empty"><i>7</i></span>
+      <span class="slot" data-n="8" aria-label="Box 8: empty"><i>8</i></span>
+    </div>
+  </div>
+
+  <section class="screen on" data-s="0"><div class="card">
+    <span class="tag"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-moon"></use></svg> Midnight</span>
+    <h2>The doors are locked!</h2>
+    <p class="lead" data-voice="daniel" data-read="Bong! Bong! The big library clock strikes midnight, and every door clicks shut. Hoot the owl flaps down from the top shelf. Don't worry, she says. There are eight locks between us and the way out. Each lock hides one letter. Find all eight letters, and you'll have the exit code.">
+      <b>Bong! Bong!</b> The big library clock strikes midnight, and every door clicks shut.
+      Hoot the owl flaps down from the top shelf. &ldquo;Don't worry,&rdquo; she says.
+      &ldquo;There are eight locks between us and the way out. Each lock hides one letter.
+      Find all eight letters, and you'll have the <b>exit code</b>.&rdquo;</p>
+    <p class="lead" data-read="Work with your partner and take turns to tap. You can do the locks in any order. When every puzzle in a lock is right, the lock clicks and gives you its letter. The star question is an extra challenge. You don't need it to get the letter.">
+      Work with your partner and take turns to tap. You can do the locks in any order. When every
+      puzzle in a lock is right, the lock clicks and gives you its letter.</p>
+    <div class="think"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-star"></use></svg>
+      <div><b>Star questions.</b> Every lock has one. It's an extra challenge, and you don't need it to get the letter.</div></div>
+    <div class="btnrow"><button class="btn" type="button" onclick="go(1)">To lock 1</button></div>
+  </div></section>
+
+  <section class="screen" data-s="1"><div class="card">
+    <span class="tag"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lock"></use></svg> Lock 1</span>
+    <h2>The clock lock</h2>
+    <p class="lead" data-voice="daniel" data-read="The first lock hangs on the big clock. Its words have been snapped in half!">
+      The first lock hangs on the big clock. Its words have been snapped in half!</p>
+    <p class="lead" data-read="Join two short words to build one compound word.">
+      Join two short words to build one <b>compound word</b>.</p>
+    <div id="lock1"></div>
+    <div id="pad1"></div>
+    <div class="star-q"><p class="star-h"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-star"></use></svg> Star question <span>an extra challenge</span></p>
+      <div id="star1"></div></div>
+    <div class="btnrow"><button class="btn ghost" type="button" onclick="go(2)">Next: lock 2</button></div>
+  </div></section>
+
+  <section class="screen" data-s="2"><div class="card">
+    <span class="tag"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lock"></use></svg> Lock 2</span>
+    <h2>The book trolley lock</h2>
+    <p class="lead" data-voice="daniel" data-read="Lock two is on a book trolley. Somebody bumped it, and the books are in a muddle.">
+      Lock two is on a book trolley. Somebody bumped it, and the books are in a muddle.</p>
+    <p class="lead" data-read="Read each title. Is it a story, or a book of facts? Sort the books into fiction and non-fiction.">
+      Read each title. Is it a story, or a book of facts? Sort the books into <b>fiction</b> and
+      <b>non-fiction</b>.</p>
+    <div id="lock2"></div>
+    <div id="pad2"></div>
+    <div class="star-q"><p class="star-h"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-star"></use></svg> Star question <span>an extra challenge</span></p>
+      <div id="star2"></div></div>
+    <div class="btnrow"><button class="btn ghost" type="button" onclick="go(3)">Next: lock 3</button></div>
+  </div></section>
+
+  <section class="screen" data-s="3"><div class="card">
+    <span class="tag"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lock"></use></svg> Lock 3</span>
+    <h2>The cupboard lock</h2>
+    <p class="lead" data-voice="daniel" data-read="Lock three is on the cupboard door. Twelve cards are stuck to it, all face down.">
+      Lock three is on the cupboard door. Twelve cards are stuck to it, all face down.</p>
+    <p class="lead" data-read="Turn over two cards at a time. Match each short form with the two words it comes from.">
+      Turn over two cards at a time. Match each <b>short form</b> with the two words it comes from.</p>
+    <div id="lock3"></div>
+    <div id="pad3"></div>
+    <div class="star-q"><p class="star-h"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-star"></use></svg> Star question <span>an extra challenge</span></p>
+      <div id="star3"></div></div>
+    <div class="btnrow"><button class="btn ghost" type="button" onclick="go(4)">Next: lock 4</button></div>
+  </div></section>
+
+  <section class="screen" data-s="4"><div class="card">
+    <span class="tag"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lock"></use></svg> Lock 4</span>
+    <h2>The tall shelf lock</h2>
+    <p class="lead" data-voice="daniel" data-read="Lock four is on the tallest shelf. The writers' names are all in the wrong order.">
+      Lock four is on the tallest shelf. The writers' names are all in the wrong order.</p>
+    <p class="lead" data-read="Put the writers in alphabetical order by their family name. If two names start with the same letter, look at the second letter.">
+      Put the writers in <b>alphabetical order</b> by their <b>family name</b>. If two names start
+      with the same letter, look at the second letter.</p>
+    <div id="lock4"></div>
+    <div id="pad4"></div>
+    <div class="star-q"><p class="star-h"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-star"></use></svg> Star question <span>an extra challenge</span></p>
+      <div id="star4"></div></div>
+    <div class="btnrow"><button class="btn ghost" type="button" onclick="go(5)">Next: lock 5</button></div>
+  </div></section>
+
+  <section class="screen" data-s="5"><div class="card">
+    <span class="tag"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lock"></use></svg> Lock 5</span>
+    <h2>The story book lock</h2>
+    <p class="lead" data-voice="daniel" data-read="Lock five is hidden inside a story book. Here is the page. A little mouse crept across the dusty floor. Hoot flapped her soft wings. The silver key glowed on a high shelf.">
+      Lock five is hidden inside a story book. Tap the speaker to hear the page.</p>
+    <p class="lead" data-read="Choose a pen first. Then tap every noun, every verb and every adjective.">
+      Choose a pen first. Then tap every <b class="wc-noun">noun</b>, every <b class="wc-verb">verb</b>
+      and every <b class="wc-adj">adjective</b>.</p>
+    <div id="lock5"></div>
+    <div id="pad5"></div>
+    <div class="star-q"><p class="star-h"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-star"></use></svg> Star question <span>an extra challenge</span></p>
+      <div id="star5"></div></div>
+    <div class="btnrow"><button class="btn ghost" type="button" onclick="go(6)">Next: lock 6</button></div>
+  </div></section>
+
+  <section class="screen" data-s="6"><div class="card">
+    <span class="tag"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lock"></use></svg> Lock 6</span>
+    <h2>The book cover lock</h2>
+    <p class="lead" data-voice="daniel" data-read="Lock six is on a brand new book. Its cover has lost all its labels.">
+      Lock six is on a brand new book. Its cover has lost all its labels.</p>
+    <p class="lead" data-read="Put each label on the right part of the cover. Then answer the question about book reviews.">
+      Put each label on the right part of the cover. Then answer the question about book reviews.</p>
+    <div id="lock6" class="cover-board"></div>
+    <div id="pad6"></div>
+    <div class="star-q"><p class="star-h"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-star"></use></svg> Star question <span>an extra challenge</span></p>
+      <div id="star6"></div></div>
+    <div class="btnrow"><button class="btn ghost" type="button" onclick="go(7)">Next: lock 7</button></div>
+  </div></section>
+
+  <section class="screen" data-s="7"><div class="card">
+    <span class="tag"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lock"></use></svg> Lock 7</span>
+    <h2>The talking lock</h2>
+    <p class="lead" data-voice="daniel" data-read="Lock seven can talk! Hello, it croaks. I only click for children who can solve my riddles.">
+      Lock seven can talk! &ldquo;Hello,&rdquo; it croaks. &ldquo;I only click for children who can
+      solve my riddles.&rdquo;</p>
+    <p class="lead" data-read="Read each riddle carefully. Then choose the answer.">
+      Read each riddle carefully. Then choose the answer.</p>
+    <div id="lock7"></div>
+    <div id="pad7"></div>
+    <div class="star-q"><p class="star-h"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-star"></use></svg> Star question <span>an extra challenge</span></p>
+      <div id="star7"></div></div>
+    <div class="btnrow"><button class="btn ghost" type="button" onclick="go(8)">Next: lock 8</button></div>
+  </div></section>
+
+  <section class="screen" data-s="8"><div class="card">
+    <span class="tag"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lock"></use></svg> Lock 8</span>
+    <h2>The ink pot lock</h2>
+    <p class="lead" data-voice="daniel" data-read="The last lock is on the big front door. Oh no! Somebody has spilt ink all over these sentences.">
+      The last lock is on the big front door. Oh no! Somebody has spilt ink all over these sentences.</p>
+    <p class="lead" data-read="Fix each sentence. Put the right mark at the end, then spell the missing words.">
+      Fix each sentence. Put the right mark at the end, then spell the missing words.</p>
+    <div id="lock8"></div>
+    <div id="pad8"></div>
+    <div class="star-q"><p class="star-h"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-star"></use></svg> Star question <span>an extra challenge</span></p>
+      <div id="star8"></div></div>
+    <div class="btnrow"><button class="btn ghost" type="button" onclick="go(9)">Next: the door</button></div>
+  </div></section>
+
+  <section class="screen" data-s="9"><div class="card">
+    <span class="tag"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-door"></use></svg> The door</span>
+    <h2>Type the code and escape</h2>
+    <p class="lead" data-voice="daniel" data-read="Hoot hops up to the big front door. It has a keypad. Type the exit code, she whispers, and we're free.">
+      Hoot hops up to the big front door. It has a keypad. &ldquo;Type the exit code,&rdquo; she
+      whispers, &ldquo;and we're free.&rdquo;</p>
+    <div class="door-wrap"><div class="door" id="exitDoor">
+      <svg class="icon owl" aria-hidden="true" focusable="false"><use href="#i-owl"></use></svg>
+      <div class="door-leaf"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lock"></use></svg></div>
+    </div></div>
+    <div id="doorAsk"></div>
+    <p class="free-note" id="freeNote" data-voice="daniel" data-read="The door swings back and moonlight pours in. You're free! A bookworm is someone who reads lots and lots of books. That's you.">
+      The door swings back and moonlight pours in. <b>You're free!</b> A <b>bookworm</b> is someone
+      who reads lots and lots of books. That's you.</p>
+    <div class="mywork" id="mywork"></div>
+    <div class="licence"><h3><svg class="icon icon-lg" aria-hidden="true" focusable="false"><use href="#i-moon"></use></svg> Room 3 · Moon Reader</h3>
+      <div style="font-weight:700">Stamp this when your pair has escaped and can explain one lock to the class.</div>
+      <div><span class="stamp" id="stamp">ESCAPED</span></div>
+      <div class="btnrow" style="justify-content:center"><button class="btn moon" type="button" id="stampBtn">Light my lamp</button></div>
+    </div>
+    <p class="note">The whole library is in <b>charter.html</b>. Teacher: check the code and the
+      Session summary before you give the badge. No iPads? The printed escape room has the same
+      locks and the same answers.</p>
+  </div></section>
+
+  <div class="summary" id="summary" role="region" aria-label="Session summary">
+    <h3>Session summary</h3>
+    <div data-summary-body></div>
+    <p class="privacy">Held in memory only. Nothing is saved and nothing leaves this device. It disappears when the page reloads.</p>
+  </div>
+
+  <p class="note">The Moonlit Library · Stage 3 · Unit 4 A Good Read · Room 3, review of Units 1 to 4. Works offline. No timers, no leaderboard.</p>
+</div>
+
+<script src="moonlit.js"></script>
+<script>
+(function(){
+  'use strict';
+
+  var rooms=[{icon:'moon', label:'Midnight'}];
+  for(var n=1;n<=8;n++) rooms.push({icon:'lock', label:'Lock '+n});
+  rooms.push({icon:'door', label:'The door'});
+  Station.init(rooms, {onEnter:function(n){ if(n===9) Station.renderMyWork(); }});
+
+  /* The exit code. Lock n gives letter n; the door takes the eight together. */
+  var CODE='BOOKWORM';
+  function pad(n){
+    Station.padlock(document.getElementById('pad'+n),
+      {n:n, letter:CODE.charAt(n-1), watch:document.getElementById('lock'+n), step:n});
+  }
+  function host(id){ return document.getElementById(id); }
+
+  /* ============ Lock 1: matching halves, compound words (Unit 3) ============ */
+  Station.join(host('lock1'),{
+    prompt:'Join the halves. Drag each word onto the word it joins, or tap a word and then its partner.',
+    targets:[
+      {label:'moon', accept:'light', max:1}, {label:'book', accept:'shelf', max:1},
+      {label:'tooth', accept:'brush', max:1}, {label:'rain', accept:'coat', max:1},
+      {label:'door', accept:'bell', max:1}, {label:'foot', accept:'ball', max:1}
+    ],
+    items:[
+      {text:'light', value:'light'}, {text:'shelf', value:'shelf'}, {text:'brush', value:'brush'},
+      {text:'coat', value:'coat'}, {text:'bell', value:'bell'}, {text:'ball', value:'ball'}
+    ],
+    result:function(t, it){ return t.label + it.text; },
+    nudge:'Say the two words together. Is it a real word you know?',
+    hint:'Think of a real thing you could hold, use or wear. Say the first word, then try each card after it until it sounds like one word you know.',
+    praise:'Yes, two words make one.', done:'Six compound words built.',
+    task:'U4R3 L1 Compound words'
+  });
+  pad(1);
+  Station.ask(host('star1'),{
+    prompt:'Add -less to fear. Write the new word.',
+    answers:['fearless'],
+    nudge:'Write the root word first, then the suffix straight after it.',
+    hint:'The root word ends in a consonant, so nothing changes. Write the root, then the four letters of the suffix.',
+    praise:'Yes. Someone with no fear is brave.',
+    task:'U4R3 S1 Suffix less'
+  });
+
+  /* ============ Lock 2: sort into baskets, fiction or non-fiction (Units 3 and 4) ============ */
+  Station.sortInto(host('lock2'),{
+    prompt:'Sort the books. Drag each title into a basket, or tap a title and then a basket.',
+    targets:[{label:'Fiction', accept:'fiction'},{label:'Non-fiction', accept:'non-fiction'}],
+    items:[
+      {text:'How Owls Hunt at Night', value:'non-fiction'},
+      {text:'All About Sharks', value:'non-fiction'},
+      {text:'Life in the Desert', value:'non-fiction'},
+      {text:'Zara and the Talking Teapot', value:'fiction'},
+      {text:'The Secret of Pebble Cove', value:'fiction'},
+      {text:'Pip the Pirate Puffin', value:'fiction'}
+    ],
+    nudge:'Read the title again. Does it tell a story, or teach you facts?',
+    hint:'Titles like How..., All About... and Life in... promise facts. A title with a character’s name or a secret promises a story.',
+    praise:'Yes.', done:'Every book is on the right shelf.',
+    task:'U4R3 L2 Fiction or non-fiction'
+  });
+  pad(2);
+  Station.choose(host('star2'),{
+    prompt:'A blurb says: "In the year 1450, Tom is a page boy in a busy castle." What type of story is it?',
+    options:[
+      {text:'Fantasy', why:'A fantasy story has magic in it. Is there any magic in this blurb?'},
+      {text:'Historical', why:'Yes. The year 1450 was long ago, so this story is set in the past.'},
+      {text:'Comic', why:'A comic story is full of jokes. Look at the year in the blurb.'}
+    ],
+    answer:1, task:'U4R3 S2 Type of story'
+  });
+
+  /* ============ Lock 3: memory cards, short forms (Units 2 and 4) ============ */
+  Station.memory(host('lock3'),{
+    prompt:'Find the pairs. Match each short form with the two words it comes from.',
+    kind:'short', back:'lock',
+    pairs:[['can\'t','cannot'],['isn\'t','is not'],['don\'t','do not'],['I\'m','I am'],['we\'re','we are'],['she\'ll','she will']],
+    nudge:'Those two cards are not a pair. Turn over a short form, then find the words it squashes together.',
+    hint:'Remember where each card was. A short form keeps the first word and drops a letter or two from the second. Find the card that keeps the same first word.',
+    praise:'A pair!', done:'All six pairs found.',
+    task:'U4R3 L3 Short form pairs'
+  });
+  pad(3);
+  Station.ask(host('star3'),{
+    prompt:'Write they are as a short form.',
+    answers:['they\'re'],
+    accept:function(v){ return /^they['’]re[.!]?$/i.test(String(v).trim()); },
+    nudge:'Squash the two words together, leave out one letter, and remember the apostrophe.',
+    hint:'Write the two words side by side. Take out the a, and put an apostrophe where it was.',
+    praise:'Yes, with the apostrophe in the right place.',
+    task:'U4R3 S3 Write theyre'
+  });
+
+  /* ============ Lock 4: put in order, writers by family name (Units 2 and 4) ============ */
+  Station.order(host('lock4'),{
+    prompt:'Put the writers in the order they stand on the shelf. Tap a card, then tap another to swap them.',
+    items:[
+      {text:'Fry, Ivy', pos:4}, {text:'Okafor, Tunde', pos:5}, {text:'Fenwick, Rosa', pos:3},
+      {text:'Ahmed, Sami', pos:1}, {text:'Fallon, Kit', pos:2}
+    ],
+    nudge:'Look at the first letter of each family name.',
+    hint:'Say the alphabet slowly and find each first letter. Three names share a first letter, so look at their second letters and do the same again.',
+    praise:'That is the shelf order.',
+    task:'U4R3 L4 Writers in order'
+  });
+  pad(4);
+  Station.choose(host('star4'),{
+    prompt:'These three share the first two letters. Which writer comes first on the shelf?',
+    options:[
+      {text:'Barker, Nell', why:'Look past the first two letters. Which third letter comes first in the alphabet?'},
+      {text:'Bailey, Tom', why:'Yes. i comes before n and r, so Bailey goes first.'},
+      {text:'Banks, Ruby', why:'n is not the earliest third letter. Check the other two names again.'}
+    ],
+    answer:1, task:'U4R3 S4 Third letter'
+  });
+
+  /* ============ Lock 5: highlighter, nouns, verbs and adjectives (Units 1 and 3) ============ */
+  Station.highlight(host('lock5'),{
+    prompt:'Pick a pen, then tap the words. Every noun, verb and adjective has a job.',
+    pens:[{id:'noun', label:'noun'},{id:'verb', label:'verb'},{id:'adj', label:'adjective'}],
+    sentences:[
+      'A [little:adj] [mouse:noun] [crept:verb] across the [dusty:adj] [floor:noun].',
+      '[Hoot:noun] [flapped:verb] her [soft:adj] [wings:noun].',
+      'The [silver:adj] [key:noun] [glowed:verb] on a [high:adj] [shelf:noun].'
+    ],
+    nudge:'Check which pen you are holding. Does that word name something, do something or describe something?',
+    blank:'That word has a different job. It doesn\'t name, do or describe. Try another word.',
+    hint:'A noun names a person, an animal, a place or a thing. A verb tells you what someone did. An adjective tells you more about a noun. Ask the word which job it does, then pick that pen.',
+    praise:'Yes, right pen.', done:'Every noun, verb and adjective found.',
+    task:'U4R3 L5 Word classes'
+  });
+  pad(5);
+  Station.choose(host('star5'),{
+    prompt:'Which word is a pronoun? "Mia found a map, and she gave it to Hoot."',
+    options:[
+      {text:'Mia', why:'Mia is a name, so it is a noun. A pronoun takes the place of a name.'},
+      {text:'map', why:'map is a thing, so it is a noun.'},
+      {text:'she', why:'Yes. she takes the place of Mia, so we don\'t say Mia twice.'}
+    ],
+    answer:2, task:'U4R3 S5 Pronoun'
+  });
+
+  /* ============ Lock 6: label a book cover, and what a review is for (Unit 4) ============ */
+  var SHIP='<svg viewBox="0 0 120 80" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+
+    '<path d="M20 62c-8 0-12-10-4-14 0-10 14-12 18-4 6-8 20-6 22 4 10-2 16 12 6 14Z" fill="#E9E1CF"/>'+
+    '<path d="M36 46h40l-6 10H42Z" fill="#F2C14E" stroke="#A87B12"/>'+
+    '<path d="M56 46V18M56 20l16 20H56M56 22 44 40h12"/>'+
+    '<circle cx="98" cy="18" r="8" fill="#F2C14E" stroke="#A87B12"/><path d="M90 50l2 2M100 40l2 2M84 30l2 2"/></svg>';
+  var cv=host('lock6');
+  Station.label(cv,{
+    prompt:'Label the cover. Drag each label onto the part it names, or tap a label and then the part.',
+    targets:[
+      {label:'Part A', aria:'Part A: the big words at the top, Captain Bea and the Cloud Ship', accept:'title', max:1,
+       html:'<span class="cv-title">Captain Bea and the Cloud Ship</span>'},
+      {label:'Part B', aria:'Part B: the drawing of a ship sailing on a cloud', accept:'picture', max:1, html:SHIP},
+      {label:'Part C', aria:'Part C: the words by Ravi Moss', accept:'author', max:1,
+       html:'<span class="cv-by">by Ravi Moss</span>'},
+      {label:'Part D', aria:'Part D: the words pictures by Lena Park', accept:'illustrator', max:1,
+       html:'<span class="cv-by">pictures by Lena Park</span>'}
+    ],
+    items:[
+      {text:'title', value:'title'}, {text:'picture', value:'picture'},
+      {text:'author', value:'author'}, {text:'illustrator', value:'illustrator'}
+    ],
+    nudge:'Read the words on each part. What job does that part do?',
+    hint:'The name of the book is the biggest writing. The word by tells you who wrote it. Pictures by tells you who drew it.',
+    praise:'Yes, that label fits.', done:'Every part of the cover is labelled.',
+    task:'U4R3 L6 Label the cover'
+  });
+  Station.choose(cv,{
+    prompt:'Kit writes a book review of Captain Bea. What should it tell you?',
+    options:[
+      {text:'The answers to a maths quiz', why:'A review is about a book, not about maths.'},
+      {text:'The characters, what happens, and what Kit thinks', why:'Yes. A review tells you about the book and gives an opinion, so you can choose.'},
+      {text:'The ending, so you don’t need to read it', why:'A good review keeps the ending a secret, so you want to read the book.'}
+    ],
+    answer:1, task:'U4R3 L6 What a review tells you'
+  });
+  pad(6);
+  Station.ask(host('star6'),{
+    prompt:'What do we call the short text on the back of a book that tells you a little about the story?',
+    answers:['blurb','the blurb','a blurb'],
+    nudge:'Turn a book over in your mind. What is that short text called?',
+    hint:'It is a short, funny-sounding word. It’s the text that helps you predict what a book will be about before you read it.',
+    praise:'Yes. A good blurb gets you curious about the story.',
+    task:'U4R3 S6 Blurb'
+  });
+
+  /* ============ Lock 7: riddles (Units 1, 2 and 3) ============ */
+  var rd=host('lock7');
+  Station.choose(rd,{
+    prompt:'Riddle: I end with a mark that has a hook and a dot. I want an answer. What am I?',
+    options:[
+      {text:'A statement', why:'A statement tells you something and ends with a full stop.'},
+      {text:'A question', why:'Yes. A question asks something and ends with a question mark.'},
+      {text:'An exclamation', why:'An exclamation shows strong feeling. Which sentence wants an answer?'}
+    ],
+    answer:1, task:'U4R3 L7 Riddle sentence that asks'
+  });
+  Station.choose(rd,{
+    prompt:'Riddle: I tell you what to do, like "Shut the window." What am I?',
+    options:[
+      {text:'An instruction', why:'Yes. An instruction tells someone what to do. It often starts with a bossy verb.'},
+      {text:'A statement', why:'A statement gives a fact or tells you what happened. This one gives an order.'},
+      {text:'A question', why:'A question asks something. This sentence tells you to do something.'}
+    ],
+    answer:0, task:'U4R3 L7 Riddle bossy sentence'
+  });
+  Station.choose(rd,{
+    prompt:'Riddle: I sit around the words that someone says out loud in a story. What am I?',
+    options:[
+      {text:'Full stops', why:'A full stop ends a sentence. Look for the marks that hug the spoken words.'},
+      {text:'Capital letters', why:'A capital letter starts a sentence or a name. Which marks go round the words someone says?'},
+      {text:'Speech marks', why:'Yes. Speech marks go at the start and the end of the spoken words.'}
+    ],
+    answer:2, task:'U4R3 L7 Riddle speech marks'
+  });
+  Station.choose(rd,{
+    prompt:'Riddle: I come at the top of a friendly letter. "Hi Sam!" is one of me. What am I?',
+    options:[
+      {text:'An ending', why:'An ending comes at the bottom, like See you soon.'},
+      {text:'A greeting', why:'Yes. A greeting says hello at the start of a letter.'},
+      {text:'An address', why:'An address tells the postman where to take the letter.'}
+    ],
+    answer:1, task:'U4R3 L7 Riddle letter'
+  });
+  pad(7);
+  Station.choose(host('star7'),{
+    prompt:'Riddle: I sound just like "right", but you do me with a pencil. Which word am I?',
+    options:[
+      {text:'white', why:'white is a colour, and it doesn’t sound like right.'},
+      {text:'write', why:'Yes. right and write sound the same but are spelt differently. They are homophones.'},
+      {text:'ride', why:'You ride a bike, not a pencil. Say the word aloud and check it sounds like right.'}
+    ],
+    answer:1, task:'U4R3 S7 Homophone'
+  });
+
+  /* ============ Lock 8: fix the sentence, end marks and -ing (Units 1 and 3) ============ */
+  var fx=host('lock8');
+  Station.label(fx,{
+    inline:true,
+    prompt:'Drag a mark to the end of each sentence, or tap a mark and then the gap.',
+    targets:[
+      {before:'Can you hear the clock ticking', label:'end of: Can you hear the clock', accept:'?', max:1},
+      {before:'Wow, the moon is so bright tonight', label:'end of: Wow, the moon', accept:'!', max:1},
+      {before:'Hoot sits on the top shelf', label:'end of: Hoot sits on the top shelf', accept:'.', max:1},
+      {before:'Where did the mouse hide the key', label:'end of: Where did the mouse hide', accept:'?', max:1}
+    ],
+    items:[{text:'?', value:'?'},{text:'?', value:'?'},{text:'!', value:'!'},{text:'.', value:'.'}],
+    nudge:'Read the sentence aloud. Does it ask, tell, or show a strong feeling?',
+    hint:'A sentence that asks needs the mark with a hook. A shout of surprise needs the mark for strong feeling. A calm sentence that tells you something needs just a dot.',
+    praise:'Yes, that mark fits.', done:'Every sentence has the right end mark.',
+    task:'U4R3 L8 End marks'
+  });
+  Station.ask(fx,{
+    prompt:'The frog is ___ over the log. Add -ing to hop.',
+    answers:['hopping'],
+    nudge:'Is the vowel in hop short or long? Check before you add the ending.',
+    hint:'A short vowel with one consonant after it: double that consonant, then add -ing.',
+    praise:'Yes. Double the p, then -ing.',
+    task:'U4R3 L8 ing double'
+  });
+  Station.ask(fx,{
+    prompt:'Hoot is ___ the key under a cushion. Add -ing to hide.',
+    answers:['hiding'],
+    nudge:'Look at the last letter of hide before you add the ending.',
+    hint:'When a word ends in a silent e, take the e away first, then add -ing.',
+    praise:'Yes. Drop the e, then -ing.',
+    task:'U4R3 L8 ing drop e'
+  });
+  pad(8);
+  Station.ask(host('star8'),{
+    prompt:'"We had a good night in the library." Write a stronger word for good.',
+    answers:['brilliant','excellent','fantastic','great','superb','amazing','wonderful','terrific','fabulous','marvellous'],
+    nudge:'Think of a word that means really, really good.',
+    hint:'Imagine the best night you have ever had. What word would you use to tell a friend about it?',
+    praise:'Yes, that is much stronger.',
+    task:'U4R3 S8 Stronger good'
+  });
+
+  /* ============ The door: the exit code ============ */
+  Station.ask(host('doorAsk'),{
+    prompt:'Type the exit code: the eight letters from the locks, in order.',
+    answers:[CODE.toLowerCase()],
+    accept:function(v){ return Station.norm(v).replace(/\s+/g,'') === CODE.toLowerCase(); },
+    nudge:'Check the exit code boxes at the top of the page, from box 1 to box 8.',
+    hint:'Read the letters from box 1 to box 8 and type them with no gaps. Is a box still empty? Go back to that lock first.',
+    praise:'The keypad beeps.',
+    task:'U4R3 Exit code', exitCode:true,
+    onSolved:function(){
+      host('exitDoor').classList.add('free');
+      host('freeNote').classList.add('on');
+    }
+  });
+})();
+</script>
+</body>
+</html>

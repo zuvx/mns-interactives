@@ -31,6 +31,11 @@
     '<symbol id="i-medal" viewBox="0 0 24 24"><circle cx="12" cy="15" r="6"/><path d="m8 3 2 6M16 3l-2 6M9 3h6"/></symbol>',
     '<symbol id="i-clipboard" viewBox="0 0 24 24"><path d="M9 4h6v3H9zM7 5H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1h-2"/><path d="M8 12h8M8 16h5"/></symbol>',
     '<symbol id="i-board" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="1"/><path d="M12 16v4M8 20h8"/></symbol>',
+    // escape room (L3): a padlock shut and sprung, the exit door, a key
+    '<symbol id="i-lock" viewBox="0 0 24 24"><rect x="4.5" y="10.5" width="15" height="11" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/><path d="M12 15v2.5"/></symbol>',
+    '<symbol id="i-unlock" viewBox="0 0 24 24"><rect x="4.5" y="10.5" width="15" height="11" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 7.6-1.8"/><path d="M12 15v2.5"/></symbol>',
+    '<symbol id="i-door" viewBox="0 0 24 24"><path d="M5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16"/><path d="M3 21h18"/><circle cx="15" cy="12.5" r="1"/></symbol>',
+    '<symbol id="i-key" viewBox="0 0 24 24"><circle cx="7.5" cy="15.5" r="4"/><path d="m10.5 12.5 9-9M16 7l2.5 2.5M14 9l2 2"/></symbol>',
     '</svg>'
   ].join('');
 
@@ -278,6 +283,7 @@
         btn.disabled = true;
         box.classList.add('solved');
         record({ task: cfg.task || cfg.prompt, result: 'correct in ' + tries });
+        if (cfg.onSolved) cfg.onSolved();
       } else {
         fb.className = 'ask-fb bad';
         var nudge = cfg.nudge || 'Not quite. Have another look.';
@@ -571,7 +577,8 @@
   /* ---------- Placing: one engine, five layouts ----------
      baskets  sort cards into labelled baskets
      picture  labels onto the parts of a drawn page
-     inline   an end mark onto the gap at the end of a sentence
+     inline   an end mark onto the gap at the end of a sentence, or a
+              joining word onto a gap mid-sentence (t.after)
      join     a piece onto the piece it joins (compound logs, suffix machine)
      roof     report parts onto roof tiles, top to bottom
 
@@ -602,6 +609,7 @@
         var row = el('div', 'inline-row');
         row.appendChild(el('span', 'inline-text', t.before));
         row.appendChild(b);
+        if (t.after) row.appendChild(el('span', 'inline-text', t.after));   // a gap mid-sentence (joining words, L4)
         board.appendChild(row);
       } else board.appendChild(b);
       return P;
@@ -833,6 +841,55 @@
       } });
   }
 
+  /* ---------- Escape room: padlocks and the exit code (L3) ----------
+     A padlock watches every puzzle inside cfg.watch and clicks when all of
+     them are solved. Then its letter lands in its box of #codeStrip. The
+     star question sits outside the watched box, so it never keeps a lock
+     shut. Nothing is saved: a reload resets the locks, like every puzzle. */
+  var locks = window.__locks = [];
+  function padlock(host, cfg) {
+    var L = { n: cfg.n, letter: cfg.letter, done: false, el: host };
+    host.classList.add('padlock');
+    host.setAttribute('role', 'status');
+    function paint() {
+      host.classList.toggle('sprung', L.done);
+      host.innerHTML = L.done
+        ? icon('unlock', 'pad-icon') + '<span class="pad-letter">' + esc(L.letter) + '</span>' +
+          '<span class="pad-text"><b>Click! Lock ' + L.n + ' is done.</b> Your letter is ' + esc(L.letter) +
+          '. It goes in box ' + L.n + ' of the exit code.</span>'
+        : icon('lock', 'pad-icon') +
+          '<span class="pad-text"><b>Lock ' + L.n + ' is still locked.</b> Solve every puzzle above to get its letter.</span>';
+    }
+    function check() {
+      if (L.done) return;
+      var boxes = cfg.watch.querySelectorAll('.ask');
+      if (!boxes.length || !Array.prototype.every.call(boxes, function (b) { return b.classList.contains('solved'); })) return;
+      L.done = true;
+      obs.disconnect();
+      paint();
+      replay(host.querySelector('.pad-letter'), 'land');
+      var slot = document.querySelector('#codeStrip [data-n="' + L.n + '"]');
+      if (slot) {
+        slot.textContent = L.letter;
+        slot.classList.add('got');
+        slot.setAttribute('aria-label', 'Box ' + L.n + ': ' + L.letter);
+        replay(slot, 'land');
+      }
+      var got = locks.filter(function (k) { return k.done; }).length;
+      var strip = document.getElementById('codeStrip');
+      if (strip) strip.setAttribute('aria-label', 'Exit code: ' + got + ' of ' + locks.length + ' letters found');
+      var rail = document.getElementById('rail');
+      if (rail && cfg.step != null && rail.children[cfg.step]) rail.children[cfg.step].classList.add('done');
+      log.push({ task: 'Lock ' + L.n, result: 'done, letter ' + L.letter });
+      var live = document.getElementById('live');
+      if (live) live.textContent = 'Lock ' + L.n + ' is done. Your letter is ' + L.letter + '.';
+    }
+    var obs = new MutationObserver(check);
+    obs.observe(cfg.watch, { subtree: true, attributes: true, attributeFilter: ['class'] });
+    paint();
+    locks.push(L);
+  }
+
   function esc(s) {
     return String(s).replace(/[&<>"]/g, function (c) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
@@ -1020,6 +1077,6 @@
     init: init, icon: icon, record: record,
     ask: ask, choose: choose, order: order, norm: norm,
     memory: memory, sortInto: sortInto, label: label, join: join, highlight: highlight,
-    renderMyWork: renderMyWork
+    padlock: padlock, renderMyWork: renderMyWork
   };
 })();

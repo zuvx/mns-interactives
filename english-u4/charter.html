@@ -76,7 +76,7 @@
 
     <p class="note">Teacher: project this at the start of each week so the class sees the whole unit.
       Rooms are tapped in class and are <b>not saved</b>. Reloading the page clears them, by design.
-      Record the real badges on the printed room card. Rooms without a link are built later in the unit.</p>
+      Record the real badges on the printed room card. In Week 18 the class goes back to Rooms 4 to 7 before the Progress Checks.</p>
   </div>
 
   <p class="note">The Moonlit Library · Collins International Primary English Stage 3 · Unit 4 A Good Read. Works offline. No timers, no leaderboard.</p>
@@ -89,7 +89,7 @@
   Station.init([{icon:'shelf', label:'Library'}]);
 
   /* file:null = a room still to be built. It shows on the shelf so the class
-     sees the whole unit, but has no button and no link yet. */
+     sees the whole unit, but has no button and no link yet. All seven exist now. */
   var SHELVES=[
     {week:'Week 14 · Unit 4 week 1', rooms:[
       {n:1, room:'The Story Shelves', badge:'Shelf Owl', mark:'owl', obj:'3Ri.01 · 3Ri.02 · 3Rv.03',
@@ -99,18 +99,23 @@
        can:'Can read a cover, predict, find facts in a review and swap a tired word.',
        file:'L2-covers-and-reviews-the-reading-nook.html'}]},
     {week:'Week 15 · Review week', rooms:[
-      {n:3, room:'The Lamp Room', badge:'Moon Reader', mark:'moon', obj:'Week 1 review',
-       can:'Can use everything from the first week in a mixed quiz.', file:null, soon:'Coming in Week 15'}]},
+      {n:3, room:'Locked in the Library', badge:'Moon Reader', mark:'moon', obj:'Escape room · Units 1 to 4',
+       can:'Can use the whole term\'s English to solve eight locks and escape.',
+       file:'L3-escape-room-locked-in-the-moonlit-library.html'}]},
     {week:'Week 16 · Unit 4 week 2', rooms:[
-      {n:4, room:'The Map Room', badge:'Trail Finder', mark:'search', obj:'Reading and sentences',
-       can:'Can predict a story, use a dictionary and join ideas with and, so and because.', file:null, soon:'Coming in January'},
-      {n:5, room:'The Word Workshop', badge:'Word Builder', mark:'puzzle', obj:'Prefixes, suffixes, verbs',
-       can:'Can add prefixes and suffixes, and put verbs in the past and the future.', file:null, soon:'Coming in January'}]},
-    {week:'Week 17 · Unit 4 week 3', rooms:[
-      {n:6, room:'The Story Stage', badge:'Voice Star', mark:'talk', obj:'Reading aloud',
-       can:'Can read aloud with expression and spot characters, setting and speech.', file:null, soon:'Coming in January'},
-      {n:7, room:'The Review Desk', badge:'Review Quill', mark:'quill', obj:'Spelling and reviews',
-       can:'Can spell c, k, ck, g and j words and plan a book review.', file:null, soon:'Coming in January'}]}
+      {n:4, room:'The Map Room', badge:'Word Finder', mark:'search', obj:'3Rg.07 · 3Rg.08 · 3Wg.05 · 3Rv.01',
+       can:'Can find verbs, join clauses with and, so and because, and find a word in a dictionary.',
+       file:'L4-clauses-and-dictionary-the-map-room.html'},
+      {n:5, room:'The Word Workshop', badge:'Word Builder', mark:'puzzle', obj:'3Ww.03 · 3Ww.06 · 3Rg.10 · 3Wg.06 · 3Wg.07',
+       can:'Can add prefixes and suffixes, and put verbs in the past and the future.',
+       file:'L5-prefixes-and-tenses-the-word-workshop.html'}]},
+    {week:'Week 17 · Unit 4 week 3 (and Week 18 review)', rooms:[
+      {n:6, room:'The Story Stage', badge:'Voice Star', mark:'talk', obj:'3SLp.02 · 3Ri.06 · 3Ri.10 · 3Wg.02 · 3Wg.03',
+       can:'Can read aloud with expression, name characters and setting, and find the speech.',
+       file:'L6-characters-and-speech-the-story-stage.html'},
+      {n:7, room:'The Review Desk', badge:'Review Quill', mark:'quill', obj:'3Ww.01 · 3Ww.06 · 3Ra.03 · 3Wc.02 · 3Wv.05',
+       can:'Can spell c, k, ck, g and j words and write a review that grabs the reader.',
+       file:'L7-spelling-and-reviews-the-review-desk.html'}]}
   ];
   var ROOMS=[].concat.apply([], SHELVES.map(function(s){ return s.rooms; }));
 

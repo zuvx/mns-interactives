@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Moonlit Library · Room 7: The Review Desk</title>
+<link rel="stylesheet" href="moonlit.css">
+</head>
+<body data-lesson="u4r7">
+<div class="wrap">
+  <header>
+    <div class="spines"></div>
+    <div class="head-body">
+      <svg class="icon icon-lg head-mark" aria-hidden="true" focusable="false"><use href="#i-quill"></use></svg>
+      <div><h1>The Review Desk</h1><p class="sub">Room 7 · c, k, ck, g and j, and a review that grabs the reader</p></div>
+      <div class="pill">Unit 4 · Stage 3 · 3Ww.01 · 3Ww.06 · 3Ra.03 · 3Wc.02 · 3Wv.05</div>
+    </div>
+  </header>
+
+  <div class="toolbar" id="toolbar"></div>
+  <p class="sr-only" id="live" role="status" aria-live="polite"></p>
+
+  <details class="keys">
+    <summary><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-book"></use></svg> Key words: tap to show</summary>
+    <div class="krow">
+      <div class="kcard" data-word="hard sound"><div class="ktext"><b>hard sound</b><span>c as in cot, g as in gate.</span></div></div>
+      <div class="kcard" data-word="soft sound"><div class="ktext"><b>soft sound</b><span>c as in ice, g as in giant.</span></div></div>
+      <div class="kcard" data-word="review"><div class="ktext"><b>review</b><span>Writing that tells you about a book and what someone thinks of it.</span></div></div>
+      <div class="kcard" data-word="rating"><div class="ktext"><b>rating</b><span>A score for the book, often in stars.</span></div></div>
+    </div>
+  </details>
+
+  <nav class="rail" id="rail" aria-label="Lesson steps"></nav>
+
+  <section class="screen on" data-s="0"><div class="card">
+    <span class="tag"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-moon"></use></svg> Room 7</span>
+    <h2>The review desk</h2>
+    <p class="lead" data-voice="daniel" data-read="Hoot's desk is covered in notes. She's writing a book review for the library wall, but some of her words are spelt wrong. Help her fix them, then help her write a review that grabs the reader.">
+      Hoot's desk is covered in notes. She's writing a book review for the library wall, but
+      some of her words are spelt wrong. Help her fix them, then help her write a review that
+      grabs the reader.</p>
+    <div class="think"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-talk"></use></svg>
+      <div><b>Think.</b> A friend tells you about a book. What would get you to read it?</div></div>
+    <div class="btnrow"><button class="btn" type="button" onclick="go(1)">Spelling</button></div>
+  </div></section>
+
+  <section class="screen" data-s="1"><div class="card">
+    <span class="tag"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-pen"></use></svg> Spelling</span>
+    <h2>Three ways to spell one sound</h2>
+    <p class="lead" data-read="Cup and kite start with the same sound. Before a, o or u, write c. Before e or i, write k. At the end of a short word, after a short vowel, write c k, as in neck.">
+      <i>cup</i> and <i>kite</i> start with the same sound. Before <b>a, o</b> or <b>u</b>, write
+      <b>c</b>. Before <b>e</b> or <b>i</b>, write <b>k</b>. At the end of a short word, after a
+      short vowel, write <b>ck</b>, as in <i>neck</i>.</p>
+    <div id="ckAsk"></div>
+    <h3>Soft c, soft g and j</h3>
+    <p class="lead" data-read="Before e, i or y, c and g are often soft. C sounds like s, as in ice. G sounds like j, as in giant. Before a, o or u they're hard. For a soft sound before a, o or u, write j, as in jam.">
+      Before <b>e, i</b> or <b>y</b>, c and g are often <b>soft</b>: <i>ice, giant</i>. Before
+      <b>a, o</b> or <b>u</b> they're <b>hard</b>: <i>cot, gate</i>. For a soft sound before a, o
+      or u, write <b>j</b>, as in <i>jam</i>.</p>
+    <div id="softAsk"></div>
+    <div class="quest"><div class="q">In your English book</div>
+      Student's Book page 38, Spelling, questions 1 and 2.</div>
+    <div class="btnrow"><button class="btn ghost" type="button" onclick="go(2)">Next: a book review</button></div>
+  </div></section>
+
+  <section class="screen" data-s="2"><div class="card">
+    <span class="tag"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-book"></use></svg> A book review</span>
+    <h2>What goes in a book review?</h2>
+    <p class="lead" data-read="A good book review has the title and the writer, a first sentence that grabs you, what happens, an opinion and a rating. Read Pip's review.">
+      A good book review has the <b>title</b> and the <b>writer</b>, a <b>first sentence</b> that
+      grabs you, <b>what happens</b>, an <b>opinion</b> and a <b>rating</b>. Read Pip's review.</p>
+    <div class="passage" data-voice="daniel" data-read="Captain Bea and the Cloud Ship, by Ravi Moss. Reviewed by Pip. If you like adventures in the sky, this book is for you! Captain Bea sails a ship built from cloud, with her parrot, Mango. One stormy night, the ship gets stuck on a mountain top, and Mango has to fly for help. My favourite part is when Mango talks to the wind. I think the ending is a bit too quick, but it's still a brilliant read. Four stars.">
+      <h3>Captain Bea and the Cloud Ship <span class="by">by Ravi Moss</span></h3>
+      <p class="reviewer">Reviewed by Pip</p>
+      <p>If you like adventures in the sky, this book is for you!</p>
+      <p>Captain Bea sails a ship built from cloud, with her parrot, Mango. One stormy night, the
+        ship gets stuck on a mountain top, and Mango has to fly for help.</p>
+      <p>My favourite part is when Mango talks to the wind. I think the ending is a bit too quick,
+        but it's still a brilliant read.</p>
+      <p class="reviewer">Rating: four stars out of five</p>
+    </div>
+    <div id="reviewAsk" class="review-board"></div>
+    <div class="btnrow"><button class="btn ghost" type="button" onclick="go(3)">Next: the first sentence</button></div>
+  </div></section>
+
+  <section class="screen" data-s="3"><div class="card">
+    <span class="tag"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-quill"></use></svg> The first sentence</span>
+    <h2>Grab the reader</h2>
+    <p class="lead" data-read="The first sentence of a review should grab the reader. Tell them where the story happens and who is in it, or ask them a question.">
+      The first sentence of a review should <b>grab the reader</b>. Tell them where the story
+      happens and who is in it, or ask them a question.</p>
+    <div id="firstAsk"></div>
+    <div class="quest"><div class="q">In your English book</div>
+      Plan your review of the class book with the planning frame. Write a first sentence that grabs the reader.</div>
+    <div class="btnrow"><button class="btn ghost" type="button" onclick="go(4)">Next: room card</button></div>
+  </div></section>
+
+  <section class="screen" data-s="4"><div class="card">
+    <span class="tag"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-medal"></use></svg> Room card</span>
+    <h2>Light the lamp in Room 7 and earn the Review Quill badge</h2>
+    <p class="lead" data-read="Answer these on screen. The star question is an extra challenge.">
+      Answer these on screen. The star question is an extra challenge.</p>
+    <div id="badgeAsk"></div>
+    <div class="star-q"><p class="star-h"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-star"></use></svg> Star question <span>an extra challenge</span></p>
+      <div id="starAsk"></div></div>
+    <div class="mywork" id="mywork"></div>
+    <div class="licence"><h3><svg class="icon icon-lg" aria-hidden="true" focusable="false"><use href="#i-quill"></use></svg> Room 7 · Review Quill</h3>
+      <div style="font-weight:700">Stamp this when you can choose c, k, ck, g or j, and plan a review with a first sentence that grabs the reader.</div>
+      <div><span class="stamp" id="stamp">LAMP LIT</span></div>
+      <div class="btnrow" style="justify-content:center"><button class="btn moon" type="button" id="stampBtn">Light my lamp</button></div>
+    </div>
+    <p class="note">That's the last room. In Week 18, go back to Rooms 4 to 7 to get ready for the Progress Checks.
+      Teacher: check the review plan and the Session summary before you give the badge.</p>
+  </div></section>
+
+  <div class="summary" id="summary" role="region" aria-label="Session summary">
+    <h3>Session summary</h3>
+    <div data-summary-body></div>
+    <p class="privacy">Held in memory only. Nothing is saved and nothing leaves this device. It disappears when the page reloads.</p>
+  </div>
+
+  <p class="note">The Moonlit Library · Stage 3 · Unit 4 A Good Read · Room 7 (3Ww.01, 3Ww.06, 3Ra.03, 3Wc.02, 3Wv.05). Works offline. No timers, no leaderboard.</p>
+</div>
+
+<script src="moonlit.js"></script>
+<script>
+(function(){
+  'use strict';
+
+  Station.init([
+    {icon:'moon',   label:'Welcome'},
+    {icon:'pen',    label:'Spelling'},
+    {icon:'book',   label:'A book review'},
+    {icon:'quill',  label:'First sentence'},
+    {icon:'medal',  label:'Room card'}
+  ], {onEnter:function(n){ if(n===4) Station.renderMyWork(); }});
+
+  function host(id){ return document.getElementById(id); }
+
+  /* ============ c, k or ck ============ */
+  var ck=host('ckAsk');
+  Station.highlight(ck,{
+    prompt:'Hoot’s note has four spelling mistakes. Tap each word that is spelt wrong.',
+    pens:[{id:'fix', label:'spelt wrong'}],
+    sentences:[
+      'Hoot put her [kap:fix] on the desk.',
+      'A [blak:fix] cat sat by the clock.',
+      'The [kold:fix] wind blew the [sok:fix] off the bed.'
+    ],
+    nudge:'Say each word with a c or k sound. Does its spelling follow the rule?',
+    blank:'That word is spelt right. Keep hunting.',
+    hint:'Check the letter after a c or k at the start: a, o or u needs c. At the end of a short word, after a short vowel, the sound needs two letters.',
+    praise:'Yes, that one needs fixing.', done:'All four mistakes found. Write them correctly in your Word book.',
+    task:'U4R7 Spot the mistakes'
+  });
+  Station.choose(ck,{
+    prompt:'Which spelling is right? "The ___ swims on the pond."',
+    options:[
+      {text:'duk', why:'After a short vowel at the end of a short word, one letter isn’t enough.'},
+      {text:'duc', why:'A short word doesn’t end in c for this sound. Check the rule for the end of a word.'},
+      {text:'duck', why:'Yes. Short vowel u, then ck at the end.'}
+    ],
+    answer:2, task:'U4R7 Spell duck'
+  });
+
+  /* ============ Hard and soft c and g, and j ============ */
+  var sf=host('softAsk');
+  Station.sortInto(sf,{
+    prompt:'Hard or soft? Drag each word into a basket, or tap it and then a basket.',
+    targets:[{label:'Hard c, as in cot', accept:'hard-c'},{label:'Soft c, as in ice', accept:'soft-c'},
+             {label:'Hard g, as in gate', accept:'hard-g'},{label:'Soft g, as in giant', accept:'soft-g'}],
+    items:[
+      {text:'cake', value:'hard-c'}, {text:'curl', value:'hard-c'}, {text:'rice', value:'soft-c'}, {text:'pencil', value:'soft-c'},
+      {text:'gold', value:'hard-g'}, {text:'gum', value:'hard-g'}, {text:'huge', value:'soft-g'}, {text:'stage', value:'soft-g'}
+    ],
+    nudge:'Say the word aloud. Is the c or g hard or soft?',
+    hint:'Look at the letter straight after the c or g. An e, i or y often turns it soft. An a, o or u keeps it hard.',
+    praise:'Yes.', done:'All eight sorted by sound.',
+    task:'U4R7 Hard or soft'
+  });
+  Station.choose(sf,{
+    prompt:'Which spelling is right? "Pip pours milk from a ___."',
+    options:[
+      {text:'gug', why:'g before u gives a hard sound, as in gum. This word starts with a soft sound.'},
+      {text:'jug', why:'Yes. Before u, the soft sound is spelt j.'},
+      {text:'jugg', why:'This short word ends with just one letter after the u, like bag and dog.'}
+    ],
+    answer:1, task:'U4R7 Spell jug'
+  });
+
+  /* ============ A book review ============ */
+  var STARS='<span class="rv-stars">'+Station.icon('star')+Station.icon('star')+Station.icon('star')+Station.icon('star')+'</span>';
+  var rv=host('reviewAsk');
+  Station.label(rv,{
+    prompt:'Label Pip’s review. Drag each label onto the part it names, or tap a label and then the part.',
+    targets:[
+      {label:'Part A', aria:'Part A: Captain Bea and the Cloud Ship by Ravi Moss', accept:'title', max:1,
+       html:'<span class="cv-title">Captain Bea and the Cloud Ship</span> <span class="cv-by">by Ravi Moss</span>'},
+      {label:'Part B', aria:'Part B: If you like adventures in the sky, this book is for you!', accept:'opener', max:1,
+       html:'If you like adventures in the sky, this book is for you!'},
+      {label:'Part C', aria:'Part C: One stormy night, the ship gets stuck on a mountain top', accept:'plot', max:1,
+       html:'One stormy night, the ship gets stuck on a mountain top'},
+      {label:'Part D', aria:'Part D: I think the ending is a bit too quick', accept:'opinion', max:1,
+       html:'I think the ending is a bit too quick'},
+      {label:'Part E', aria:'Part E: four stars', accept:'rating', max:1, html:STARS}
+    ],
+    items:[
+      {text:'title and writer', value:'title'}, {text:'first sentence', value:'opener'},
+      {text:'what happens', value:'plot'}, {text:'opinion', value:'opinion'}, {text:'rating', value:'rating'}
+    ],
+    nudge:'Read each part. What job does it do in the review?',
+    hint:'The book’s name and the word by come at the top. The first line hooks you in. Words like I think show what someone feels. The stars give the book a score.',
+    praise:'Yes, that label fits.', done:'Every part of the review is labelled.',
+    task:'U4R7 Label the review'
+  });
+  Station.ask(rv,{
+    prompt:'What is the name of Captain Bea’s parrot?', fromText:true,
+    answers:['Mango'],
+    nudge:'The key word is parrot. Find it in the review.',
+    hint:'Find the word parrot. The name comes straight after it.',
+    praise:'Yes. The key word led you to it.',
+    task:'U4R7 Parrot name'
+  });
+  Station.choose(rv,{
+    prompt:'Which one does NOT belong in a book review?',
+    options:[
+      {text:'the title and the writer', why:'A review needs these, so readers can find the book.'},
+      {text:'what you think of the book', why:'Your opinion is the heart of a review.'},
+      {text:'the whole ending, so nobody needs to read it', why:'Yes. A good review keeps the ending a secret.'}
+    ],
+    answer:2, task:'U4R7 Not in a review'
+  });
+
+  /* ============ The first sentence ============ */
+  var fs=host('firstAsk');
+  Station.choose(fs,{
+    prompt:'Which first sentence grabs the reader best?',
+    options:[
+      {text:'This is a book.', why:'It is true, but it tells the reader nothing about the story.'},
+      {text:'High above the sea, brave Captain Bea sails a ship built from cloud.', why:'Yes. It tells you where, who and what, all in one sentence.'},
+      {text:'I read a book about a ship.', why:'Which ship? Where? Who is in it? Give the reader more.'}
+    ],
+    answer:1, task:'U4R7 Best first sentence'
+  });
+  Station.order(fs,{
+    prompt:'Build a first sentence that grabs the reader. Tap a card, then tap another to swap them.',
+    items:[
+      {text:'is scared of the dark,', pos:3}, {text:'until she meets a glow-worm.', pos:4},
+      {text:'Deep in a snowy forest,', pos:1}, {text:'a little fox called Ember', pos:2}
+    ],
+    nudge:'Find the card with a capital letter. Which card ends with a full stop?',
+    hint:'Start with where the story happens. Then who it is about, then her problem, then what changes.',
+    praise:'That first sentence grabs the reader.',
+    task:'U4R7 Build a first sentence'
+  });
+
+  /* ============ Room card ============ */
+  var bd=host('badgeAsk');
+  Station.choose(bd,{
+    prompt:'When do you write ck?',
+    options:[
+      {text:'At the start of a word', why:'No word starts with ck. Think about where you met it today.'},
+      {text:'Before e or i', why:'Before e or i, the hard sound is spelt k on its own.'},
+      {text:'At the end of a short word, after a short vowel', why:'Yes, as in neck and sock.'}
+    ],
+    answer:2, task:'U4R7 Card ck'
+  });
+  Station.choose(bd,{
+    prompt:'What should the first sentence of a review do?',
+    options:[
+      {text:'Grab the reader', why:'Yes. Tell them where, who or what, so they want to read on.'},
+      {text:'Tell the ending', why:'Keep the ending secret, or nobody needs to read the book.'},
+      {text:'List every character', why:'That is a lot to read. Pick the main one and say where they are.'}
+    ],
+    answer:0, task:'U4R7 Card first sentence'
+  });
+  Station.choose(host('starAsk'),{
+    prompt:'circus has two c’s. Which one is soft?',
+    options:[
+      {text:'The first c', why:'Yes. It comes before i, so it sounds like s. The second one comes before u, so it is hard.'},
+      {text:'The second c', why:'Look at the letter straight after it. Which vowels keep a c hard?'},
+      {text:'Both of them', why:'Say circus slowly. Do both c’s sound the same?'}
+    ],
+    answer:0, task:'U4R7 Star circus'
+  });
+})();
+</script>
+</body>
+</html>

@@ -390,3 +390,70 @@ header{position:relative;margin-top:.5rem;border-radius:20px;overflow:hidden;box
 /* Browser surfaces in the library's colours */
 ::selection{background:var(--moon);color:var(--ink)}
 input{caret-color:var(--ruby-deep)}
+
+/* ============ Escape room (L3): exit code, padlocks, star questions, the door ============
+   One moving thing per moment: a sprung padlock's letter lands (220ms) and
+   its box in the code strip lands with it; the door swings once at the end
+   (420ms). Reduced motion makes both instant. */
+.codebar{margin:.75rem 0 .25rem;background:var(--night);color:var(--paper);border-radius:16px;
+  padding:.625rem .75rem;display:flex;align-items:center;gap:.75rem;flex-wrap:wrap;box-shadow:var(--shadow)}
+.codebar-l{display:inline-flex;align-items:center;gap:.375rem;font-family:var(--display);font-weight:700;
+  color:var(--moon);font-size:1rem}
+.slots{display:flex;gap:.375rem;flex:1 1 16rem;min-width:0}
+.slot{flex:1 1 0;min-width:0;max-width:3.25rem;height:3rem;border-radius:10px;border:3px dashed var(--dusk);
+  background:rgba(255,255,255,.06);display:flex;align-items:center;justify-content:center;
+  font-family:var(--display);font-weight:700;font-size:1.5rem;color:var(--starlight)}
+.slot i{font-style:normal;font-size:.8125rem;color:var(--starlight);opacity:.8}
+.slot.got{border:3px solid var(--moon-deep);background:var(--moon);color:var(--ink)}
+.rail button.done{background:#E9F5EE;color:var(--ok-deep)}
+.rail button.done[aria-current="step"]{background:var(--lamp);color:var(--paper)}
+
+.padlock{display:flex;align-items:center;gap:.875rem;margin:1rem 0 .25rem;padding:.875rem 1rem;
+  border-radius:16px;background:var(--vellum);border:3px solid var(--vellum-2);transition:border-color .25s var(--ease-out)}
+.pad-icon{width:2.5rem;height:2.5rem;flex:0 0 auto;color:var(--slate)}
+.pad-text{flex:1;font-size:1rem}
+.pad-text b{display:block;font-family:var(--display);color:var(--night)}
+.padlock.sprung{border-color:var(--moon-deep);background:#FFF8E3}
+.padlock.sprung .pad-icon{color:var(--ok)}
+.pad-letter{flex:0 0 auto;width:3.5rem;height:3.5rem;border-radius:12px;background:var(--moon);color:var(--ink);
+  border:3px solid var(--moon-deep);display:flex;align-items:center;justify-content:center;
+  font-family:var(--display);font-weight:700;font-size:2rem}
+
+.star-q{margin-top:1rem;border-top:3px dotted var(--vellum-2);padding-top:.5rem}
+.star-h{display:flex;align-items:center;gap:.5rem;margin:.25rem 0 0;font-family:var(--display);font-weight:700;color:var(--night)}
+.star-h .icon{color:var(--moon-deep);width:1.5rem;height:1.5rem}
+.star-h span{font-weight:400;font-size:.9375rem;color:var(--slate)}
+
+.door-wrap{display:flex;justify-content:center;margin:1rem 0}
+.door{position:relative;width:11rem;height:14rem;border-radius:5.5rem 5.5rem 6px 6px;
+  background:radial-gradient(circle at 50% 40%, var(--moon) 0 30%, #FBE7A6 60%, var(--vellum) 100%);
+  border:6px solid #3E2713;overflow:hidden;perspective:700px}
+.door-leaf{position:absolute;inset:0;border-radius:5rem 5rem 0 0;background:#6B4A2B;transform-origin:left center;
+  transition:transform .42s var(--ease-out);display:flex;align-items:center;justify-content:flex-end;padding-right:1rem;
+  background-image:linear-gradient(90deg,rgba(0,0,0,.12) 0 2px,transparent 2px 50%,rgba(0,0,0,.12) 50% calc(50% + 2px),transparent calc(50% + 2px))}
+.door-leaf .icon{width:2rem;height:2rem;color:var(--moon)}
+.door.free .door-leaf{transform:rotateY(-78deg)}
+.door .owl{position:absolute;left:50%;bottom:1.25rem;transform:translateX(-50%);width:4rem;height:4rem;color:var(--night)}
+.free-note{display:none;text-align:center;font-size:1.0625rem}
+.free-note.on{display:block}
+
+/* Joining words (L4): the gap sits mid-sentence and takes a whole word */
+.joiners .place-inline .drop{width:auto;min-width:7.5rem;padding:0 .5rem}
+.joiners .place-inline .tile{font-size:1.25rem;min-width:6rem}
+.joiners .place-inline .placed{font-size:1.125rem}
+.joiners .inline-row{margin:.25rem 0 .5rem}
+
+/* A dictionary page (L4): guide words at the top, entries below */
+.dict .guide{display:flex;justify-content:space-between;font-weight:700;color:var(--slate);
+  border-bottom:2px solid var(--vellum-2);padding-bottom:.25rem;margin:0 0 .5rem}
+.dict dl{margin:0}
+.dict dt{font-weight:700;color:var(--night);font-size:1.125rem;margin-top:.375rem}
+.dict dd{margin:0 0 .25rem 1rem}
+
+/* Review parts (L7): the label board holds a review, not a cover */
+.review-board .drop-art{color:var(--ink);font-family:var(--body);font-size:1rem;line-height:1.35}
+.review-board .rv-stars{display:flex;gap:.25rem;justify-content:center}
+.review-board .rv-stars .icon{width:1.75rem;height:1.75rem;color:var(--moon-deep);fill:var(--moon)}
+
+/* A second skill on the same screen (L6 short forms, L7 soft c and g) */
+.screen > .card > h3{margin:1.5rem 0 .25rem;padding-top:1rem;border-top:3px dotted var(--vellum-2);color:var(--night);font-size:1.25rem}
