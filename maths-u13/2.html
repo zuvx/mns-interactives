@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wafi's Shop · Counter 2: Basket</title>
+<link rel="stylesheet" href="shop.css">
+</head>
+<body data-lesson="u13-l2">
+<div class="wrap">
+  <header>
+    <div class="waves"></div>
+    <div class="head-body">
+      <svg class="icon icon-lg head-mark" aria-hidden="true" focusable="false"><use href="#i-shop"></use></svg>
+      <div><h1>Wafi's Shop</h1><p class="sub">Counter 2 · Basket</p></div>
+      <div class="pill">Unit 13 · Lesson 2 · 3Nm.02</div>
+    </div>
+  </header>
+
+  <nav class="counters" id="counters" aria-label="Walk to another counter"></nav>
+  <div class="toolbar" id="toolbar"></div>
+  <p class="sr-only" id="live" role="status" aria-live="polite"></p>
+
+  <details class="keys">
+    <summary><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-scroll"></use></svg> Key words: tap to open</summary>
+    <div class="krow">
+      <div class="kcard" data-word="total"><div class="ktext"><b>total</b><span>All the prices added together.</span></div></div>
+      <div class="kcard" data-word="add"><div class="ktext"><b>add</b><span>Put amounts together to find how much altogether.</span></div></div>
+      <div class="kcard" data-word="dinar"><div class="ktext"><b>dinar</b><span>1 dinar is 1000 fils.</span></div></div>
+      <div class="kcard" data-word="check"><div class="ktext"><b>check</b><span>Work it out again another way to make sure.</span></div></div>
+    </div>
+  </details>
+
+  <nav class="rail" id="rail" aria-label="Shop steps"></nav>
+
+  <section class="screen on" data-s="0"><div class="card">
+    <span class="tag"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-door"></use></svg> Welcome</span>
+    <h2>Welcome to Wafi's Shop!</h2>
+    <p class="lead">Wafi wants some new things for himself and his room. Pick anything you like from the shelf and do the maths to buy it. Then look at Wafi!</p>
+    <div class="stage big" data-room></div>
+    <h3>How this counter works</h3>
+    <ol class="steps">
+      <li>Tap two things on the shelf. They go in your basket.</li>
+      <li>Add the two prices to find the total.</li>
+      <li>Sometimes Wafi has an order for you. Help him!</li>
+    </ol>
+    <div class="think"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-talk"></use></svg><div><b>Remember:</b> add the dinars, then the fils. 1000 fils make one more dinar.</div></div>
+    <div class="btnrow"><button class="btn" type="button" onclick="go(1)">Go to the counter</button></div>
+  </div></section>
+
+  <section class="screen" data-s="1"><div class="card">
+    <span class="tag"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-shop"></use></svg> Counter 2</span>
+    <h2>Basket</h2>
+    <div class="shop-top">
+      <div class="stage" data-room></div>
+      <div id="order"></div>
+    </div>
+    <h3>The shelf</h3>
+    <p class="shelf-lock" id="shelfLock" hidden>The shelf is waiting. Help Wafi with his order first.</p>
+    <div class="shelf" id="shelf"></div>
+    <div class="counter" id="counter"><p class="counter-start">Tap two things on the shelf to fill your basket.</p></div>
+    <div class="btnrow"><button class="btn sea" type="button" onclick="go(2)">Go to Wafi's room</button></div>
+  </div></section>
+
+  <section class="screen" data-s="2"><div class="card">
+    <span class="tag"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-home"></use></svg> Wafi's room</span>
+    <h2>Wafi's room</h2>
+    <div class="stage big" data-room></div>
+    <p class="bought" id="bought"></p>
+    <div class="mywork" id="mywork"></div>
+    <p class="note">Teacher: the points and the things bought are kept in memory only. A reload starts the shop again.</p>
+  </div></section>
+
+  <div class="summary" id="summary" role="region" aria-label="Session summary">
+    <h3>Session summary</h3>
+    <div data-summary-body></div>
+    <p class="privacy">Held in memory only. Nothing is saved and nothing leaves this device. It disappears when the page reloads.</p>
+  </div>
+
+  <p class="note">Wafi's Shop · Stage 3 · Unit 13, Lesson 2 (3Nm.02). Bahraini dinars. Works offline. No timers.</p>
+</div>
+
+<!-- check-shop.js re-derives every answer from this block and guards the Progress Check. -->
+<script type="application/json" id="data">
+{
+ "items": [
+  {
+   "id": "cap",
+   "price": 2500
+  },
+  {
+   "id": "sunhat",
+   "price": 3250
+  },
+  {
+   "id": "glasses",
+   "price": 1750
+  },
+  {
+   "id": "scarf",
+   "price": 2150
+  },
+  {
+   "id": "bowtie",
+   "price": 950
+  },
+  {
+   "id": "redshirt",
+   "price": 4500
+  },
+  {
+   "id": "greenshirt",
+   "price": 4250
+  },
+  {
+   "id": "football",
+   "price": 3000
+  },
+  {
+   "id": "icecream",
+   "price": 650
+  },
+  {
+   "id": "balloon",
+   "price": 400
+  },
+  {
+   "id": "lamp",
+   "price": 6500
+  },
+  {
+   "id": "plant",
+   "price": 5250
+  },
+  {
+   "id": "rug",
+   "price": 8000
+  },
+  {
+   "id": "poster",
+   "price": 1600
+  },
+  {
+   "id": "teddy",
+   "price": 4750
+  },
+  {
+   "id": "fishbowl",
+   "price": 6050
+  }
+ ],
+ "orders": [
+  {
+   "kind": "three",
+   "ids": [
+    "cap",
+    "bowtie",
+    "balloon"
+   ]
+  },
+  {
+   "kind": "check",
+   "ids": [
+    "scarf",
+    "teddy"
+   ],
+   "said": 6800
+  },
+  {
+   "kind": "three",
+   "ids": [
+    "sunhat",
+    "glasses",
+    "poster"
+   ]
+  }
+ ]
+}
+</script>
+<script src="shop-art.js"></script>
+<script src="shop.js"></script>
+<script>
+(function(){
+  'use strict';
+  var D = JSON.parse(document.getElementById('data').textContent);
+  var W = Shop;
+  W.init([{icon:'door', label:'Start'}, {icon:'shop', label:'Counter'}, {icon:'home', label:"Wafi's room"}],
+    {counter:2, onEnter:function(n){ if (n === 2) W.renderMyWork(); }});
+  function name(it){ return ShopArt.ITEMS[it.id].name; }
+  function byId(id){ return D.items.filter(function(it){ return it.id === id; })[0]; }
+
+  var ADD = { nudge:'Add the dinars first, then add the fils.',
+    hint:'Add the dinars. Then add the fils. If the fils make 1000 or more, that is one more dinar. Write the total with three digits after the point.' };
+  function sum(list){ return list.reduce(function(a, it){ return a + it.price; }, 0); }
+  function said(list){ return list.map(function(it){ return 'the ' + name(it) + ' (' + W.bd(it.price) + ')'; }).join(', ').replace(/, ([^,]*)$/, ' and $1'); }
+  W.store({ items:D.items, pick:2,
+    task:function(host, picked, done){
+      W.ask(host, {prompt:'Your basket has ' + said(picked) + '. What is the total?', money:true, answer:W.bdAnswer(sum(picked)),
+        task:'Total of the ' + picked.map(name).join(' and '), nudge:ADD.nudge, hint:ADD.hint, onSolved:done});
+    },
+    orders: D.orders.map(function(o){
+      var list = o.ids.map(byId);
+      return function(host, done){
+        if (o.kind === 'three') W.ask(host, {prompt:'Wafi wants ' + said(list) + '. What is the total?', money:true,
+          answer:W.bdAnswer(sum(list)), task:"Wafi's order: three things",
+          nudge:'Add two of the prices first, then add the third.',
+          hint:'Add all the dinars. Then add all the fils. Every 1000 fils is one more dinar.', onSolved:done});
+        if (o.kind === 'check') {
+          var fin = W.after(2, done), right = sum(list) === o.said;
+          W.choose(host, {prompt:'Wafi adds ' + said(list) + '. He says the total is ' + W.bd(o.said) + '. Is he right?',
+            options:['Yes, he is right', 'No, it is more than that', 'No, it is less than that'],
+            answer: right ? 0 : (sum(list) > o.said ? 1 : 2), task:"Wafi's order: check his total",
+            nudge:'Add them yourself, then compare.', hint:'Add the dinars, then the fils. Look at the fils carefully: did Wafi add them right?', onSolved:fin});
+          W.ask(host, {prompt:'What is the right total?', money:true, answer:W.bdAnswer(sum(list)), task:"Wafi's order: the right total",
+            nudge:ADD.nudge, hint:ADD.hint, onSolved:fin});
+        }
+      };
+    })
+  });
+
+})();
+</script>
+</body>
+</html>

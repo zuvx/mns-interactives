@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wafi's Shop · Counter 3: Change</title>
+<link rel="stylesheet" href="shop.css">
+</head>
+<body data-lesson="u13-l3">
+<div class="wrap">
+  <header>
+    <div class="waves"></div>
+    <div class="head-body">
+      <svg class="icon icon-lg head-mark" aria-hidden="true" focusable="false"><use href="#i-shop"></use></svg>
+      <div><h1>Wafi's Shop</h1><p class="sub">Counter 3 · Change</p></div>
+      <div class="pill">Unit 13 · Lesson 3 · 3Nm.02</div>
+    </div>
+  </header>
+
+  <nav class="counters" id="counters" aria-label="Walk to another counter"></nav>
+  <div class="toolbar" id="toolbar"></div>
+  <p class="sr-only" id="live" role="status" aria-live="polite"></p>
+
+  <details class="keys">
+    <summary><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-scroll"></use></svg> Key words: tap to open</summary>
+    <div class="krow">
+      <div class="kcard" data-word="change"><div class="ktext"><b>change</b><span>The money you get back when you pay with more than the price.</span></div></div>
+      <div class="kcard" data-word="count on"><div class="ktext"><b>count on</b><span>Start at the price and count up to the note.</span></div></div>
+      <div class="kcard" data-word="note"><div class="ktext"><b>note</b><span>Paper money: half a dinar, 1, 5, 10 and 20 dinars.</span></div></div>
+    </div>
+  </details>
+
+  <nav class="rail" id="rail" aria-label="Shop steps"></nav>
+
+  <section class="screen on" data-s="0"><div class="card">
+    <span class="tag"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-door"></use></svg> Welcome</span>
+    <h2>Welcome to Wafi's Shop!</h2>
+    <p class="lead">Wafi wants some new things for himself and his room. Pick anything you like from the shelf and do the maths to buy it. Then look at Wafi!</p>
+    <div class="stage big" data-room></div>
+    <h3>How this counter works</h3>
+    <ol class="steps">
+      <li>Tap something on the shelf.</li>
+      <li>You pay with a note. Count on from the price to the note to find your change.</li>
+      <li>Sometimes Wafi has an order for you. Help him!</li>
+    </ol>
+    <div class="think"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-talk"></use></svg><div><b>Remember:</b> count on from the price to the next whole dinar, then on to the note.</div></div>
+    <div class="btnrow"><button class="btn" type="button" onclick="go(1)">Go to the counter</button></div>
+  </div></section>
+
+  <section class="screen" data-s="1"><div class="card">
+    <span class="tag"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-shop"></use></svg> Counter 3</span>
+    <h2>Change</h2>
+    <div class="shop-top">
+      <div class="stage" data-room></div>
+      <div id="order"></div>
+    </div>
+    <h3>The shelf</h3>
+    <p class="shelf-lock" id="shelfLock" hidden>The shelf is waiting. Help Wafi with his order first.</p>
+    <div class="shelf" id="shelf"></div>
+    <div class="counter" id="counter"><p class="counter-start">Tap something on the shelf to buy it for Wafi.</p></div>
+    <div class="btnrow"><button class="btn sea" type="button" onclick="go(2)">Go to Wafi's room</button></div>
+  </div></section>
+
+  <section class="screen" data-s="2"><div class="card">
+    <span class="tag"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-home"></use></svg> Wafi's room</span>
+    <h2>Wafi's room</h2>
+    <div class="stage big" data-room></div>
+    <p class="bought" id="bought"></p>
+    <div class="mywork" id="mywork"></div>
+    <p class="note">Teacher: the points and the things bought are kept in memory only. A reload starts the shop again.</p>
+  </div></section>
+
+  <div class="summary" id="summary" role="region" aria-label="Session summary">
+    <h3>Session summary</h3>
+    <div data-summary-body></div>
+    <p class="privacy">Held in memory only. Nothing is saved and nothing leaves this device. It disappears when the page reloads.</p>
+  </div>
+
+  <p class="note">Wafi's Shop · Stage 3 · Unit 13, Lesson 3 (3Nm.02). Bahraini dinars. Works offline. No timers.</p>
+</div>
+
+<!-- check-shop.js re-derives every answer from this block and guards the Progress Check. -->
+<script type="application/json" id="data">
+{
+ "items": [
+  {
+   "id": "cap",
+   "price": 2750,
+   "note": 5000
+  },
+  {
+   "id": "sunhat",
+   "price": 3850,
+   "note": 5000
+  },
+  {
+   "id": "glasses",
+   "price": 1750,
+   "note": 5000
+  },
+  {
+   "id": "scarf",
+   "price": 650,
+   "note": 1000
+  },
+  {
+   "id": "bowtie",
+   "price": 800,
+   "note": 1000
+  },
+  {
+   "id": "redshirt",
+   "price": 4250,
+   "note": 5000
+  },
+  {
+   "id": "greenshirt",
+   "price": 6250,
+   "note": 10000
+  },
+  {
+   "id": "football",
+   "price": 3000,
+   "note": 5000
+  },
+  {
+   "id": "icecream",
+   "price": 450,
+   "note": 1000
+  },
+  {
+   "id": "balloon",
+   "price": 300,
+   "note": 500
+  },
+  {
+   "id": "lamp",
+   "price": 7250,
+   "note": 10000
+  },
+  {
+   "id": "plant",
+   "price": 5750,
+   "note": 10000
+  },
+  {
+   "id": "rug",
+   "price": 14500,
+   "note": 20000
+  },
+  {
+   "id": "poster",
+   "price": 1450,
+   "note": 5000
+  },
+  {
+   "id": "teddy",
+   "price": 8750,
+   "note": 10000
+  },
+  {
+   "id": "fishbowl",
+   "price": 12500,
+   "note": 20000
+  }
+ ],
+ "orders": [
+  {
+   "kind": "two",
+   "ids": [
+    "scarf",
+    "football"
+   ],
+   "note": 5000
+  },
+  {
+   "kind": "two",
+   "ids": [
+    "bowtie",
+    "glasses"
+   ],
+   "note": 5000
+  },
+  {
+   "kind": "two",
+   "ids": [
+    "icecream",
+    "teddy"
+   ],
+   "note": 10000
+  }
+ ]
+}
+</script>
+<script src="shop-art.js"></script>
+<script src="shop.js"></script>
+<script>
+(function(){
+  'use strict';
+  var D = JSON.parse(document.getElementById('data').textContent);
+  var W = Shop;
+  W.init([{icon:'door', label:'Start'}, {icon:'shop', label:'Counter'}, {icon:'home', label:"Wafi's room"}],
+    {counter:3, onEnter:function(n){ if (n === 2) W.renderMyWork(); }});
+  function name(it){ return ShopArt.ITEMS[it.id].name; }
+  function byId(id){ return D.items.filter(function(it){ return it.id === id; })[0]; }
+
+  function noteName(v){ return v === 500 ? 'a half dinar note' : 'a BD ' + (v / 1000) + ' note'; }
+  var CHANGE = { hint:'Start at the price. Count on in fils to the next whole dinar. Then count on in dinars up to the note. Add your jumps together.' };
+  W.store({ items:D.items,
+    task:function(host, picked, done){
+      var it = picked[0];
+      W.ask(host, {prompt:'The ' + name(it) + ' costs ' + W.bd(it.price) + '. You pay with ' + noteName(it.note) + '. How much change do you get?',
+        show:ShopArt.money(it.note), money:true, answer:W.bdAnswer(it.note - it.price), task:'Change for the ' + name(it),
+        nudge:'Count on from the price up to the note.', hint:CHANGE.hint, onSolved:done});
+    },
+    orders: D.orders.map(function(o){
+      var list = o.ids.map(byId), total = list[0].price + list[1].price;
+      return function(host, done){
+        var fin = W.after(2, done);
+        W.ask(host, {prompt:'Wafi buys the ' + name(list[0]) + ' (' + W.bd(list[0].price) + ') and the ' + name(list[1]) + ' (' + W.bd(list[1].price) + '). First, what is the total?',
+          money:true, answer:W.bdAnswer(total), task:"Wafi's order: the total",
+          nudge:'Add the dinars first, then the fils.', hint:'Add the dinars. Then add the fils. 1000 fils make one more dinar.', onSolved:fin});
+        W.ask(host, {prompt:'He pays with ' + noteName(o.note) + '. How much change does he get?', show:ShopArt.money(o.note), money:true,
+          answer:W.bdAnswer(o.note - total), task:"Wafi's order: the change",
+          nudge:'Use your total. Count on from it up to the note.', hint:CHANGE.hint, onSolved:fin});
+      };
+    })
+  });
+
+})();
+</script>
+</body>
+</html>

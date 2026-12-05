@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wafi's Shop · Counter 4: Problems</title>
+<link rel="stylesheet" href="shop.css">
+</head>
+<body data-lesson="u13-l4">
+<div class="wrap">
+  <header>
+    <div class="waves"></div>
+    <div class="head-body">
+      <svg class="icon icon-lg head-mark" aria-hidden="true" focusable="false"><use href="#i-shop"></use></svg>
+      <div><h1>Wafi's Shop</h1><p class="sub">Counter 4 · Problems</p></div>
+      <div class="pill">Unit 13 · Lesson 4 · 3Nm.01, 3Nm.02</div>
+    </div>
+  </header>
+
+  <nav class="counters" id="counters" aria-label="Walk to another counter"></nav>
+  <div class="toolbar" id="toolbar"></div>
+  <p class="sr-only" id="live" role="status" aria-live="polite"></p>
+
+  <details class="keys">
+    <summary><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-scroll"></use></svg> Key words: tap to open</summary>
+    <div class="krow">
+      <div class="kcard" data-word="double"><div class="ktext"><b>double</b><span>Two times as much. Two of the same thing.</span></div></div>
+      <div class="kcard" data-word="half price"><div class="ktext"><b>half price</b><span>The price split into two equal parts.</span></div></div>
+      <div class="kcard" data-word="two-step"><div class="ktext"><b>two-step</b><span>A problem you solve in two parts. The first answer helps with the second.</span></div></div>
+    </div>
+  </details>
+
+  <nav class="rail" id="rail" aria-label="Shop steps"></nav>
+
+  <section class="screen on" data-s="0"><div class="card">
+    <span class="tag"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-door"></use></svg> Welcome</span>
+    <h2>Welcome to Wafi's Shop!</h2>
+    <p class="lead">Wafi wants some new things for himself and his room. Pick anything you like from the shelf and do the maths to buy it. Then look at Wafi!</p>
+    <div class="stage big" data-room></div>
+    <h3>How this counter works</h3>
+    <ol class="steps">
+      <li>Tap something on the shelf.</li>
+      <li>Read the sticker: buy two of them, or half price. Work out the cost.</li>
+      <li>Sometimes Wafi has an order for you. Help him!</li>
+    </ol>
+    <div class="think"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-talk"></use></svg><div><b>Remember:</b> double the dinars, then double the fils. For half price, halve the dinars, then the fils.</div></div>
+    <div class="btnrow"><button class="btn" type="button" onclick="go(1)">Go to the counter</button></div>
+  </div></section>
+
+  <section class="screen" data-s="1"><div class="card">
+    <span class="tag"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-shop"></use></svg> Counter 4</span>
+    <h2>Problems</h2>
+    <div class="shop-top">
+      <div class="stage" data-room></div>
+      <div id="order"></div>
+    </div>
+    <h3>The shelf</h3>
+    <p class="shelf-lock" id="shelfLock" hidden>The shelf is waiting. Help Wafi with his order first.</p>
+    <div class="shelf" id="shelf"></div>
+    <div class="counter" id="counter"><p class="counter-start">Tap something on the shelf to buy it for Wafi.</p></div>
+    <div class="btnrow"><button class="btn sea" type="button" onclick="go(2)">Go to Wafi's room</button></div>
+  </div></section>
+
+  <section class="screen" data-s="2"><div class="card">
+    <span class="tag"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-home"></use></svg> Wafi's room</span>
+    <h2>Wafi's room</h2>
+    <div class="stage big" data-room></div>
+    <p class="bought" id="bought"></p>
+    <div class="mywork" id="mywork"></div>
+    <p class="note">Teacher: the points and the things bought are kept in memory only. A reload starts the shop again.</p>
+  </div></section>
+
+  <div class="summary" id="summary" role="region" aria-label="Session summary">
+    <h3>Session summary</h3>
+    <div data-summary-body></div>
+    <p class="privacy">Held in memory only. Nothing is saved and nothing leaves this device. It disappears when the page reloads.</p>
+  </div>
+
+  <p class="note">Wafi's Shop · Stage 3 · Unit 13, Lesson 4 (3Nm.01, 3Nm.02). Bahraini dinars. Works offline. No timers.</p>
+</div>
+
+<!-- check-shop.js re-derives every answer from this block and guards the Progress Check. -->
+<script type="application/json" id="data">
+{
+ "items": [
+  {
+   "id": "cap",
+   "price": 3000,
+   "deal": "half"
+  },
+  {
+   "id": "sunhat",
+   "price": 4250,
+   "deal": "double"
+  },
+  {
+   "id": "glasses",
+   "price": 2500,
+   "deal": "double"
+  },
+  {
+   "id": "scarf",
+   "price": 3500,
+   "deal": "half"
+  },
+  {
+   "id": "bowtie",
+   "price": 1250,
+   "deal": "double"
+  },
+  {
+   "id": "redshirt",
+   "price": 6000,
+   "deal": "half"
+  },
+  {
+   "id": "greenshirt",
+   "price": 5500,
+   "deal": "double"
+  },
+  {
+   "id": "football",
+   "price": 4500,
+   "deal": "double"
+  },
+  {
+   "id": "icecream",
+   "price": 800,
+   "deal": "double"
+  },
+  {
+   "id": "balloon",
+   "price": 600,
+   "deal": "half"
+  },
+  {
+   "id": "lamp",
+   "price": 10500,
+   "deal": "half"
+  },
+  {
+   "id": "plant",
+   "price": 8000,
+   "deal": "half"
+  },
+  {
+   "id": "rug",
+   "price": 16000,
+   "deal": "half"
+  },
+  {
+   "id": "poster",
+   "price": 2200,
+   "deal": "double"
+  },
+  {
+   "id": "teddy",
+   "price": 7500,
+   "deal": "double"
+  },
+  {
+   "id": "fishbowl",
+   "price": 17000,
+   "deal": "half"
+  }
+ ],
+ "orders": [
+  {
+   "kind": "afford",
+   "have": 10000,
+   "pairs": [
+    [
+     "redshirt",
+     "football"
+    ],
+    [
+     "glasses",
+     "teddy"
+    ],
+    [
+     "plant",
+     "poster"
+    ]
+   ]
+  },
+  {
+   "kind": "twostep",
+   "id": "icecream",
+   "deal": "double",
+   "note": 5000
+  },
+  {
+   "kind": "twostep",
+   "id": "rug",
+   "deal": "half",
+   "note": 10000
+  }
+ ]
+}
+</script>
+<script src="shop-art.js"></script>
+<script src="shop.js"></script>
+<script>
+(function(){
+  'use strict';
+  var D = JSON.parse(document.getElementById('data').textContent);
+  var W = Shop;
+  W.init([{icon:'door', label:'Start'}, {icon:'shop', label:'Counter'}, {icon:'home', label:"Wafi's room"}],
+    {counter:4, onEnter:function(n){ if (n === 2) W.renderMyWork(); }});
+  function name(it){ return ShopArt.ITEMS[it.id].name; }
+  function byId(id){ return D.items.filter(function(it){ return it.id === id; })[0]; }
+
+  var DOUBLE = { nudge:'Double means two of them: add the price to itself.',
+    hint:'Double the dinars. Double the fils. If the fils make 1000 or more, that is one more dinar.' };
+  var HALF = { nudge:'Half price means the price split into two equal parts.',
+    hint:'Halve the dinars. If there is an odd dinar left, change it to 1000 fils. Then halve the fils.' };
+  function cost(it, deal){ return deal === 'double' ? it.price * 2 : it.price / 2; }
+  function plural(it){ return ShopArt.ITEMS[it.id].plural || name(it) + 's'; }
+  function dealAsk(host, it, deal, done, step){
+    var how = deal === 'double' ? DOUBLE : HALF;
+    W.ask(host, {prompt: (step || '') + (deal === 'double'
+        ? 'Wafi wants two ' + plural(it) + ', one for him and one for a friend. One costs ' + W.bd(it.price) + '. How much do two cost?'
+        : 'Sale! The ' + name(it) + ' is half price today. It was ' + W.bd(it.price) + '. How much is it now?'),
+      money:true, answer:W.bdAnswer(cost(it, deal)), task:(deal === 'double' ? 'Double the ' : 'Half price ') + name(it),
+      nudge:how.nudge, hint:how.hint, onSolved:done});
+  }
+  W.store({ items:D.items,
+    sticker:function(it){ return it.deal === 'half' ? 'Half price' : 'Buy 2'; },
+    task:function(host, picked, done){ dealAsk(host, picked[0], picked[0].deal, done); },
+    orders: D.orders.map(function(o){
+      return function(host, done){
+        if (o.kind === 'afford') {
+          var pairs = o.pairs.map(function(p){ return p.map(byId); });
+          W.choose(host, {prompt:'Wafi has ' + W.bd(o.have) + '. Which two things can he buy with it?',
+            options:pairs.map(function(p){ return 'The ' + name(p[0]) + ' and the ' + name(p[1]); }),
+            answer:pairs.map(function(p){ return p[0].price + p[1].price <= o.have; }).indexOf(true),
+            task:"Wafi's order: what can he buy?", nudge:'Find the total of each pair. Look at the prices on the shelf.',
+            hint:'Add the dinars of each pair, then the fils. Is the total ' + W.bd(o.have) + ' or less? Then he can buy it.', onSolved:done});
+        }
+        if (o.kind === 'twostep') {
+          var it = byId(o.id), fin = W.after(2, done), c = cost(it, o.deal);
+          host.insertAdjacentHTML('beforeend', '<p class="lead">A two-step problem. Step 1 helps you with step 2.</p>');
+          dealAsk(host, it, o.deal, fin, 'Step 1: ');
+          W.ask(host, {prompt:'Step 2: He pays with a BD ' + (o.note / 1000) + ' note. How much change does he get?', show:ShopArt.money(o.note), money:true,
+            answer:W.bdAnswer(o.note - c), task:"Wafi's order: two steps, the change",
+            nudge:'Use your answer to step 1. Count on from it up to the note.',
+            hint:'Start at what he spent. Count on to the next whole dinar, then on to the note. Add your jumps.', onSolved:fin});
+        }
+      };
+    })
+  });
+
+})();
+</script>
+</body>
+</html>

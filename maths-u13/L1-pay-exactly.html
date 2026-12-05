@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wafi's Shop · Counter 1: Pay exactly</title>
+<link rel="stylesheet" href="shop.css">
+</head>
+<body data-lesson="u13-l1">
+<div class="wrap">
+  <header>
+    <div class="waves"></div>
+    <div class="head-body">
+      <svg class="icon icon-lg head-mark" aria-hidden="true" focusable="false"><use href="#i-shop"></use></svg>
+      <div><h1>Wafi's Shop</h1><p class="sub">Counter 1 · Pay exactly</p></div>
+      <div class="pill">Unit 13 · Lesson 1 · 3Nm.01</div>
+    </div>
+  </header>
+
+  <nav class="counters" id="counters" aria-label="Walk to another counter"></nav>
+  <div class="toolbar" id="toolbar"></div>
+  <p class="sr-only" id="live" role="status" aria-live="polite"></p>
+
+  <details class="keys">
+    <summary><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-scroll"></use></svg> Key words: tap to open</summary>
+    <div class="krow">
+      <div class="kcard" data-word="dinar"><div class="ktext"><b>dinar</b><span>Money in Bahrain. 1 dinar is 1000 fils.</span></div></div>
+      <div class="kcard" data-word="fils"><div class="ktext"><b>fils</b><span>The small coins: 5, 10, 25, 50 and 100 fils.</span></div></div>
+      <div class="kcard" data-word="decimal point"><div class="ktext"><b>decimal point</b><span>The dot between the dinars and the fils: BD 3.250.</span></div></div>
+      <div class="kcard" data-word="place holder"><div class="ktext"><b>place holder</b><span>A 0 that keeps the other digits in the right place, like BD 1.050.</span></div></div>
+    </div>
+  </details>
+
+  <nav class="rail" id="rail" aria-label="Shop steps"></nav>
+
+  <section class="screen on" data-s="0"><div class="card">
+    <span class="tag"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-door"></use></svg> Welcome</span>
+    <h2>Welcome to Wafi's Shop!</h2>
+    <p class="lead">Wafi wants some new things for himself and his room. Pick anything you like from the shelf and do the maths to buy it. Then look at Wafi!</p>
+    <div class="stage big" data-room></div>
+    <h3>How this counter works</h3>
+    <ol class="steps">
+      <li>Tap something on the shelf.</li>
+      <li>Pay exactly: tap notes and coins into the tray to make the price.</li>
+      <li>Write the price in BD, or in fils.</li>
+      <li>Sometimes Wafi has an order for you. Help him!</li>
+    </ol>
+    <div class="think"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-talk"></use></svg><div><b>Remember:</b> always three digits after the point. BD 1.050 is 1 dinar and 50 fils.</div></div>
+    <div class="btnrow"><button class="btn" type="button" onclick="go(1)">Go to the counter</button></div>
+  </div></section>
+
+  <section class="screen" data-s="1"><div class="card">
+    <span class="tag"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-shop"></use></svg> Counter 1</span>
+    <h2>Pay exactly</h2>
+    <div class="shop-top">
+      <div class="stage" data-room></div>
+      <div id="order"></div>
+    </div>
+    <h3>The shelf</h3>
+    <p class="shelf-lock" id="shelfLock" hidden>The shelf is waiting. Help Wafi with his order first.</p>
+    <div class="shelf" id="shelf"></div>
+    <div class="counter" id="counter"><p class="counter-start">Tap something on the shelf to buy it for Wafi.</p></div>
+    <div class="btnrow"><button class="btn sea" type="button" onclick="go(2)">Go to Wafi's room</button></div>
+  </div></section>
+
+  <section class="screen" data-s="2"><div class="card">
+    <span class="tag"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-home"></use></svg> Wafi's room</span>
+    <h2>Wafi's room</h2>
+    <div class="stage big" data-room></div>
+    <p class="bought" id="bought"></p>
+    <div class="mywork" id="mywork"></div>
+    <p class="note">Teacher: the points and the things bought are kept in memory only. A reload starts the shop again.</p>
+  </div></section>
+
+  <div class="summary" id="summary" role="region" aria-label="Session summary">
+    <h3>Session summary</h3>
+    <div data-summary-body></div>
+    <p class="privacy">Held in memory only. Nothing is saved and nothing leaves this device. It disappears when the page reloads.</p>
+  </div>
+
+  <p class="note">Wafi's Shop · Stage 3 · Unit 13, Lesson 1 (3Nm.01). Bahraini dinars. Works offline. No timers.</p>
+</div>
+
+<!-- check-shop.js re-derives every answer from this block and guards the Progress Check. -->
+<script type="application/json" id="data">
+{
+ "items": [
+  {
+   "id": "cap",
+   "price": 2675,
+   "tag": "words"
+  },
+  {
+   "id": "sunhat",
+   "price": 3125,
+   "tag": "bd"
+  },
+  {
+   "id": "glasses",
+   "price": 1050,
+   "tag": "fils"
+  },
+  {
+   "id": "scarf",
+   "price": 2340,
+   "tag": "words"
+  },
+  {
+   "id": "bowtie",
+   "price": 865,
+   "tag": "bd"
+  },
+  {
+   "id": "redshirt",
+   "price": 4250,
+   "tag": "fils"
+  },
+  {
+   "id": "greenshirt",
+   "price": 4080,
+   "tag": "words"
+  },
+  {
+   "id": "football",
+   "price": 2905,
+   "tag": "bd"
+  },
+  {
+   "id": "icecream",
+   "price": 450,
+   "tag": "fils"
+  },
+  {
+   "id": "balloon",
+   "price": 310,
+   "tag": "bd"
+  },
+  {
+   "id": "lamp",
+   "price": 6725,
+   "tag": "words"
+  },
+  {
+   "id": "plant",
+   "price": 5060,
+   "tag": "fils"
+  },
+  {
+   "id": "rug",
+   "price": 8500,
+   "tag": "bd"
+  },
+  {
+   "id": "poster",
+   "price": 1975,
+   "tag": "words"
+  },
+  {
+   "id": "teddy",
+   "price": 3410,
+   "tag": "fils"
+  },
+  {
+   "id": "fishbowl",
+   "price": 7005,
+   "tag": "words"
+  }
+ ],
+ "orders": [
+  {
+   "kind": "set",
+   "coins": [
+    5000,
+    1000,
+    500,
+    100,
+    50,
+    25
+   ]
+  },
+  {
+   "kind": "words",
+   "fils": 4075
+  },
+  {
+   "kind": "tofils",
+   "fils": 3500
+  },
+  {
+   "kind": "set",
+   "coins": [
+    10000,
+    1000,
+    10,
+    5
+   ]
+  }
+ ]
+}
+</script>
+<script src="shop-art.js"></script>
+<script src="shop.js"></script>
+<script>
+(function(){
+  'use strict';
+  var D = JSON.parse(document.getElementById('data').textContent);
+  var W = Shop;
+  W.init([{icon:'door', label:'Start'}, {icon:'shop', label:'Counter'}, {icon:'home', label:"Wafi's room"}],
+    {counter:1, onEnter:function(n){ if (n === 2) W.renderMyWork(); }});
+  function name(it){ return ShopArt.ITEMS[it.id].name; }
+  function byId(id){ return D.items.filter(function(it){ return it.id === id; })[0]; }
+
+  function tag(it){ return it.tag === 'words' ? W.inWords(it.price) : it.tag === 'fils' ? it.price + ' fils' : W.bd(it.price); }
+  var PAY = { nudge:'Count what is in the tray: the notes first, then the coins.',
+    hint:'Make the dinars with notes first. Then make the fils: 100s first, then 50s, 25s, 10s and 5s.' };
+  var WRITE = { nudge:'The dinars go before the point and the fils go after it.',
+    hint:'Write the dinars, then a point, then the fils with three digits. If there are no hundreds or no tens of fils, a 0 keeps the place.' };
+  var FROMFILS = { nudge:'1000 fils make 1 dinar.',
+    hint:'Take out the thousands: each 1000 fils is 1 dinar, and that goes before the point. The fils that are left go after the point, in three digits.' };
+  var TOFILS = { nudge:'Every dinar is 1000 fils.',
+    hint:'Change the dinars to fils: 1 dinar is 1000 fils. Then add on the fils after the point.' };
+  function write(host, it, done){
+    if (it.tag === 'bd') {
+      W.ask(host, {prompt:'How many fils is ' + W.bd(it.price) + '?', answer:it.price, unit:'fils',
+        task:'Write ' + W.bd(it.price) + ' in fils', nudge:TOFILS.nudge, hint:TOFILS.hint, onSolved:done});
+    } else {
+      var how = it.tag === 'fils' ? FROMFILS : WRITE;
+      W.ask(host, {prompt:'Write the price of the ' + name(it) + ' in BD.', money:true, answer:W.bdAnswer(it.price),
+        task:'Write ' + tag(it) + ' in BD', nudge:how.nudge, hint:how.hint, onSolved:done});
+    }
+  }
+  W.store({ items:D.items, tag:tag,
+    task:function(host, picked, done){
+      var it = picked[0], fin = W.after(2, done);
+      W.tray(host, {prompt:'The ' + name(it) + ' costs ' + tag(it) + '. Pay exactly: tap the money into the tray.',
+        target:it.price, task:'Pay for the ' + name(it), nudge:PAY.nudge, hint:PAY.hint, onSolved:fin});
+      write(host, it, fin);
+    },
+    orders: D.orders.map(function(o){
+      return function(host, done){
+        if (o.kind === 'set') W.ask(host, {prompt:'Wafi found this money in his pocket. How much is it? Write it in BD.',
+          show:ShopArt.moneySet(o.coins), money:true, answer:W.bdAnswer(o.coins.reduce(function(a, v){ return a + v; }, 0)),
+          task:"Wafi's order: count his money", nudge:'Count the notes first, then count on with the coins.',
+          hint:'Add up the notes to find the dinars. Then count on with the coins, biggest first, to find the fils. Fils go after the point in three digits.', onSolved:done});
+        if (o.kind === 'words') W.ask(host, {prompt:"Wafi's money box has " + W.inWords(o.fils) + '. Write it in BD.',
+          money:true, answer:W.bdAnswer(o.fils), task:"Wafi's order: words to BD", nudge:WRITE.nudge, hint:WRITE.hint, onSolved:done});
+        if (o.kind === 'tofils') W.ask(host, {prompt:'Wafi has ' + W.bd(o.fils) + ' in his purse. How many fils is that?',
+          answer:o.fils, unit:'fils', task:"Wafi's order: BD to fils", nudge:TOFILS.nudge, hint:TOFILS.hint, onSolved:done});
+      };
+    })
+  });
+
+})();
+</script>
+</body>
+</html>
