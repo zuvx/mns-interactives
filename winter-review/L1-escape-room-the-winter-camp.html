@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Winter Camp · Escape room: the treasure box</title>
+<link rel="stylesheet" href="camp.css">
+</head>
+<body data-lesson="winter-camp">
+<div class="wrap">
+  <header>
+    <div class="dunes" aria-hidden="true"><svg viewBox="0 0 1000 60" preserveAspectRatio="xMidYMax slice">
+      <path d="M0 60V38C120 18 230 22 330 36s220 4 330-14 240 8 340 20v30Z" fill="#A6600F" opacity=".55"/>
+      <path d="M0 60V48c140-16 260-12 380 0s260 6 380-8 180 4 240 10v10Z" fill="#EBD9B4"/>
+      <path d="M760 44 800 14l40 30Z" fill="#FBF3E2" stroke="#7A4B26" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M800 14v30M790 44l10-16 10 16" fill="none" stroke="#7A4B26" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M880 46c-6-6-2-12 3-18 0 5 3 7 5 7 0-5-1-9 2-13 5 6 9 12 4 24Z" fill="#F2A541"/>
+      <circle cx="140" cy="12" r="2" fill="#FFF"/><circle cx="460" cy="8" r="1.6" fill="#FFF"/><circle cx="620" cy="18" r="1.4" fill="#FFF"/>
+    </svg></div>
+    <div class="head-body">
+      <svg class="icon icon-lg head-mark" aria-hidden="true" focusable="false"><use href="#i-fire"></use></svg>
+      <div><h1>The Winter Camp</h1><p class="sub">An escape room · Open the treasure box</p></div>
+      <div class="pill">English · Maths · Science · Term 1B review</div>
+    </div>
+  </header>
+
+  <div class="toolbar" id="toolbar"></div>
+  <p class="sr-only" id="live" role="status" aria-live="polite"></p>
+
+  <nav class="rail" id="rail" aria-label="Escape room steps"></nav>
+
+  <div class="codebar" id="codeStrip" role="group" aria-label="Box code: 0 of 9 letters found">
+    <span class="codebar-l"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-key"></use></svg> Box code</span>
+    <div class="slots">
+      <span class="slot" data-n="1" aria-label="Box 1: empty"><i>1</i></span>
+      <span class="slot" data-n="2" aria-label="Box 2: empty"><i>2</i></span>
+      <span class="slot" data-n="3" aria-label="Box 3: empty"><i>3</i></span>
+      <span class="slot" data-n="4" aria-label="Box 4: empty"><i>4</i></span>
+      <span class="slot" data-n="5" aria-label="Box 5: empty"><i>5</i></span>
+      <span class="slot" data-n="6" aria-label="Box 6: empty"><i>6</i></span>
+      <span class="slot" data-n="7" aria-label="Box 7: empty"><i>7</i></span>
+      <span class="slot" data-n="8" aria-label="Box 8: empty"><i>8</i></span>
+      <span class="slot" data-n="9" aria-label="Box 9: empty"><i>9</i></span>
+    </div>
+  </div>
+
+  <section class="screen on" data-s="0"><div class="card">
+    <span class="tag"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-fire"></use></svg> A winter night</span>
+    <h2>The fire has gone out!</h2>
+    <p class="lead">It's a cold winter night at the desert camp. Noor and her little brother Ali are
+      sitting by the campfire when a gust of wind blows it out. <b>Everything goes dark.</b></p>
+    <p class="lead">&ldquo;Don't worry,&rdquo; says Grandad. &ldquo;The torches and the marshmallows are in the
+      treasure box.&rdquo; But the box has <b>nine locks</b>! Each lock hides one letter. Find all nine
+      letters and you'll have the <b>code</b> that opens the box.</p>
+    <p class="lead">Work with your partner and take turns to tap. You can do the locks in any order.
+      When every puzzle in a lock is right, it clicks open and gives you its letter.</p>
+    <div class="think"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-star"></use></svg>
+      <div><b>Star questions.</b> Every lock has one. It's an extra challenge, and you don't need it to get the letter.</div></div>
+    <div class="btnrow"><button class="btn" type="button" onclick="go(1)">To lock 1</button></div>
+  </div></section>
+
+  <section class="screen" data-s="1"><div class="card">
+    <span class="tag"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lock"></use></svg> Lock 1 <span class="subj">English</span></span>
+    <h2>The tent lock</h2>
+    <p class="lead">The first lock hangs on the tent door. Some words are stitched on the tent.</p>
+    <p class="lead">Choose a pen first. Then tap every <b class="wc-noun">noun</b>, every <b class="wc-verb">verb</b>
+      and every <b class="wc-adj">adjective</b>.</p>
+    <div id="lock1"></div>
+    <div id="pad1"></div>
+    <div class="star-q"><p class="star-h"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-star"></use></svg> Star question <span>an extra challenge</span></p>
+      <div id="star1"></div></div>
+    <div class="btnrow"><button class="btn ghost" type="button" onclick="go(2)">Next: lock 2</button></div>
+  </div></section>
+
+  <section class="screen" data-s="2"><div class="card">
+    <span class="tag"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lock"></use></svg> Lock 2 <span class="subj">English</span></span>
+    <h2>The lantern lock</h2>
+    <p class="lead">Lock 2 is on Grandad's old lantern. The sentences painted on it have lost their end marks.</p>
+    <p class="lead">Put the right mark at the end of each sentence. Then find the pairs of <b>short forms</b>.</p>
+    <div id="lock2"></div>
+    <div id="pad2"></div>
+    <div class="star-q"><p class="star-h"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-star"></use></svg> Star question <span>an extra challenge</span></p>
+      <div id="star2"></div></div>
+    <div class="btnrow"><button class="btn ghost" type="button" onclick="go(3)">Next: lock 3</button></div>
+  </div></section>
+
+  <section class="screen" data-s="3"><div class="card">
+    <span class="tag"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lock"></use></svg> Lock 3 <span class="subj">English</span></span>
+    <h2>The water jug lock</h2>
+    <p class="lead">Lock 3 is tied to the big water jug. It only opens for good spellers.</p>
+    <p class="lead">Add the ending and spell the new word. Then pick the right word for each gap.</p>
+    <div id="lock3"></div>
+    <div id="pad3"></div>
+    <div class="star-q"><p class="star-h"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-star"></use></svg> Star question <span>an extra challenge</span></p>
+      <div id="star3"></div></div>
+    <div class="btnrow"><button class="btn ghost" type="button" onclick="go(4)">Next: lock 4</button></div>
+  </div></section>
+
+  <section class="screen" data-s="4"><div class="card">
+    <span class="tag"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lock"></use></svg> Lock 4 <span class="subj">English</span></span>
+    <h2>The story bag lock</h2>
+    <p class="lead">Lock 4 is on Grandad's bag of bedtime books. Ali tipped it over, and now the books are all mixed up.</p>
+    <p class="lead">Sort the books, put the writers in shelf order, and answer the questions about stories.</p>
+    <div id="lock4"></div>
+    <div id="pad4"></div>
+    <div class="star-q"><p class="star-h"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-star"></use></svg> Star question <span>an extra challenge</span></p>
+      <div id="star4"></div></div>
+    <div class="btnrow"><button class="btn ghost" type="button" onclick="go(5)">Next: lock 5</button></div>
+  </div></section>
+
+  <section class="screen" data-s="5"><div class="card">
+    <span class="tag"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lock"></use></svg> Lock 5 <span class="subj">Maths</span></span>
+    <h2>The star map lock</h2>
+    <p class="lead">Lock 5 is on a rolled-up star map. There are numbers written all over it.</p>
+    <p class="lead">Put the numbers in order. Then answer each number question.</p>
+    <div id="lock5"></div>
+    <div id="pad5"></div>
+    <div class="star-q"><p class="star-h"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-star"></use></svg> Star question <span>an extra challenge</span></p>
+      <div id="star5"></div></div>
+    <div class="btnrow"><button class="btn ghost" type="button" onclick="go(6)">Next: lock 6</button></div>
+  </div></section>
+
+  <section class="screen" data-s="6"><div class="card">
+    <span class="tag"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lock"></use></svg> Lock 6 <span class="subj">Maths</span></span>
+    <h2>The sand dune lock</h2>
+    <p class="lead">Lock 6 is half buried in the sand. Ali digs it out with his hands.</p>
+    <p class="lead">Join the pairs that make 100. Then add and take away.</p>
+    <div id="lock6"></div>
+    <div id="pad6"></div>
+    <div class="star-q"><p class="star-h"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-star"></use></svg> Star question <span>an extra challenge</span></p>
+      <div id="star6"></div></div>
+    <div class="btnrow"><button class="btn ghost" type="button" onclick="go(7)">Next: lock 7</button></div>
+  </div></section>
+
+  <section class="screen" data-s="7"><div class="card">
+    <span class="tag"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lock"></use></svg> Lock 7 <span class="subj">Maths</span></span>
+    <h2>The money tin lock</h2>
+    <p class="lead">Lock 7 is on the money tin from the camp shop. To open it, you have to know your dinars and fils.</p>
+    <p class="lead"><b>1 dinar = 1000 fils.</b> We write money like this: <b>BD 3.250</b>. There are always three numbers after the dot.</p>
+    <div id="lock7"><div id="lock7a"></div><div class="wallet" id="wallet" role="img"></div><div id="lock7b"></div></div>
+    <div id="pad7"></div>
+    <div class="star-q"><p class="star-h"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-star"></use></svg> Star question <span>an extra challenge</span></p>
+      <div id="star7"></div></div>
+    <div class="btnrow"><button class="btn ghost" type="button" onclick="go(8)">Next: lock 8</button></div>
+  </div></section>
+
+  <section class="screen" data-s="8"><div class="card">
+    <span class="tag"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lock"></use></svg> Lock 8 <span class="subj">Maths</span></span>
+    <h2>The date tray lock</h2>
+    <p class="lead">Lock 8 is under a tray of sweet dates. Grandad says you can have one when it's open.</p>
+    <p class="lead">Label each bar with its fraction. Then answer the fraction and times table questions.</p>
+    <div id="lock8" class="bars"></div>
+    <div id="pad8"></div>
+    <div class="star-q"><p class="star-h"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-star"></use></svg> Star question <span>an extra challenge</span></p>
+      <div id="star8"></div></div>
+    <div class="btnrow"><button class="btn ghost" type="button" onclick="go(9)">Next: lock 9</button></div>
+  </div></section>
+
+  <section class="screen" data-s="9"><div class="card">
+    <span class="tag"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lock"></use></svg> Lock 9 <span class="subj">Science</span></span>
+    <h2>The nature notebook lock</h2>
+    <p class="lead">The last lock is on Noor's nature notebook. She wrote down everything she found at the camp.</p>
+    <p class="lead">Answer Noor's science riddles and sort the animals into their groups.</p>
+    <div id="lock9"></div>
+    <div id="pad9"></div>
+    <div class="star-q"><p class="star-h"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-star"></use></svg> Star question <span>an extra challenge</span></p>
+      <div id="star9"></div></div>
+    <div class="btnrow"><button class="btn ghost" type="button" onclick="go(10)">Next: the treasure box</button></div>
+  </div></section>
+
+  <section class="screen" data-s="10"><div class="card">
+    <span class="tag"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-chest"></use></svg> The treasure box</span>
+    <h2>Type the code and open the box</h2>
+    <p class="lead">Noor and Ali kneel in front of the treasure box. There's a keypad on the front.
+      &ldquo;Type the code,&rdquo; says Grandad, &ldquo;and we'll have light again.&rdquo;</p>
+    <div class="door-wrap"><div class="chest" id="exitDoor">
+      <div class="chest-inside"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lamp"></use></svg><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-star"></use></svg><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lamp"></use></svg></div>
+      <div class="chest-lid"></div>
+      <div class="chest-base"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lock"></use></svg></div>
+    </div></div>
+    <div id="doorAsk"></div>
+    <p class="free-note" id="freeNote">The lid flies open! Inside are the torches and a big bag of
+      marshmallows. Grandad lights the fire again, and everyone looks up at the <b>starlight</b>.</p>
+    <div class="mywork" id="mywork"></div>
+    <div class="licence"><h3><svg class="icon icon-lg" aria-hidden="true" focusable="false"><use href="#i-fire"></use></svg> The Winter Camp · Star Finder</h3>
+      <div style="font-weight:700">Stamp this when your pair has opened the box and can explain one lock to the class.</div>
+      <div><span class="stamp" id="stamp">OPENED</span></div>
+      <div class="btnrow" style="justify-content:center"><button class="btn moon" type="button" id="stampBtn">Light the fire</button></div>
+    </div>
+    <p class="note">Teacher: check the code and the Session summary before you give the stamp.
+      No iPads? The paper pack <b>Winter break review</b> practises the same topics with different questions.</p>
+  </div></section>
+
+  <div class="summary" id="summary" role="region" aria-label="Session summary">
+    <h3>Session summary</h3>
+    <div data-summary-body></div>
+    <p class="privacy">Held in memory only. Nothing is saved and nothing leaves this device. It disappears when the page reloads.</p>
+  </div>
+
+  <p class="note">The Winter Camp · Year 3 · English, Maths and Science review of Term 1B. Works offline. No timers, no leaderboard.</p>
+</div>
+
+<script src="camp.js"></script>
+<script>
+(function(){
+  'use strict';
+
+  var rooms=[{icon:'fire', label:'The camp'}];
+  for(var n=1;n<=9;n++) rooms.push({icon:'lock', label:'Lock '+n});
+  rooms.push({icon:'chest', label:'The box'});
+  Station.init(rooms, {onEnter:function(n){ if(n===10) Station.renderMyWork(); }});
+
+  /* The box code. Lock n gives letter n; the box takes the nine together. */
+  var CODE='STARLIGHT';
+  function pad(n){
+    Station.padlock(document.getElementById('pad'+n),
+      {n:n, letter:CODE.charAt(n-1), watch:document.getElementById('lock'+n), step:n});
+  }
+  function host(id){ return document.getElementById(id); }
+
+  /* Money in fils. Typed money is marked on the house notation: BD optional,
+     three fils digits after the dot (so BD 1.6 is not BD 1.600), or "... fils". */
+  function fils(v){
+    var t=String(v).toLowerCase().replace(/\s+/g,'');
+    var m=/^(?:bd)?(\d+)\.(\d{3})$/.exec(t);
+    if(m) return +m[1]*1000 + +m[2];
+    m=/^(\d+)fils$/.exec(t);
+    return m ? +m[1] : NaN;
+  }
+  function paid(f){ return function(v){ return fils(v)===f; }; }
+
+  /* ============ Lock 1: highlighter, nouns, verbs and adjectives ============ */
+  Station.highlight(host('lock1'),{
+    prompt:'Pick a pen, then tap the words. Find every noun, verb and adjective.',
+    pens:[{id:'noun', label:'noun'},{id:'verb', label:'verb'},{id:'adj', label:'adjective'}],
+    sentences:[
+      'The [hungry:adj] [camel:noun] [chewed:verb] a [dry:adj] [leaf:noun].',
+      '[Noor:noun] [counted:verb] the [shiny:adj] [stars:noun].',
+      '[Ali:noun] [grabbed:verb] a [woolly:adj] [blanket:noun].'
+    ],
+    nudge:'Check which pen you are holding. Does that word name something, do something or describe something?',
+    blank:'That word has a different job. It doesn\'t name, do or describe. Try another word.',
+    hint:'A noun names a person, an animal, a place or a thing. A verb tells you what someone did. An adjective tells you more about a noun. Ask the word which job it does, then pick that pen.',
+    praise:'Yes, right pen.', done:'Every noun, verb and adjective found.',
+    task:'WC L1 Word classes'
+  });
+  pad(1);
+  Station.choose(host('star1'),{
+    prompt:'Which word is a pronoun? "Ali and Noor sat by the tent. Then they sang a song."',
+    options:[
+      {text:'Ali', why:'Ali is a name, so it is a noun. Look for the small word that takes the place of names.'},
+      {text:'tent', why:'tent is a thing, so it is a noun.'},
+      {text:'they', why:'Yes. they takes the place of Ali and Noor, so we don\'t need their names again.'},
+      {text:'sang', why:'sang is a verb. It tells you what the children did.'}
+    ],
+    answer:2, task:'WC S1 Pronoun'
+  });
+
+  /* ============ Lock 2: end marks, then short forms ============ */
+  var l2=host('lock2');
+  Station.label(l2,{
+    inline:true,
+    prompt:'Drag a mark to the end of each sentence, or tap a mark and then the gap.',
+    targets:[
+      {before:'Where did Ali leave his torch', label:'end of: Where did Ali leave his torch', accept:'?', max:1},
+      {before:'What a huge, round moon', label:'end of: What a huge, round moon', accept:'!', max:1},
+      {before:'Grandad pours sweet tea into small cups', label:'end of: Grandad pours sweet tea', accept:'.', max:1},
+      {before:'Help, there’s a beetle in my shoe', label:'end of: Help, there’s a beetle in my shoe', accept:'!', max:1}
+    ],
+    items:[{text:'?', value:'?'},{text:'!', value:'!'},{text:'!', value:'!'},{text:'.', value:'.'}],
+    nudge:'Read the sentence aloud. Does it ask, tell, or show a strong feeling?',
+    hint:'A sentence that asks needs the mark with a hook. A shout of surprise or fright needs the mark for strong feeling. A calm sentence that tells you something needs just a dot.',
+    praise:'Yes, that mark fits.', done:'Every sentence has the right end mark.',
+    task:'WC L2 End marks'
+  });
+  Station.memory(l2,{
+    prompt:'Find the pairs. Match each short form with the two words it comes from.',
+    kind:'short', back:'star',
+    pairs:[['couldn\'t','could not'],['you\'re','you are'],['I\'ve','I have'],['didn\'t','did not'],['they\'ll','they will']],
+    nudge:'Those two cards are not a pair. Turn over a short form, then find the two words it joins together.',
+    hint:'Remember where each card was. A short form keeps the first word and swaps a letter or two for an apostrophe. Find the card that starts the same way.',
+    praise:'A pair!', done:'All five pairs found.',
+    task:'WC L2 Short form pairs'
+  });
+  pad(2);
+  Station.choose(host('star2'),{
+    prompt:'Which sentence has the speech marks in the right place?',
+    options:[
+      {text:'“Come and look at the stars,” said Grandad.', why:'Yes. The speech marks go round only the words Grandad says.'},
+      {text:'“Come and look at the stars, said Grandad.”', why:'Did Grandad say the words said Grandad? Speech marks go round the spoken words only.'},
+      {text:'Come and look “at the stars,” said Grandad.', why:'Speech marks open before the first word someone says. Where does Grandad start speaking?'}
+    ],
+    answer:0, task:'WC S2 Speech marks'
+  });
+
+  /* ============ Lock 3: spelling rules and homophones ============ */
+  var l3=host('lock3');
+  Station.ask(l3,{
+    prompt:'Everyone ___ for Grandad’s song. Add -ed to clap.',
+    answers:['clapped'],
+    nudge:'Is the vowel in clap short or long? Check before you add the ending.',
+    hint:'A short vowel with one consonant after it: double that consonant, then add -ed.',
+    praise:'Yes. Double the p, then -ed.',
+    task:'WC L3 ed double'
+  });
+  Station.ask(l3,{
+    prompt:'The camel is ___ across the sand. Add -ing to move.',
+    answers:['moving'],
+    nudge:'Look at the last letter of move before you add the ending.',
+    hint:'When a word ends in a silent e, take the e away first, then add -ing.',
+    praise:'Yes. Drop the e, then -ing.',
+    task:'WC L3 ing drop e'
+  });
+  Station.ask(l3,{
+    prompt:'Noor smiled with ___. Add -ness to happy.',
+    answers:['happiness'],
+    nudge:'Look at the last letter of happy. Does it change before you add the ending?',
+    hint:'When a word ends in a consonant and then y, change the y to i. Then add the ending.',
+    praise:'Yes. Change the y to i, then -ness.',
+    task:'WC L3 ness y to i'
+  });
+  Station.choose(l3,{
+    prompt:'Which spelling is right? "Ali likes stories that are full of ___."',
+    options:[
+      {text:'akshun', why:'The word comes from act, so it starts with a, c, t. Look at how each spelling starts.'},
+      {text:'action', why:'Yes. It starts with act, and the shun sound at the end is spelt t, i, o, n.'},
+      {text:'acshon', why:'The shun sound at the end of a word is hardly ever spelt s, h, o, n. Which ending do lots of shun words use?'}
+    ],
+    answer:1, task:'WC L3 tion spelling'
+  });
+  Station.choose(l3,{
+    prompt:'Pick the right word. "Come over ___ and sit by the fire."',
+    options:[
+      {text:'hear', why:'hear is what you do with your ears. This sentence is about a place.'},
+      {text:'here', why:'Yes. here means this place, next to me.'}
+    ],
+    answer:1, task:'WC L3 here hear'
+  });
+  Station.choose(l3,{
+    prompt:'Pick the right word. "The children left ___ shoes outside the tent."',
+    options:[
+      {text:'there', why:'there tells you where something is. This gap needs a word that means belonging to them.'},
+      {text:'their', why:'Yes. their means the shoes belong to the children.'}
+    ],
+    answer:1, task:'WC L3 their there'
+  });
+  pad(3);
+  Station.choose(host('star3'),{
+    prompt:'Pick the right word. "___ is my woolly hat?" asked Ali.',
+    options:[
+      {text:'Wear', why:'You wear a hat on your head. This sentence is a question about a place.'},
+      {text:'Where', why:'Yes. Where asks about a place.'}
+    ],
+    answer:1, task:'WC S3 where wear'
+  });
+
+  /* ============ Lock 4: books, types of story, writers, reviews ============ */
+  var l4=host('lock4');
+  Station.sortInto(l4,{
+    prompt:'Sort the books. Drag each title into a basket, or tap a title and then a basket.',
+    targets:[{label:'Fiction', accept:'fiction'},{label:'Non-fiction', accept:'non-fiction'}],
+    items:[
+      {text:'How Dhows Are Built', value:'non-fiction'},
+      {text:'All About Dates', value:'non-fiction'},
+      {text:'Facts About Sand Dunes', value:'non-fiction'},
+      {text:'Ali and the Dancing Camel', value:'fiction'},
+      {text:'Captain Zayd and the Pearl Map', value:'fiction'},
+      {text:'The Night the Stars Fell', value:'fiction'}
+    ],
+    nudge:'Read the title again. Does it tell a story, or teach you facts?',
+    hint:'Titles that start How, All About or Facts About promise facts. A title with a character’s name or a strange event promises a story.',
+    praise:'Yes.', done:'Every book is in the right basket.',
+    task:'WC L4 Fiction or non-fiction'
+  });
+  Station.order(l4,{
+    prompt:'Put the writers in the order they stand on a library shelf. Tap a card, then tap another to swap them.',
+    items:[
+      {text:'Mills, Jaya', pos:4}, {text:'Nolan, Rosa', pos:5}, {text:'Abbas, Zain', pos:1},
+      {text:'Mendes, Leo', pos:3}, {text:'Malik, Omar', pos:2}
+    ],
+    nudge:'Look at the first letter of each family name.',
+    hint:'Say the alphabet slowly and find each first letter. Three names share a first letter, so look at their second letters and do the same again.',
+    praise:'That is the shelf order.',
+    task:'WC L4 Writers in order'
+  });
+  Station.choose(l4,{
+    prompt:'A blurb says: "This old tale has been told again and again for hundreds of years. A clever hare and a slow tortoise have a race." What type of story is it?',
+    options:[
+      {text:'Mystery', why:'A mystery has a puzzle or a crime to solve. Is there a puzzle in this blurb?'},
+      {text:'Traditional', why:'Yes. An old tale that people tell again and again is a traditional story.'},
+      {text:'Realistic', why:'A realistic story is about everyday life and could happen to you. Read the first sentence of the blurb again.'}
+    ],
+    answer:1, task:'WC L4 Type of story old tale'
+  });
+  Station.choose(l4,{
+    prompt:'A blurb says: "Sara is nervous about her first swimming lesson. Will she be brave enough to jump in?" What type of story is it?',
+    options:[
+      {text:'Fantasy', why:'A fantasy story has magic or things that aren’t real. Is anything magic here?'},
+      {text:'Historical', why:'A historical story is set in the past. Is there anything from long ago here?'},
+      {text:'Realistic', why:'Yes. A first swimming lesson could happen to you, so the story is realistic.'}
+    ],
+    answer:2, task:'WC L4 Type of story everyday'
+  });
+  Station.choose(l4,{
+    prompt:'Noor writes a book review. A review tells you about the characters, the plot and the setting, and gives an opinion. Which sentence is Noor’s opinion?',
+    options:[
+      {text:'The story is set on a pearl-diving boat.', why:'That tells you where the story happens. That’s the setting.'},
+      {text:'Captain Zayd finds an old map.', why:'That tells you what happens. That’s the plot.'},
+      {text:'I think the ending is brilliant!', why:'Yes. I think tells you what Noor feels about the book.'}
+    ],
+    answer:2, task:'WC L4 Review opinion'
+  });
+  pad(4);
+  Station.choose(host('star4'),{
+    prompt:'A book cover says "pictures by Huda Saleh". Who is Huda?',
+    options:[
+      {text:'The author', why:'The author writes the words. Look again at the word pictures.'},
+      {text:'The illustrator', why:'Yes. The illustrator draws the pictures.'},
+      {text:'The blurb', why:'The blurb is the short text on the back of a book. Huda is a person.'}
+    ],
+    answer:1, task:'WC S4 Illustrator'
+  });
+
+  /* ============ Lock 5: number (place value, order, count, round) ============ */
+  var l5=host('lock5');
+  Station.order(l5,{
+    prompt:'Put the numbers in order, smallest first. Tap a card, then tap another to swap them.',
+    items:[{text:'924', pos:5}, {text:'249', pos:1}, {text:'492', pos:4}, {text:'294', pos:2}, {text:'429', pos:3}],
+    nudge:'Look at the hundreds digit of each number first.',
+    hint:'Compare the hundreds. If two numbers have the same hundreds, compare the tens, then the ones.',
+    praise:'Smallest to biggest. Well done.',
+    task:'WC L5 Order numbers'
+  });
+  Station.ask(l5,{
+    prompt:'What is the 5 worth in 953?', calc:'50',
+    answers:['50','fifty','5 tens'],
+    nudge:'Which place is the 5 in: hundreds, tens or ones?',
+    hint:'Read the number aloud. The middle digit tells you how many tens there are.',
+    praise:'Yes. It is in the tens place.',
+    task:'WC L5 Digit value'
+  });
+  Station.choose(l5,{
+    prompt:'Which is the same as 607?', calc:'607',
+    options:[
+      {text:'60 + 7', why:'60 + 7 makes a two-digit number. 607 has 6 hundreds.'},
+      {text:'600 + 7', why:'Yes. 6 hundreds, no tens and 7 ones.'},
+      {text:'600 + 70', why:'The 0 in 607 means there are no tens.'}
+    ],
+    answer:1, task:'WC L5 Partition'
+  });
+  Station.choose(l5,{
+    prompt:'Which sign goes in the gap?  516 ___ 561', calc:'516 < 561 ? "<" : 516 > 561 ? ">" : "="',
+    options:[
+      {text:'>', why:'> means the first number is bigger. Both have 5 hundreds, so compare the tens.'},
+      {text:'<', why:'Yes. Both have 5 hundreds, and 1 ten is less than 6 tens.'},
+      {text:'=', why:'= means the numbers are the same. Look at the tens digits.'}
+    ],
+    answer:1, task:'WC L5 Compare'
+  });
+  Station.ask(l5,{
+    prompt:'Count back in 100s:  870, 770, 670, ___', calc:'670 - 100',
+    answers:['570'],
+    nudge:'Which digit changes when you count back in 100s?',
+    hint:'Only the hundreds digit changes. Take one away from it each time and keep the tens and ones the same.',
+    praise:'Yes. Only the hundreds went down.',
+    task:'WC L5 Count back 100s'
+  });
+  Station.ask(l5,{
+    prompt:'Round 347 to the nearest 10.', calc:'Math.round(347 / 10) * 10',
+    answers:['350'],
+    nudge:'Which two tens is 347 between?',
+    hint:'Look at the ones digit. 5 or more rounds up to the next ten. 4 or less rounds down.',
+    praise:'Yes. 7 ones rounds up.',
+    task:'WC L5 Round 10'
+  });
+  pad(5);
+  Station.ask(host('star5'),{
+    prompt:'39 × 10 = ___', calc:'39 * 10',
+    answers:['390'],
+    nudge:'What happens to a number when you multiply it by 10?',
+    hint:'Every digit moves one place to the left, and a 0 fills the ones.',
+    praise:'Yes. Every digit moved one place.',
+    task:'WC S5 Times 10'
+  });
+
+  /* ============ Lock 6: adding and subtracting ============ */
+  var l6=host('lock6');
+  Station.join(l6,{
+    prompt:'Make 100. Drag each number onto its partner, or tap a number and then its partner.',
+    targets:[
+      {label:'23', accept:'77', max:1}, {label:'41', accept:'59', max:1},
+      {label:'68', accept:'32', max:1}, {label:'85', accept:'15', max:1}
+    ],
+    items:[{text:'77', value:'77'}, {text:'59', value:'59'}, {text:'32', value:'32'}, {text:'15', value:'15'}],
+    result:function(t, it){ return t.label + ' + ' + it.text + ' = 100'; },
+    nudge:'Add the two numbers. Do they make exactly 100?',
+    hint:'Make the ones add up to 10 first. Then the tens need to make 90.',
+    praise:'Yes, that makes 100.', done:'Four pairs that make 100.',
+    task:'WC L6 Make 100'
+  });
+  Station.ask(l6,{
+    prompt:'Make 1000:  800 + ___ = 1000', calc:'1000 - 800',
+    answers:['200'],
+    nudge:'How many hundreds make 1000?',
+    hint:'Count on in hundreds from 800 until you reach 1000. Count the jumps.',
+    praise:'Yes. Ten hundreds make 1000.',
+    task:'WC L6 Make 1000'
+  });
+  Station.choose(l6,{
+    prompt:'468 + 30 = ?', calc:'468 + 30',
+    options:[
+      {text:'768', why:'That adds 3 hundreds. 30 is 3 tens.'},
+      {text:'471', why:'That adds 3 ones. 30 is 3 tens.'},
+      {text:'498', why:'Yes. Only the tens digit changes: 6 tens and 3 tens make 9 tens.'}
+    ],
+    answer:2, task:'WC L6 Add tens'
+  });
+  Station.ask(l6,{
+    prompt:'752 − 400 = ___', calc:'752 - 400',
+    answers:['352'],
+    nudge:'Which digit changes when you take away hundreds?',
+    hint:'Keep the tens and ones the same. Take 4 away from the hundreds digit.',
+    praise:'Yes. Only the hundreds changed.',
+    task:'WC L6 Take hundreds'
+  });
+  Station.ask(l6,{
+    prompt:'38 + 25 = ___', calc:'38 + 25',
+    answers:['63'],
+    nudge:'Add the tens, then add the ones.',
+    hint:'Tens: 30 and 20. Ones: 8 and 5 make more than ten, so move the extra ten over to the tens.',
+    praise:'Yes. You crossed the ten.',
+    task:'WC L6 Add 2-digit'
+  });
+  Station.ask(l6,{
+    prompt:'74 − 38 = ___', calc:'74 - 38',
+    answers:['36'],
+    nudge:'Can you take 8 ones from 4 ones? Think before you start.',
+    hint:'Count on from 38 to 40, then from 40 to 74. Add the two jumps together.',
+    praise:'Yes. Counting on works well here.',
+    task:'WC L6 Subtract 2-digit'
+  });
+  pad(6);
+  Station.ask(host('star6'),{
+    prompt:'Find the missing number:  62 − ___ = 30', calc:'62 - 30',
+    answers:['32'],
+    nudge:'What do you take away from 62 to land on 30?',
+    hint:'Count on from 30 to 62. How far is it?',
+    praise:'Yes. Check it: take it away from 62 and you land on 30.',
+    task:'WC S6 Missing number'
+  });
+
+  /* ============ Lock 7: money in Bahraini dinars and fils ============ */
+  Station.memory(host('lock7a'),{
+    prompt:'Find the pairs. Match each amount with the same amount written another way.',
+    kind:'money', back:'key',
+    pairs:[['BD 3.075','3 dinars and 75 fils'],['BD 6.400','6 dinars and 400 fils'],['BD 0.250','250 fils'],
+           ['BD 4.090','4 dinars and 90 fils'],['BD 9.000','9 dinars']],
+    nudge:'Those cards show different amounts. Read the dinars first, then the fils.',
+    hint:'Remember where each card was. The number before the dot is the dinars. The three numbers after the dot are the fils, with a 0 where a place is empty.',
+    praise:'A pair!', done:'All five pairs found.',
+    task:'WC L7 Money pairs'
+  });
+  /* Ali's wallet, drawn from the list the question is marked on. */
+  var WALLET=[10000, 500, 100, 25, 10];
+  function note(v){
+    return '<svg class="note-bd'+(v===500?' half':'')+'" viewBox="0 0 130 64" aria-hidden="true"><rect x="3" y="3" width="124" height="58" rx="6"/>'+
+      '<text x="65" y="40" font-size="22">'+(v===500?'½ BD':'BD '+v/1000)+'</text></svg>';
+  }
+  function coin(v){
+    return '<svg class="coin c'+v+'" viewBox="0 0 64 64" aria-hidden="true"><circle class="rim" cx="32" cy="32" r="29"/>'+
+      (v===100?'<circle cx="32" cy="32" r="22"/>':'')+
+      '<text x="32" y="33" font-size="'+(v===100?15:18)+'">'+v+'</text><text x="32" y="'+(v===100?45:48)+'" font-size="'+(v===100?9:11)+'">fils</text></svg>';
+  }
+  var w=host('wallet');
+  w.innerHTML=WALLET.map(function(v){ return v>=500 ? note(v) : coin(v); }).join('');
+  if(w.setAttribute) w.setAttribute('aria-label','Ali’s wallet: a BD 10 note, a ½ BD note, a 100 fils coin, a 25 fils coin and a 10 fils coin.');
+  var l7=host('lock7b');
+  Station.ask(l7,{
+    prompt:'How much money is in Ali’s wallet? Write it in BD, like BD 3.250.', money:['set', WALLET],
+    answers:['BD 10.635'], accept:paid(10635),
+    nudge:'Add up the notes first. Then add the coins.',
+    hint:'Count the dinars from the BD 10 note. Then count the fils: the ½ BD note is 500 fils, then add each coin. Write the fils as three numbers after the dot.',
+    praise:'Yes. Dinars, a dot, then three numbers of fils.',
+    task:'WC L7 Count the wallet'
+  });
+  Station.ask(l7,{
+    prompt:'A lantern costs BD 3.150 and a rug costs BD 2.600. How much do they cost together?', money:['+', [3150, 2600]],
+    answers:['BD 5.750'], accept:paid(5750),
+    nudge:'Add the dinars first. Then add the fils.',
+    hint:'Dinars: 3 and 2. Fils: 150 and 600. Write the dinars, a dot, then the fils.',
+    praise:'Yes. Dinars first, then fils.',
+    task:'WC L7 Add money'
+  });
+  Station.ask(l7,{
+    prompt:'A torch costs BD 3.400. Noor pays with a BD 5 note. How much change does she get?', money:['-', [5000, 3400]],
+    answers:['BD 1.600'], accept:paid(1600),
+    nudge:'Count on from the price to the note.',
+    hint:'Count on from BD 3.400 to the next whole dinar. Then count on to BD 5. Add the two jumps together.',
+    praise:'Yes. Counting on gives the change.',
+    task:'WC L7 Change'
+  });
+  pad(7);
+  Station.ask(host('star7'),{
+    prompt:'Ali has BD 1. He buys a bag of dates for 700 fils. How much change does he get? Write it in fils.', money:['-', [1000, 700]],
+    answers:['300 fils','BD 0.300'],
+    accept:function(v){ return String(v).replace(/\s+/g,'')==='300' || fils(v)===300; },
+    nudge:'BD 1 is 1000 fils. Count on from the price.',
+    hint:'Count on in hundreds from the price until you reach 1000 fils. Count the jumps.',
+    praise:'Yes. 1000 fils take away the price.',
+    task:'WC S7 Change in fils'
+  });
+
+  /* ============ Lock 8: fractions and times tables ============ */
+  var l8=host('lock8');
+  function bar(parts, shaded){
+    var w=200/parts, r='';
+    for(var i=0;i<parts;i++) r+='<rect'+(i<shaded?' class="on"':'')+' x="'+(2+i*w)+'" y="2" width="'+w+'" height="40"/>';
+    return '<svg viewBox="0 0 204 44" aria-hidden="true">'+r+'</svg>';
+  }
+  Station.label(l8,{
+    prompt:'Label each bar. Drag each fraction onto the bar it matches, or tap a fraction and then the bar.',
+    targets:[[3,1],[4,3],[5,4],[8,3]].map(function(b, i){
+      var name='Bar '+'ABCD'.charAt(i);
+      return {label:name, aria:name+': '+b[0]+' equal parts, '+b[1]+' shaded', accept:b[1]+'/'+b[0], max:1,
+              parts:b[0], shaded:b[1], html:bar(b[0], b[1])};
+    }),
+    items:[{text:'1/3', value:'1/3'}, {text:'3/4', value:'3/4'}, {text:'4/5', value:'4/5'}, {text:'3/8', value:'3/8'}],
+    nudge:'Count the parts in the whole bar. Then count the shaded parts.',
+    hint:'The bottom number is how many equal parts the bar has. The top number is how many of them are shaded.',
+    praise:'Yes, that fraction fits.', done:'Every bar has its fraction.',
+    task:'WC L8 Label fractions'
+  });
+  Station.choose(l8,{
+    prompt:'Which fraction is the same size as 3/4?', calc:'3/4',
+    options:[
+      {text:'3/8', why:'Eighths are smaller than quarters, so 3 eighths is less. How many eighths make one quarter?'},
+      {text:'4/6', why:'Draw two bars the same length, one in quarters and one in sixths. Is 4 out of 6 the same as 3 out of 4?'},
+      {text:'6/8', why:'Yes. Each quarter is 2 eighths, so 3 quarters is 6 eighths.'}
+    ],
+    answer:2, task:'WC L8 Equivalent'
+  });
+  Station.choose(l8,{
+    prompt:'Which fraction is bigger, 1/4 or 1/7?', calc:'Math.max(1/4, 1/7)',
+    options:[
+      {text:'1/7', why:'7 is the bigger number, but the whole is cut into more parts, so each part is smaller.'},
+      {text:'1/4', why:'Yes. Cut into 4, each part is bigger than when the whole is cut into 7.'}
+    ],
+    answer:1, task:'WC L8 Unit fractions'
+  });
+  Station.ask(l8,{
+    prompt:'There are 21 dates on a plate. Ali eats 1/3 of them. How many dates does he eat?', calc:'21 / 3',
+    answers:['7','seven'],
+    nudge:'Share the dates into 3 equal groups.',
+    hint:'Count in 3s until you reach 21. Count how many jumps you made.',
+    praise:'Yes. One of three equal groups.',
+    task:'WC L8 Fraction of amount'
+  });
+  Station.ask(l8,{
+    prompt:'There are 7 pairs of shoes outside the tent. How many shoes is that?', calc:'7 * 2',
+    answers:['14','fourteen'],
+    nudge:'A pair is 2. Count in 2s.',
+    hint:'Count in 2s, one number for each pair: 2, 4, 6 and keep going. Stop when you have said 7 numbers.',
+    praise:'Yes. 7 twos.',
+    task:'WC L8 Times 2'
+  });
+  Station.ask(l8,{
+    prompt:'Noor draws 3 stars. Each star has 5 points. How many points is that?', calc:'3 * 5',
+    answers:['15','fifteen'],
+    nudge:'Each star has 5 points. Count in 5s.',
+    hint:'Count in 5s, one number for each star. Stop when you have said 3 numbers.',
+    praise:'Yes. 3 fives.',
+    task:'WC L8 Times 5'
+  });
+  pad(8);
+  Station.ask(host('star8'),{
+    prompt:'There are 6 camels at the camp. Each camel has 4 legs. How many legs is that?', calc:'6 * 4',
+    answers:['24','twenty-four','twenty four'],
+    nudge:'Count in 4s, one number for each camel.',
+    hint:'Count in 4s: 4, 8, 12 and keep going. Stop when you have said 6 numbers.',
+    praise:'Yes. 6 fours.',
+    task:'WC S8 Times 4'
+  });
+
+  /* ============ Lock 9: science riddles and animal groups ============ */
+  var l9=host('lock9');
+  Station.choose(l9,{
+    prompt:'Riddle: I am in your chest. I pump blood all around your body. What am I?',
+    options:[
+      {text:'Your stomach', why:'Your stomach is in your tummy. It helps to break down your food.'},
+      {text:'Your heart', why:'Yes. Your heart is in your chest. It pumps blood all day and all night.'},
+      {text:'Your lungs', why:'Your lungs are in your chest too, but they help you breathe.'}
+    ],
+    answer:1, task:'WC L9 Organ'
+  });
+  Station.choose(l9,{
+    prompt:'Riddle: Look at this food chain.  leaves → caterpillar → bulbul → falcon.  What does the arrow from the caterpillar to the bulbul tell you?',
+    options:[
+      {text:'The caterpillar eats the bulbul.', why:'A caterpillar eats leaves. The arrow points to the animal that does the eating.'},
+      {text:'The caterpillar turns into a bulbul.', why:'A caterpillar turns into a butterfly or a moth, not a bird. The arrow is about food.'},
+      {text:'The bulbul eats the caterpillar.', why:'Yes. The arrow points to the eater. The food goes from the caterpillar to the bulbul.'}
+    ],
+    answer:2, task:'WC L9 Food chain arrow'
+  });
+  Station.sortInto(l9,{
+    prompt:'Noor found these animals in Bahrain. Sort them into their groups.',
+    targets:[{label:'Mammal', accept:'mammal'},{label:'Bird', accept:'bird'},{label:'Reptile', accept:'reptile'},
+             {label:'Fish', accept:'fish'},{label:'Amphibian', accept:'amphibian'},{label:'Insect', accept:'insect'}],
+    items:[
+      {text:'oryx', value:'mammal', why:'Yes. An oryx has hair and feeds its babies milk.'},
+      {text:'dugong', value:'mammal', why:'Yes. A dugong lives in the sea, but it feeds its baby milk, so it is a mammal.'},
+      {text:'parrot', value:'bird', why:'Yes. A parrot has feathers and a beak, and lays eggs with hard shells.'},
+      {text:'gecko', value:'reptile', why:'Yes. A gecko has dry, scaly skin.'},
+      {text:'hamour', value:'fish', why:'Yes. A hamour has gills, fins and wet scales.'},
+      {text:'toad', value:'amphibian', why:'Yes. A toad has moist skin and starts its life in water.'},
+      {text:'locust', value:'insect', why:'Yes. A locust has six legs and three body parts.'}
+    ],
+    nudge:'Think about the animal’s body. What covers it, and how does it start its life?',
+    hint:'Fur or hair, and milk for the babies: mammal. Feathers and a beak: bird. Dry, scaly skin: reptile. Gills and fins: fish. Moist skin, and starts life in water: amphibian. Six legs and three body parts: insect.',
+    praise:'Yes.', done:'Every animal is in its group.',
+    task:'WC L9 Animal groups'
+  });
+  Station.choose(l9,{
+    prompt:'Riddle: Some tiny iron bits are mixed into the sand. What is the best way to get them out?',
+    options:[
+      {text:'Use a sieve', why:'The iron bits are as small as the sand grains, so they would fall through the sieve together.'},
+      {text:'Pour in water', why:'Water just makes wet sand. The iron bits would still be mixed in.'},
+      {text:'Use a magnet', why:'Yes. A magnet pulls iron and steel, but it doesn’t pull sand.'}
+    ],
+    answer:2, task:'WC L9 Separate'
+  });
+  Station.choose(l9,{
+    prompt:'Riddle: Noor stirs sugar into a jug of warm water. Now she can’t see the sugar. Where is it?',
+    options:[
+      {text:'It has gone for ever.', why:'Things that dissolve don’t vanish. Think about what dissolving does to the sugar.'},
+      {text:'It is still in the water, in tiny pieces.', why:'Yes. Sugar is soluble. It breaks into pieces too small to see. In science we never taste anything to check.'},
+      {text:'It has turned into water.', why:'Sugar stays sugar. Think about what dissolving does to it.'}
+    ],
+    answer:1, task:'WC L9 Dissolving'
+  });
+  pad(9);
+  Station.choose(host('star9'),{
+    prompt:'Grandad’s campfire burns wood. Burning a fuel makes a gas that makes the Earth warmer. Which gas is it?',
+    options:[
+      {text:'Oxygen', why:'Oxygen is in the air we breathe in. Burning doesn’t make it.'},
+      {text:'Steam', why:'Steam comes from boiling water, not from burning.'},
+      {text:'Carbon dioxide', why:'Yes. Burning fuels makes carbon dioxide.'}
+    ],
+    answer:2, task:'WC S9 Burning gas'
+  });
+
+  /* ============ The treasure box: the code ============ */
+  Station.ask(host('doorAsk'),{
+    prompt:'Type the code: the nine letters from the locks, in order.',
+    answers:[CODE.toLowerCase()],
+    accept:function(v){ return Station.norm(v).replace(/\s+/g,'') === CODE.toLowerCase(); },
+    nudge:'Check the code boxes at the top of the page, from box 1 to box 9.',
+    hint:'Read the letters from box 1 to box 9 and type them with no gaps. Is a box still empty? Go back to that lock first.',
+    praise:'The keypad beeps.',
+    task:'WC Box code', exitCode:true,
+    onSolved:function(){
+      host('exitDoor').classList.add('free');
+      host('freeNote').classList.add('on');
+      Station.renderMyWork();
+    }
+  });
+})();
+</script>
+</body>
+</html>
