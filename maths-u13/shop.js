@@ -568,33 +568,38 @@
      cfg.task     function (host, items, done): the maths for one purchase;
                   call done() once every part is solved
      cfg.orders   [function (host, done)]: Wafi's orders, taken in turn
+     cfg.buys     as a station: after this many purchases the shelf closes
+     cfg.onDone   ... and this is called, once
      Wafi's first order waits at the counter from the start. Each later one
      arrives after cfg.every purchases, and once the child has bought
      cfg.every things past an unfinished order, the shelf waits for it. So a
      child can shop freely, but no skill on the order list gets skipped. */
+  /* ---------- Wafi's room: one for the whole page ----------
+     The shelf and the station prizes both fill it. owned: { slot: itemId }. */
+  var owned = {};
+  function paintRoom(pose) {
+    document.querySelectorAll('[data-room]').forEach(function (el) {
+      el.innerHTML = ShopArt.room(owned, { pose: pose });
+    });
+    var got = document.getElementById('bought');
+    if (got) {
+      var names = Object.keys(owned).map(function (k) { return ShopArt.ITEMS[owned[k]].name; });
+      got.textContent = names.length ? 'Wafi has his ' + names.join(', ').replace(/, ([^,]*)$/, ' and $1') + '.' : 'Nothing bought yet. Go to the counter!';
+    }
+  }
+  function cheer() {
+    paintRoom('cheer');
+    setTimeout(function () { paintRoom(); }, 900);
+  }
+
   function store(cfg) {
-    var owned = {}, bought = 0, sinceOrder = 0, orderNo = 0, basket = [], pending = false;
+    var bought = 0, sinceOrder = 0, orderNo = 0, basket = [], pending = false;
     var every = cfg.every || 2, pick = cfg.pick || 1;
     var shelf = document.getElementById('shelf');
     var counter = document.getElementById('counter');
     var orderHost = document.getElementById('order');
     var lock = document.getElementById('shelfLock');
     var buttons = [];
-
-    function paintRoom(pose) {
-      document.querySelectorAll('[data-room]').forEach(function (el) {
-        el.innerHTML = ShopArt.room(owned, { pose: pose });
-      });
-      var got = document.getElementById('bought');
-      if (got) {
-        var names = Object.keys(owned).map(function (k) { return ShopArt.ITEMS[owned[k]].name; });
-        got.textContent = names.length ? 'Wafi has his ' + names.join(', ').replace(/, ([^,]*)$/, ' and $1') + '.' : 'Nothing bought yet. Go to the counter!';
-      }
-    }
-    function cheer() {
-      paintRoom('cheer');
-      setTimeout(function () { paintRoom(); }, 900);
-    }
 
     cfg.items.forEach(function (it) {
       var art = ShopArt.ITEMS[it.id];
@@ -649,6 +654,12 @@
       p.textContent = 'Paid! Wafi has the ' + names + '. Look at him at the top of the page.';
       counter.appendChild(p);
       live(p.textContent);
+      if (cfg.buys && bought >= cfg.buys) {
+        locked(true);
+        if (lock) lock.textContent = 'All done at this station.';
+        if (cfg.onDone) cfg.onDone();
+        return;
+      }
       if (!pending && sinceOrder >= every) nextOrder();
       if (pending && sinceOrder >= every) {
         locked(true);
@@ -684,6 +695,129 @@
     locked(false);
     paintRoom();
     nextOrder();
+  }
+
+
+  /* ---------- Stations: one counter as a walk through several activities ----------
+     rounds(n, fn) turns fn(host, i, next) into a station's run(host, done):
+     round i+1 appears only when round i calls next().
+     stations({ host, list }) shows a strip of stations and one panel each.
+     A station opens when the one before it is done; done ones can be looked
+     at again but give nothing twice. Each finished station gives Wafi its
+     prize for his room, and the last one ends in "Room complete!". */
+  function once(fn) { var used = false; return function () { if (!used) { used = true; fn(); } }; }
+  function toView(el) {
+    el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+  }
+
+  function rounds(n, fn) {
+    return function (host, done) {
+      var i = 0;
+      (function one() {
+        var box = document.createElement('div');
+        box.className = 'st-round';
+        box.innerHTML = '<p class="st-round-n">Round ' + (i + 1) + ' of ' + n + '</p>';
+        host.appendChild(box);
+        if (i > 0) toView(box);
+        fn(box, i, once(function () { if (++i < n) one(); else done(); }));
+      })();
+    };
+  }
+
+  function stations(cfg) {
+    var host = typeof cfg.host === 'string' ? document.getElementById(cfg.host) : cfg.host;
+    var list = cfg.list, reached = 0, current = 0, done = [], panels = [];
+    var strip = document.createElement('nav');
+    strip.className = 'st-strip';
+    strip.setAttribute('aria-label', 'Stations');
+    var wrap = document.createElement('div');
+    host.appendChild(strip);
+    host.appendChild(wrap);
+
+    var tabs = list.map(function (st, k) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'st-tab';
+      b.addEventListener('click', function () { if (k <= reached) show(k); });
+      strip.appendChild(b);
+      return b;
+    });
+    function paintTabs() {
+      tabs.forEach(function (b, k) {
+        var locked = k > reached;
+        b.disabled = locked;
+        if (locked) b.setAttribute('data-locked', ''); else b.removeAttribute('data-locked');
+        b.classList.toggle('done', !!done[k]);
+        if (k === current) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
+        b.innerHTML = '<b>' + (done[k] ? icon('tick') : k + 1) + '</b><span>' + list[k].title + '</span>';
+        b.setAttribute('aria-label', 'Station ' + (k + 1) + ': ' + list[k].title +
+          (done[k] ? ', done' : locked ? ', locked' : ''));
+      });
+    }
+    function show(k, quiet) {
+      current = k;
+      panels.forEach(function (p, j) { if (p) p.hidden = j !== k; });
+      paintTabs();
+      if (!quiet) toView(strip);
+    }
+    function open(k) {
+      var st = list[k];
+      var panel = document.createElement('section');
+      panel.className = 'st-panel';
+      panel.hidden = true;
+      panel.setAttribute('aria-label', 'Station ' + (k + 1) + ': ' + st.title);
+      panel.innerHTML = '<h3>' + st.title + '</h3><p class="st-intro">' + st.intro + '</p>';
+      var body = document.createElement('div');
+      panel.appendChild(body);
+      wrap.appendChild(panel);
+      panels[k] = panel;
+      st.run(body, once(function () { finish(k, panel); }));
+    }
+    function finish(k, panel) {
+      done[k] = true;
+      var prize = ShopArt.ITEMS[list[k].prize];
+      owned[prize.slot] = list[k].prize;
+      cheer();
+      var p = document.createElement('p');
+      p.className = 'counter-done';
+      p.textContent = 'Station done! Wafi has a new ' + prize.name + ' for his room. Look at the top of the page.';
+      panel.appendChild(p);
+      live(p.textContent);
+      var row = document.createElement('div');
+      row.className = 'btnrow';
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'btn';
+      if (k + 1 < list.length) {
+        reached = Math.max(reached, k + 1);
+        if (!panels[k + 1]) open(k + 1);
+        b.textContent = 'On to station ' + (k + 2);
+        b.addEventListener('click', function () { show(k + 1); });
+      } else {
+        b.textContent = 'See Wafi\'s room';
+        b.addEventListener('click', function () { show(list.length); });
+        finale();
+      }
+      row.appendChild(b);
+      panel.appendChild(row);
+      paintTabs();
+    }
+    function finale() {
+      var f = document.createElement('section');
+      f.className = 'st-panel finale';
+      f.hidden = true;
+      f.innerHTML = '<h3>Room complete!</h3><p>Wafi\'s room is full. Thank you for helping him!</p>' +
+        '<div class="stage big" data-room></div>' +
+        '<p class="finale-points">You have <b>' + purse.points + '</b> points. Go to Wafi\'s room to see your receipt.</p>';
+      wrap.appendChild(f);
+      panels[list.length] = f;
+      paintRoom('cheer');
+      setTimeout(function () { paintRoom(); }, 900);
+    }
+
+    paintRoom();
+    open(0);
+    show(0, true);
   }
 
   /* ---------- Walk to another counter ---------- */
@@ -814,6 +948,8 @@
       resetBtn.setAttribute('aria-label', 'Clear the log for a new pupil');
       resetBtn.addEventListener('click', function () {
         if (window.confirm('Clear the log and start again for a new pupil?')) {
+          // A page in stations is used up once walked: reloading starts it fresh (nothing is stored).
+          if (document.querySelector('.st-strip')) { location.reload(); return; }
           log.length = 0;
           resetPurse();
           sumEl.classList.remove('show');
@@ -888,6 +1024,7 @@
   window.Shop = {
     init: init, icon: icon, record: record, live: live,
     ask: ask, choose: choose, picks: picks, tray: tray, store: store,
+    stations: stations, rounds: rounds,
     bd: bd, bdAnswer: bdAnswer, inWords: inWords, after: after,
     myWork: function () { return { solved: purse.solved, points: purse.points, firstTry: purse.firstTry }; },
     renderMyWork: renderMyWork, award: award,

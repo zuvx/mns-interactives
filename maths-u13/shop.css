@@ -382,3 +382,34 @@ table.pc th,table.pc td{border:2px solid var(--sand-2);padding:.25rem .625rem;te
 .ask-pic .note{width:7.5rem;height:auto}
 .steps{margin:.25rem 0 1rem;padding-left:1.5rem}
 .steps li{margin-bottom:.375rem}
+
+/* ---------- Stations (one counter as a walk through several activities) ---------- */
+.st-strip{display:flex;flex-wrap:wrap;gap:.5rem;padding:.25rem 0 .5rem;margin:.875rem 0 .25rem;scroll-margin-top:1rem}
+.st-tab{flex:0 0 auto;min-height:var(--tap);display:flex;align-items:center;gap:.4rem;padding:.375rem .875rem .375rem .5rem;
+  border:3px solid var(--sea);border-radius:14px;background:var(--paper);color:var(--sea);
+  font:600 1rem/1.15 var(--display);cursor:pointer;transition:transform .12s var(--ease-out)}
+.st-tab b{display:inline-grid;place-items:center;min-width:1.875rem;height:1.875rem;border-radius:50%;background:var(--sand-2);color:var(--ink)}
+.st-tab b .icon{width:1.1rem;height:1.1rem}
+.st-tab.done b{background:var(--ok);color:var(--paper)}
+.st-tab[aria-current="step"]{background:var(--sea);color:var(--paper)}
+.st-tab[aria-current="step"] b{background:var(--gold);color:var(--ink)}
+.st-tab:disabled{opacity:.45;border-style:dashed;cursor:not-allowed}
+.st-tab:active:not(:disabled){transform:translateY(2px)}
+.st-panel{margin-top:.5rem}
+.st-panel h3{margin:.25rem 0;color:var(--sea);font-size:1.375rem}
+.st-intro{margin:.25rem 0 .5rem;font-size:1.0625rem}
+.st-round{border-top:2px dashed var(--sand-2);padding-top:.5rem;margin-top:.875rem;scroll-margin-top:1rem}
+.st-round:first-child{border-top:none;margin-top:0}
+.st-round-n{margin:0;font-weight:700;color:var(--coral-deep)}
+.finale{text-align:center}
+.finale h3{font-size:1.75rem;color:var(--ok-deep)}
+.finale .btnrow{justify-content:center}
+.finale-points{font-size:1.125rem}
+.mini-shelf{display:flex;flex-wrap:wrap;gap:.5rem;margin:.25rem 0 .5rem}
+.mini{display:flex;flex-direction:column;align-items:center;gap:.25rem;min-width:6.5rem;height:auto;padding:.5rem;
+  background:var(--paper);border:2px solid var(--sand-2);border-radius:12px;color:var(--ink);font:400 1rem/1.2 var(--body)}
+.mini .item-pic{flex:0 0 auto;width:5rem;height:3.25rem}
+.pick .mini{border:none;padding:0;min-width:0;background:none}
+.pick{font-family:var(--body);color:var(--ink)}
+.mini .price{white-space:nowrap}
+.stage.compact{max-width:24rem;margin-inline:auto}

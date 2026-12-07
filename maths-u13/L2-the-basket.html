@@ -36,13 +36,14 @@
   <section class="screen on" data-s="0"><div class="card">
     <span class="tag"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-door"></use></svg> Welcome</span>
     <h2>Welcome to Wafi's Shop!</h2>
-    <p class="lead">Wafi wants some new things for himself and his room. Pick anything you like from the shelf and do the maths to buy it. Then look at Wafi!</p>
+    <p class="lead">Wafi's room is empty. Help him at six stations. Every station you finish gives Wafi something new for his room!</p>
     <div class="stage big" data-room></div>
     <h3>How this counter works</h3>
     <ol class="steps">
-      <li>Tap two things on the shelf. They go in your basket.</li>
-      <li>Add the two prices to find the total.</li>
-      <li>Sometimes Wafi has an order for you. Help him!</li>
+      <li>Do the maths at station 1. Then station 2 opens.</li>
+      <li>Every station is a new way to add prices.</li>
+      <li>Finish all six and Wafi's room is complete.</li>
+      <li>Station 6 has a star. It's the hardest one!</li>
     </ol>
     <div class="think"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-talk"></use></svg><div><b>Remember:</b> add the dinars, then the fils. 1000 fils make one more dinar.</div></div>
     <div class="btnrow"><button class="btn" type="button" onclick="go(1)">Go to the counter</button></div>
@@ -51,14 +52,8 @@
   <section class="screen" data-s="1"><div class="card">
     <span class="tag"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-shop"></use></svg> Counter 2</span>
     <h2>Basket</h2>
-    <div class="shop-top">
-      <div class="stage" data-room></div>
-      <div id="order"></div>
-    </div>
-    <h3>The shelf</h3>
-    <p class="shelf-lock" id="shelfLock" hidden>The shelf is waiting. Help Wafi with his order first.</p>
-    <div class="shelf" id="shelf"></div>
-    <div class="counter" id="counter"><p class="counter-start">Tap two things on the shelf to fill your basket.</p></div>
+    <div class="stage compact" data-room></div>
+    <div id="stations"></div>
     <div class="btnrow"><button class="btn sea" type="button" onclick="go(2)">Go to Wafi's room</button></div>
   </div></section>
 
@@ -149,32 +144,124 @@
    "price": 6050
   }
  ],
- "orders": [
-  {
-   "kind": "three",
-   "ids": [
+ "stations": {
+  "split": [
+   [
+    "cap",
+    "football"
+   ],
+   [
+    "lamp",
+    "rug"
+   ],
+   [
+    "glasses",
+    "scarf"
+   ],
+   [
+    "teddy",
+    "plant"
+   ]
+  ],
+  "receipt": [
+   {
+    "ids": [
+     "scarf",
+     "teddy"
+    ],
+    "said": 6950
+   },
+   {
+    "ids": [
+     "cap",
+     "icecream"
+    ],
+    "said": 3150
+   },
+   {
+    "ids": [
+     "glasses",
+     "greenshirt"
+    ],
+    "said": 5000
+   }
+  ],
+  "three": [
+   [
     "cap",
     "bowtie",
     "balloon"
-   ]
-  },
-  {
-   "kind": "check",
-   "ids": [
-    "scarf",
-    "teddy"
    ],
-   "said": 6800
-  },
-  {
-   "kind": "three",
-   "ids": [
+   [
     "sunhat",
     "glasses",
     "poster"
+   ],
+   [
+    "football",
+    "scarf",
+    "balloon"
+   ],
+   [
+    "redshirt",
+    "icecream",
+    "poster"
    ]
-  }
- ]
+  ],
+  "exact": [
+   {
+    "target": 5000,
+    "ids": [
+     "cap",
+     "football",
+     "glasses",
+     "balloon",
+     "redshirt",
+     "sunhat"
+    ]
+   },
+   {
+    "target": 6400,
+    "ids": [
+     "scarf",
+     "teddy",
+     "icecream",
+     "greenshirt",
+     "bowtie",
+     "poster"
+    ]
+   },
+   {
+    "target": 8500,
+    "ids": [
+     "lamp",
+     "plant",
+     "rug",
+     "fishbowl",
+     "teddy",
+     "sunhat"
+    ]
+   }
+  ],
+  "star": [
+   [
+    "cap",
+    "balloon",
+    "icecream",
+    "bowtie"
+   ],
+   [
+    "redshirt",
+    "teddy"
+   ],
+   [
+    "greenshirt",
+    "glasses",
+    "bowtie",
+    "poster"
+   ]
+  ]
+ }
 }
 </script>
 <script src="shop-art.js"></script>
@@ -183,41 +270,104 @@
 (function(){
   'use strict';
   var D = JSON.parse(document.getElementById('data').textContent);
+  var S = D.stations;
   var W = Shop;
   W.init([{icon:'door', label:'Start'}, {icon:'shop', label:'Counter'}, {icon:'home', label:"Wafi's room"}],
     {counter:2, onEnter:function(n){ if (n === 2) W.renderMyWork(); }});
   function name(it){ return ShopArt.ITEMS[it.id].name; }
   function byId(id){ return D.items.filter(function(it){ return it.id === id; })[0]; }
-
-  var ADD = { nudge:'Add the dinars first, then add the fils.',
-    hint:'Add the dinars. Then add the fils. If the fils make 1000 or more, that is one more dinar. Write the total with three digits after the point.' };
   function sum(list){ return list.reduce(function(a, it){ return a + it.price; }, 0); }
   function said(list){ return list.map(function(it){ return 'the ' + name(it) + ' (' + W.bd(it.price) + ')'; }).join(', ').replace(/, ([^,]*)$/, ' and $1'); }
-  W.store({ items:D.items, pick:2,
-    task:function(host, picked, done){
-      W.ask(host, {prompt:'Your basket has ' + said(picked) + '. What is the total?', money:true, answer:W.bdAnswer(sum(picked)),
-        task:'Total of the ' + picked.map(name).join(' and '), nudge:ADD.nudge, hint:ADD.hint, onSolved:done});
-    },
-    orders: D.orders.map(function(o){
-      var list = o.ids.map(byId);
-      return function(host, done){
-        if (o.kind === 'three') W.ask(host, {prompt:'Wafi wants ' + said(list) + '. What is the total?', money:true,
-          answer:W.bdAnswer(sum(list)), task:"Wafi's order: three things",
-          nudge:'Add two of the prices first, then add the third.',
-          hint:'Add all the dinars. Then add all the fils. Every 1000 fils is one more dinar.', onSolved:done});
-        if (o.kind === 'check') {
-          var fin = W.after(2, done), right = sum(list) === o.said;
-          W.choose(host, {prompt:'Wafi adds ' + said(list) + '. He says the total is ' + W.bd(o.said) + '. Is he right?',
-            options:['Yes, he is right', 'No, it is more than that', 'No, it is less than that'],
-            answer: right ? 0 : (sum(list) > o.said ? 1 : 2), task:"Wafi's order: check his total",
-            nudge:'Add them yourself, then compare.', hint:'Add the dinars, then the fils. Look at the fils carefully: did Wafi add them right?', onSolved:fin});
-          W.ask(host, {prompt:'What is the right total?', money:true, answer:W.bdAnswer(sum(list)), task:"Wafi's order: the right total",
-            nudge:ADD.nudge, hint:ADD.hint, onSolved:fin});
-        }
-      };
-    })
-  });
+  /* The things in a question, drawn with their price tags. */
+  function tags(list){
+    return '<div class="mini-shelf">' + list.map(function(it){
+      return '<span class="mini"><span class="item-pic">' + ShopArt.itemPic(it.id) + '</span>' +
+        '<span class="item-name">' + name(it) + '</span><span class="price">' + W.bd(it.price) + '</span></span>';
+    }).join('') + '</div>';
+  }
+  var ADD = { nudge:'Add the dinars first, then add the fils.',
+    hint:'Add the dinars. Then add the fils. If the fils make 1000 or more, that is one more dinar. Write the total with three digits after the point.' };
+  var BIG = { nudge:'Add two prices first. Then add the next one.',
+    hint:'Add all the dinars. Then add all the fils. Every 1000 fils is one more dinar.' };
 
+  var wear = D.items.filter(function(it){ return ShopArt.ITEMS[it.id].on !== 'room'; });
+
+  W.stations({ host:'stations', list:[
+    { title:'Dinars, then fils', prize:'poster',
+      intro:'Two things in the basket. Add the dinars first. Then add the fils. Then write the total.',
+      run: W.rounds(S.split.length, function(host, i, next){
+        var list = S.split[i].map(byId);
+        var d = list.reduce(function(a, it){ return a + Math.floor(it.price / 1000); }, 0);
+        var f = list.reduce(function(a, it){ return a + it.price % 1000; }, 0);
+        W.ask(host, {prompt:'How many dinars altogether?', show:tags(list), answer:d, unit:'dinars',
+          task:'Station 1: add the dinars', nudge:'Look at the numbers before the point.',
+          hint:'The dinars are the numbers before the point. Add them together.',
+          onSolved:function(){
+            W.ask(host, {prompt:'How many fils altogether?', answer:f, unit:'fils',
+              task:'Station 1: add the fils', nudge:'Look at the three digits after the point.',
+              hint:'The fils are the three digits after the point. Add them like hundreds, tens and ones.',
+              onSolved:function(){
+                W.ask(host, {prompt:'Now write the total.', money:true, answer:W.bdAnswer(sum(list)),
+                  task:'Station 1: write the total', nudge:'Write the dinars, a point, then the fils.',
+                  hint:'Write the dinars, a point, then three digits for the fils. If the fils make a whole dinar, add one more dinar.',
+                  onSolved:next});
+              }});
+          }});
+      }) },
+
+    { title:'Your basket', prize:'lamp',
+      intro:'Now you choose! Tap two things for Wafi and add the prices. Fill the basket four times.',
+      run:function(host, done){
+        host.innerHTML = '<p class="shelf-lock" id="shelfLock" hidden></p><div class="shelf" id="shelf"></div>' +
+          '<div class="counter" id="counter"><p class="counter-start">Tap two things on the shelf to fill your basket.</p></div>';
+        W.store({ items:wear, pick:2, buys:4, onDone:done,
+          task:function(h, picked, paid){
+            W.ask(h, {prompt:'Your basket has ' + said(picked) + '. What is the total?', money:true, answer:W.bdAnswer(sum(picked)),
+              task:'Station 2: total of the ' + picked.map(name).join(' and '), nudge:ADD.nudge, hint:ADD.hint, onSolved:paid});
+          } });
+      } },
+
+    { title:"Wafi's receipt", prize:'rug',
+      intro:'Wafi adds up his shopping. Is he right? Check his total.',
+      run: W.rounds(S.receipt.length, function(host, i, next){
+        var o = S.receipt[i], list = o.ids.map(byId), t = sum(list), fin = W.after(2, next);
+        W.choose(host, {prompt:'Wafi adds ' + said(list) + '. He says the total is ' + W.bd(o.said) + '. Is he right?',
+          options:['Yes, he is right', 'No, it is more than that', 'No, it is less than that'],
+          answer: t === o.said ? 0 : (t > o.said ? 1 : 2), task:"Station 3: check Wafi's total",
+          nudge:'Add them yourself, then compare.', hint:'Add the dinars, then the fils. Look at the fils carefully: did Wafi add them right?', onSolved:fin});
+        W.ask(host, {prompt:'What is the right total?', money:true, answer:W.bdAnswer(t), task:'Station 3: the right total',
+          nudge:ADD.nudge, hint:ADD.hint, onSolved:fin});
+      }) },
+
+    { title:'Three in the basket', prize:'plant',
+      intro:'Three things this time. Add all three prices.',
+      run: W.rounds(S.three.length, function(host, i, next){
+        var list = S.three[i].map(byId);
+        W.ask(host, {prompt:'Wafi buys ' + said(list) + '. What is the total?', show:tags(list), money:true,
+          answer:W.bdAnswer(sum(list)), task:'Station 4: three things', nudge:BIG.nudge, hint:BIG.hint, onSolved:next});
+      }) },
+
+    { title:'Exactly BD …', prize:'teddy',
+      intro:'Wafi wants to spend all his money. Find the two things that cost exactly that much together.',
+      run: W.rounds(S.exact.length, function(host, i, next){
+        var o = S.exact[i], list = o.ids.map(byId), right = [];
+        list.forEach(function(a, x){ list.forEach(function(b, y){ if (x < y && a.price + b.price === o.target) right = [x, y]; }); });
+        W.picks(host, {prompt:'Wafi has exactly ' + W.bd(o.target) + '. Tap the two things he can buy with all of it.',
+          items: list.map(function(it){
+            return '<span class="mini"><span class="item-pic">' + ShopArt.itemPic(it.id) + '</span><span class="item-name">' + name(it) + '</span>' +
+              '<span class="price">' + W.bd(it.price) + '</span></span>';
+          }), correct:right, task:'Station 5: two things for an exact amount',
+          hint:'Pick one thing. How much more money is left? Look for a price that makes it exact.', onSolved:next});
+      }) },
+
+    { title:'⭐ Big basket', prize:'fishbowl',
+      intro:'The star station! Big baskets, and fils that make more than a dinar.',
+      run: W.rounds(S.star.length, function(host, i, next){
+        var list = S.star[i].map(byId);
+        W.ask(host, {prompt:"Wafi's big basket has " + said(list) + '. What is the total?', show:tags(list), money:true,
+          answer:W.bdAnswer(sum(list)), task:'Station 6 ⭐: big basket', nudge:BIG.nudge, hint:BIG.hint, onSolved:next});
+      }) }
+  ]});
 })();
 </script>
 </body>
