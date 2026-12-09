@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Tables Training Camp · Get ready for Term 2A</title>
+<link rel="stylesheet" href="camp.css">
+</head>
+<body data-lesson="tables-training-camp">
+<div class="wrap">
+  <header>
+    <div class="dunes" aria-hidden="true"><svg viewBox="0 0 1000 60" preserveAspectRatio="xMidYMax slice">
+      <path d="M0 60V38C120 18 230 22 330 36s220 4 330-14 240 8 340 20v30Z" fill="#A6600F" opacity=".55"/>
+      <path d="M0 60V48c140-16 260-12 380 0s260 6 380-8 180 4 240 10v10Z" fill="#EBD9B4"/>
+      <path d="M760 44 800 14l40 30Z" fill="#FBF3E2" stroke="#7A4B26" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M800 14v30M790 44l10-16 10 16" fill="none" stroke="#7A4B26" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M880 46c-6-6-2-12 3-18 0 5 3 7 5 7 0-5-1-9 2-13 5 6 9 12 4 24Z" fill="#F2A541"/>
+      <circle cx="140" cy="12" r="2" fill="#FFF"/><circle cx="460" cy="8" r="1.6" fill="#FFF"/><circle cx="620" cy="18" r="1.4" fill="#FFF"/>
+    </svg></div>
+    <div class="head-body">
+      <svg class="icon icon-lg head-mark" aria-hidden="true" focusable="false"><use href="#i-tent"></use></svg>
+      <div><h1>The Tables Training Camp</h1><p class="sub">Times tables practice · Get ready for Term 2A</p></div>
+      <div class="pill">Maths · Year 3</div>
+    </div>
+  </header>
+
+  <div class="toolbar" id="toolbar"></div>
+  <p class="sr-only" id="live" role="status" aria-live="polite"></p>
+
+  <nav class="rail" id="rail" aria-label="Training camp stations"></nav>
+
+  <section class="screen on" data-s="0"><div class="card">
+    <span class="tag"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-tent"></use></svg> Welcome to camp</span>
+    <h2>Training starts today!</h2>
+    <p class="lead">It's the winter holiday. Noor and her little brother Ali are back at the desert camp,
+      and this time they're training. Next term their class learns the <b>times tables</b>, and they
+      want to be ready.</p>
+    <p class="lead">There are <b>six stations</b> at the camp. Get every question at a station right and
+      you win its <b>badge</b>. Win all six badges and you're the <b>Camp champion</b>.</p>
+    <div class="think"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-dice"></use></svg>
+      <div><b>New every time.</b> The questions change every time you come back, so you can train
+      again and again. Want different ones now? Press <b>New questions</b> at any station.</div></div>
+    <p class="lead">There's no timer. Take your time, and use the hints if you get stuck.</p>
+    <div class="btnrow"><button class="btn" type="button" onclick="go(1)">Start: station 1</button></div>
+  </div></section>
+
+  <section class="screen" data-s="1"><div class="card">
+    <span class="tag"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-array"></use></svg> Station 1</span>
+    <h2>Arrays camp</h2>
+    <p class="lead">Grandad sets out counters on the sand in neat <b>rows</b> and <b>columns</b>. Ali calls
+      them "lots of": 4 rows of 6 is <b>4 lots of 6</b>, or 4 × 6.</p>
+    <p class="lead">If you turn an array round, it still has the same counters. It doesn't matter which way
+      round you multiply, the answer is the same.</p>
+    <div id="st1"></div>
+    <div id="badge1"></div>
+    <div class="btnrow"><button class="btn ghost" type="button" data-reroll="1"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-dice"></use></svg>New questions</button>
+      <button class="btn" type="button" onclick="go(2)">Next: station 2</button></div>
+  </div></section>
+
+  <section class="screen" data-s="2"><div class="card">
+    <span class="tag"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-swap"></use></svg> Station 2</span>
+    <h2>Opposites camp</h2>
+    <p class="lead">Noor walks to the well, then back again. Back is the opposite of there.
+      In maths, <b>inverse means opposite</b>. × and ÷ are inverses: one undoes the other.</p>
+    <p class="lead">Three numbers that go together make a <b>trio</b>. One trio gives you two × facts
+      and two ÷ facts. Today we use the 2s, 5s and 10s.</p>
+    <div id="st2"></div>
+    <div id="badge2"></div>
+    <div class="btnrow"><button class="btn ghost" type="button" data-reroll="2"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-dice"></use></svg>New questions</button>
+      <button class="btn" type="button" onclick="go(3)">Next: station 3</button></div>
+  </div></section>
+
+  <section class="screen" data-s="3"><div class="card">
+    <span class="tag"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-star"></use></svg> Station 3</span>
+    <h2>5 and 10 camp</h2>
+    <p class="lead">Ali has a 10 fils coin and Noor has a 5 fils coin. Ali's coin is worth double.
+      The 10s are double the 5s, so <b>to multiply by 5, multiply by 10 and halve</b>.</p>
+    <p class="lead">Look at the <b>ones digit</b> to spot multiples. Multiples of 2 are even.
+      Multiples of 5 have 5 or 0 in the ones. Multiples of 10 end in 0.</p>
+    <div id="st3"></div>
+    <div id="badge3"></div>
+    <div class="btnrow"><button class="btn ghost" type="button" data-reroll="3"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-dice"></use></svg>New questions</button>
+      <button class="btn" type="button" onclick="go(4)">Next: station 4</button></div>
+  </div></section>
+
+  <section class="screen" data-s="4"><div class="card">
+    <span class="tag"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-jump"></use></svg> Station 4</span>
+    <h2>Doubling camp</h2>
+    <p class="lead">Ali is doing long jumps on the sand. Each jump is the same size.</p>
+    <p class="lead">Double the 2s to get the 4s. Double again for the 8s. On a number line, write the
+      number of jumps first and then the step number.</p>
+    <div id="st4"></div>
+    <div id="badge4"></div>
+    <div class="btnrow"><button class="btn ghost" type="button" data-reroll="4"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-dice"></use></svg>New questions</button>
+      <button class="btn" type="button" onclick="go(5)">Next: station 5</button></div>
+  </div></section>
+
+  <section class="screen" data-s="5"><div class="card">
+    <span class="tag"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-fire"></use></svg> Station 5</span>
+    <h2>3, 6, 9 camp</h2>
+    <p class="lead">Grandad stacks wood for the fire in threes. Noor counts the logs in 3s.</p>
+    <p class="lead">The 6s are double the 3s. The 9s are triple the 3s: that's three lots.
+      In the 9s, the tens digit goes up 1 and the ones digit goes down 1.</p>
+    <div id="st5"></div>
+    <div id="badge5"></div>
+    <div class="btnrow"><button class="btn ghost" type="button" data-reroll="5"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-dice"></use></svg>New questions</button>
+      <button class="btn" type="button" onclick="go(6)">Next: station 6</button></div>
+  </div></section>
+
+  <section class="screen" data-s="6"><div class="card">
+    <span class="tag"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-medal"></use></svg> Station 6</span>
+    <h2>Mixed challenge</h2>
+    <p class="lead">The last station mixes all the tables: 1, 2, 3, 4, 5, 6, 8, 9 and 10.
+      Noor and Ali take turns. Can you get them all?</p>
+    <div id="st6"></div>
+    <div id="badge6"></div>
+    <div class="btnrow"><button class="btn ghost" type="button" data-reroll="6"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-dice"></use></svg>New questions</button>
+      <button class="btn" type="button" onclick="go(7)">Next: Camp champion</button></div>
+  </div></section>
+
+  <section class="screen" data-s="7"><div class="card">
+    <span class="tag"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-trophy"></use></svg> Camp champion</span>
+    <h2>Your badges</h2>
+    <p class="lead" id="medalCount">You have 0 of the 6 badges. Go back to any station to win more.</p>
+    <div class="medals" id="medals">
+      <div class="medal" data-m="1"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-array"></use></svg>Arrays</div>
+      <div class="medal" data-m="2"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-swap"></use></svg>Opposites</div>
+      <div class="medal" data-m="3"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-star"></use></svg>5 and 10</div>
+      <div class="medal" data-m="4"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-jump"></use></svg>Doubling</div>
+      <div class="medal" data-m="5"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-fire"></use></svg>3, 6, 9</div>
+      <div class="medal" data-m="6"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-medal"></use></svg>Mixed</div>
+    </div>
+    <div class="champ" id="champ">
+      <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-trophy"></use></svg>
+      <h3>Camp champion!</h3>
+      <p>Noor and Ali cheer, and Grandad lights the campfire. You're ready for next term.
+        Come back tomorrow: the questions will be new.</p>
+    </div>
+    <div class="mywork" id="mywork"></div>
+    <p class="note">Teacher: the points stay while the tab is open, and the badges reset if the page reloads. The paper pack
+      <b>Get Ready for Term 2A</b> practises the same tables with different questions.</p>
+  </div></section>
+
+  <div class="summary" id="summary" role="region" aria-label="Session summary">
+    <h3>Session summary</h3>
+    <div data-summary-body></div>
+    <p class="privacy">Held in memory only. Nothing is saved and nothing leaves this device. It disappears when the page reloads.</p>
+  </div>
+
+  <p class="note">The Tables Training Camp · Year 3 · Times tables 1, 2, 3, 4, 5, 6, 8, 9 and 10. Works offline. No timers, no leaderboard.</p>
+</div>
+
+<script src="camp.js"></script>
+<script>
+(function(){
+  'use strict';
+
+  /* ============ Guard list: kept out of every station ============
+     Collins Stage 3 Units 8-10 Progress Checks and Workbook items. A pair
+     [a, b] is banned as a × b, b × a and both ÷ facts (a·b ÷ a, a·b ÷ b).
+     The 7 times table is out entirely: 7 is never a factor. check-training.js
+     keeps its own copy of this list and checks every question against it. */
+  var BANNED = {
+    pairs: [[5,9],[2,8],[3,5],[6,10],[8,10],[4,5],[2,10],[2,9],[3,10],[2,5],[2,4],[9,10],
+            [6,8],[5,6],[8,9],[5,48],
+            [5,13],[2,18],[2,16],[5,19],[3,18],[4,16],[3,19],[4,17]],
+    arrays: [[3,5],[2,6],[3,4]],          // the arrays of 15 and 12: never drawn as an array
+    arrayTotals: [12, 15],
+    multiples: [144,270,348,532,236,145,570,905,220,680,410,520,690,391,807,913,849],
+    sequences: [[51,56,61],[44,36,28],[49,58,67]]
+  };
+
+  var TABLES = [1,2,3,4,5,6,8,9,10];          // no 7
+  function same(p, a, b) { return (p[0]===a && p[1]===b) || (p[0]===b && p[1]===a); }
+  function ok(a, b) {
+    if (a === 7 || b === 7) return false;
+    return !BANNED.pairs.some(function(p){ return same(p, a, b); });
+  }
+  function okArray(a, b) {
+    return ok(a, b) && BANNED.arrayTotals.indexOf(a*b) === -1 &&
+      !BANNED.arrays.some(function(p){ return same(p, a, b); });
+  }
+  function okNumber(n) { return BANNED.multiples.indexOf(n) === -1; }
+
+  function rnd(n) { return Math.floor(Math.random() * n); }
+  function pick(a) { return a[rnd(a.length)]; }
+  function mix(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = rnd(i + 1), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function take(a, n) { return mix(a).slice(0, n); }
+  function coin() { return Math.random() < 0.5; }
+
+  /* Every fact a × b (a in tables, b from 2 to 10) that passes the guard.
+     ×1 is only let in now and then (ones=true), so it stays light. */
+  function factsFrom(tables, ones) {
+    var out = [];
+    tables.forEach(function(a){
+      TABLES.forEach(function(b){
+        if (b === 1 && !ones) return;
+        if (ok(a, b)) out.push([a, b]);
+      });
+    });
+    return out;
+  }
+  /* Facts with different answers, so a memory card can only match one. */
+  function distinctAnswers(pool, n) {
+    var seen = {}, out = [];
+    mix(pool).forEach(function(f){
+      var p = f[0]*f[1];
+      if (out.length < n && !seen[p]) { seen[p] = 1; out.push(f); }
+    });
+    return out;
+  }
+  function orient(f) { return coin() ? [f[0], f[1]] : [f[1], f[0]]; }
+
+  /* ---------- Hints: the method, never the answer ---------- */
+  function hintTimes(a, b) {
+    if (a === 1 || b === 1) return 'Times 1 means just one lot, so the number stays the same.';
+    return 'Count in ' + a + 's and say one number for each lot. Stop when you have said ' + b + ' numbers.';
+  }
+  var HINT_MISSING = 'Use the inverse. Count in the number you know until you reach the biggest number. How many numbers did you say?';
+  var HINT_DIVIDE = 'Count in the number you divide by until you reach the number you start with. How many numbers did you say?';
+
+  /* ---------- Drawings ---------- */
+  function arraySvg(r, c) {
+    var g = 34, s = '';
+    for (var i = 0; i < r; i++) for (var j = 0; j < c; j++)
+      s += '<circle cx="' + (22 + j*g) + '" cy="' + (22 + i*g) + '" r="12"/>';
+    // Drawn at a fixed size per counter, so a small array stays small.
+    return '<svg class="counters" width="' + (c*g + 10) + '" height="' + (r*g + 10) + '" viewBox="0 0 ' + (c*g + 10) + ' ' + (r*g + 10) + '" aria-hidden="true">' + s + '</svg>';
+  }
+  function arrayLabel(r, c) { return 'An array of counters: ' + r + ' rows, ' + c + ' columns.'; }
+  /* k jumps of s from 0. Only 0 is labelled: the child counts the jumps. */
+  function lineSvg(k, s) {
+    var ticks = k + 2, W = 620, x0 = 24, step = (W - 2*x0) / (ticks - 1), out = '';
+    out += '<path class="axis" d="M' + (x0 - 12) + ' 92H' + (W - x0 + 12) + '"/>';
+    for (var i = 0; i < ticks; i++) out += '<path class="axis" d="M' + (x0 + i*step) + ' 82v20"/>';
+    out += '<text x="' + x0 + '" y="124">0</text>';
+    for (var h = 0; h < k; h++) {
+      var a = x0 + h*step, b = a + step, m = (a + b) / 2;
+      out += '<path class="hop" d="M' + a + ' 82Q' + m + ' 30 ' + b + ' 82"/>' +
+             '<text class="step" x="' + m + '" y="44">+' + s + '</text>';
+    }
+    return '<svg class="nline" viewBox="0 0 ' + W + ' 134" aria-hidden="true">' + out + '</svg>';
+  }
+  function lineLabel(k, s) { return 'A number line from 0 with ' + k + ' jumps. Each jump is ' + s + '.'; }
+
+  /* Typed × facts: "4 x 6 = 24", "4×6=24", "24 = 4 x 6". */
+  function readFact(v) {
+    var t = String(v).toLowerCase().replace(/\s+/g, '');
+    var m = /^(\d+)[x×*](\d+)=(\d+)$/.exec(t) || null;
+    if (m) return [+m[1], +m[2], +m[3]];
+    m = /^(\d+)=(\d+)[x×*](\d+)$/.exec(t);
+    return m ? [+m[2], +m[3], +m[1]] : null;
+  }
+
+  /* Multiples by the last digit. Never a Progress Check number. */
+  function numberEnding(last, three) {
+    for (;;) {
+      var n = three ? (1 + rnd(9))*100 + rnd(10)*10 + last : (2 + rnd(8))*10 + last;
+      if (okNumber(n)) return n;
+    }
+  }
+  var ENDS = {
+    2: { yes: [0,2,4,6,8], no: [1,3,5,7,9] },
+    5: { yes: [0,5], no: [1,2,3,4,6,7,8,9] },
+    10: { yes: [0], no: [5,5,2,4,6,8,1,3] }      // 5 twice: the tricky one
+  };
+  var RULE = {
+    2: 'Look at the ones digit only. Multiples of 2 are even: they end in 0, 2, 4, 6 or 8.',
+    5: 'Look at the ones digit only. Multiples of 5 end in 5 or 0.',
+    10: 'Look at the ones digit only. Multiples of 10 end in 0.'
+  };
+
+  /* A counting sequence with one gap. Terms are s × i, never s × 7; the
+     term in the gap must be a fact that passes the guard. */
+  function countGap(s, starts) {
+    for (;;) {
+      var i0 = pick(starts), terms = [0,1,2,3].map(function(k){ return s*(i0 + k); });
+      if (terms.some(function(t, k){ return i0 + k === 7; })) continue;
+      var gap = rnd(4);
+      if (gap === 0 && coin()) gap = 3;            // the end gap more often than the start
+      if (!ok(s, i0 + gap) || i0 + gap === 1) continue;   // a gap of just s would sit in its own hint
+      return { terms: terms, gap: gap };
+    }
+  }
+
+  /* ============ The stations ============
+     Each returns a list of questions: [engine function, cfg]. */
+  var GEN = [];
+
+  /* ---- 1. Arrays camp (U8 L1, L3) ---- */
+  var ARRAYS = [];
+  for (var a0 = 2; a0 <= 10; a0++) for (var b0 = a0 + 1; b0 <= 10; b0++) {
+    var base = [2,3,4,5,10];
+    if (a0*b0 <= 50 && (base.indexOf(a0) !== -1 || base.indexOf(b0) !== -1) && okArray(a0, b0)) ARRAYS.push([a0, b0]);
+  }
+  GEN.push(function(){
+    var two = take(ARRAYS, 3), A = orient(two[0]), r = A[0], c = A[1], p = r*c;
+    var B = orient(two[1]), C = orient(two[2]);
+    var q = [];
+    q.push(['ask', { prompt:'Count the rows and the columns. How many counters are in this array?', numeric:true,
+      figure:arraySvg(r, c), figureLabel:arrayLabel(r, c), answers:[String(p)],
+      nudge:'Count the counters in one row first.',
+      hint:'Count how many counters are in one row. Then count in that number, once for every row.',
+      praise:'Yes. Rows times the number in each row.', task:'Arrays: count', chk:{t:'count', r:r, c:c} }]);
+    q.push(['ask', { prompt:'Now write a × fact for the same array. Type x for times, like this: 1\u00a0x\u00a02\u00a0=\u00a02.',
+      answers:[r + ' x ' + c + ' = ' + p],
+      accept:function(v){ var f = readFact(v); return !!f && f[2] === p && ((f[0] === r && f[1] === c) || (f[0] === c && f[1] === r)); },
+      nudge:'Check your fact. Does it use the number of rows and the number in each row?',
+      hint:'Count the rows. Count how many counters are in one row. Write rows x number in a row = how many altogether.',
+      praise:'Yes, that fact matches the array.', task:'Arrays: write a fact', chk:{t:'fact', r:r, c:c} }]);
+    q.push(['choose', { prompt:'Ali turns the array round. Now it has ' + c + ' rows. Which × fact matches it?',
+      figure:arraySvg(c, r), figureLabel:arrayLabel(c, r),
+      options:mix([
+        { text:c + ' × ' + r + ' = ' + p, why:'Yes. It doesn\'t matter which way round you multiply, the answer is the same.', right:true },
+        { text:c + ' × ' + r + ' = ' + (p + r), why:'Turning the array round doesn\'t add any counters. Count them again.' },
+        { text:c + ' + ' + r + ' = ' + (c + r), why:'That adds the rows to the number in a row. An array needs ×.' }
+      ]), task:'Arrays: turn it round', chk:{t:'turn', r:c, c:r} }]);
+    q.push(['ask', { prompt:B[0] + ' × ' + B[1] + ' = ' + B[1] + ' × ___', numeric:true, answers:[String(B[0])],
+      nudge:'Both sides have the same answer. Which number is missing?',
+      hint:'It doesn\'t matter which way round you multiply. Look for the number from the left side that isn\'t on the right yet.',
+      praise:'Yes. Same numbers, other way round.', task:'Arrays: turn the fact' }]);
+    var pc = C[0]*C[1];
+    q.push(['choose', { prompt:'Ali says: "' + pc + ' ÷ ' + C[0] + ' is the same as ' + C[0] + ' ÷ ' + pc + '." Is he right?',
+      options:[
+        { text:'Yes. You can turn it round.', why:'You can turn round a ×. Try it with ÷: can you put ' + C[0] + ' counters into ' + pc + ' equal rows?' },
+        { text:'No. With ÷ the order matters.', why:'Yes. Turning round works for ×, but not for ÷.', right:true }
+      ], task:'Arrays: ÷ order', chk:{t:'divorder'} }]);
+    var M = distinctAnswers(ARRAYS, 4);
+    q.push(['memory', { prompt:'Find the pairs. Match each "lots of" card with its × fact.', back:'array',
+      pairs:M.map(function(f){ var o = orient(f); return [o[0] + ' lots of ' + o[1], o[1] + ' × ' + o[0]]; }),
+      nudge:'Those two cards are not a pair. "Lots of" means ×.',
+      hint:'Remember where each card was. Look for the card with the same two numbers. It doesn\'t matter which way round they are.',
+      praise:'A pair!', done:'All the pairs are found.', task:'Arrays: lots of pairs', chk:{t:'lotsof'} }]);
+    return q;
+  });
+
+  /* ---- 2. Opposites camp (U8 L1-L2): 2s, 5s and 10s only ---- */
+  var OPP = [];
+  factsFrom([2,5,10]).forEach(function(f){
+    if (!OPP.some(function(g){ return same(g, f[0], f[1]); }) && BANNED.arrays.every(function(p){ return !same(p, f[0], f[1]); })) OPP.push(f);
+  });
+  var TRIOS = OPP.filter(function(f){ return f[0] !== f[1]; });
+  function missingAsk(f, task) {
+    var a = f[0], b = f[1], p = a*b, form = rnd(4), prompt, ans;
+    if (form === 0) { prompt = '___ × ' + b + ' = ' + p; ans = a; }
+    else if (form === 1) { prompt = a + ' × ___ = ' + p; ans = b; }
+    else if (form === 2) { prompt = p + ' ÷ ___ = ' + b; ans = a; }
+    else { prompt = '___ ÷ ' + a + ' = ' + b; ans = p; }
+    return ['ask', { prompt:'Find the missing number:  ' + prompt, numeric:true, answers:[String(ans)],
+      nudge:'Read it as a whole fact. Is it true with your number in the gap?',
+      hint:form === 3 ? 'Use the inverse. Multiply the two numbers you can see.' : HINT_MISSING,
+      praise:'Yes. The inverse helped.', task:task }];
+  }
+  GEN.push(function(){
+    var t = orient(pick(TRIOS)), a = t[0], b = t[1], p = a*b, q = [];
+    q.push(['label', { inline:true,
+      prompt:'The trio is ' + p + ', ' + a + ' and ' + b + '. Drag a number into each gap, or tap a number and then a gap.',
+      targets:mix([
+        { before:a + ' × ' + b + ' =', label:a + ' × ' + b, accept:String(p), max:1 },
+        { before:b + ' × ' + a + ' =', label:b + ' × ' + a, accept:String(p), max:1 },
+        { before:p + ' ÷ ' + a + ' =', label:p + ' ÷ ' + a, accept:String(b), max:1 },
+        { before:p + ' ÷ ' + b + ' =', label:p + ' ÷ ' + b, accept:String(a), max:1 }
+      ]),
+      items:[{ text:String(p), value:String(p) }, { text:String(p), value:String(p) },
+             { text:String(a), value:String(a) }, { text:String(b), value:String(b) }],
+      nudge:'Read the whole fact aloud. Is it true?',
+      hint:'The biggest number in the trio is the answer to the × facts. It is also the number you start with in the ÷ facts.',
+      praise:'Yes, that fact is true.', done:'Two × facts and two ÷ facts from one trio.', task:'Opposites: trio facts' }]);
+    var two = take(OPP, 2);
+    q.push(missingAsk(orient(two[0]), 'Opposites: missing number'));
+    q.push(missingAsk(orient(two[1]), 'Opposites: missing number 2'));
+    /* Check Noor's ÷ with the inverse. Her answer is right or one too big;
+       the wrong check must still be a fact that passes the guard. */
+    var f = orient(pick(OPP)), d = f[0], ans = f[1], pp = d*ans, claim = ans;
+    if (coin() && [2,5,10].indexOf(d) !== -1 && ok(ans + 1, d) && ans + 1 <= 10) claim = ans + 1;
+    var right = claim === ans;
+    q.push(['choose', { prompt:'Noor says ' + pp + ' ÷ ' + d + ' = ' + claim + '. Check it with the inverse. Is she right?',
+      options:[
+        { text:'Yes, she\'s right.', right:right,
+          why:right ? 'Yes. ' + claim + ' × ' + d + ' = ' + pp + ', so her answer checks out.'
+                    : 'Check it: multiply her answer by ' + d + '. Do you get back to ' + pp + '?' },
+        { text:'No, she\'s wrong.', right:!right,
+          why:right ? 'Check it: multiply her answer by ' + d + '. Do you get back to ' + pp + '?'
+                    : 'Yes. ' + claim + ' × ' + d + ' = ' + claim*d + ', not ' + pp + '. Her answer is wrong.' }
+      ], task:'Opposites: check with the inverse', chk:{t:'checkdiv', p:pp, d:d, claim:claim} }]);
+    var g = orient(pick(TRIOS));
+    q.push(['choose', { prompt:'Ali works out ' + g[0]*g[1] + ' ÷ ' + g[0] + ' = ' + g[1] + '. Which one checks his answer?',
+      options:mix([
+        { text:g[1] + ' × ' + g[0], why:'Yes. × is the inverse of ÷, so it takes you back to where you started.', right:true },
+        { text:g[0]*g[1] + ' + ' + g[0], why:'+ undoes −, not ÷. Which sign is the opposite of ÷?' },
+        { text:g[0]*g[1] + ' − ' + g[0], why:'− undoes +, not ÷. Which sign is the opposite of ÷?' }
+      ]), task:'Opposites: which check', chk:{t:'whichcheck'} }]);
+    q.push(coin()
+      ? ['choose', { prompt:'What does inverse mean?', options:mix([
+          { text:'opposite', why:'Yes. Inverse means opposite: one undoes the other.', right:true },
+          { text:'the same', why:'Think of × and ÷. Do they do the same thing?' },
+          { text:'bigger', why:'Inverse isn\'t about size. Think of walking there and back.' }
+        ]), task:'Opposites: inverse means' }]
+      : ['choose', { prompt:'Which sign is the inverse of ×?', options:mix([
+          { text:'÷', why:'Yes. ÷ undoes ×.', right:true },
+          { text:'+', why:'+ and − undo each other. Which sign undoes ×?' },
+          { text:'−', why:'− undoes +. Which sign undoes ×?' }
+        ]), task:'Opposites: inverse of ×' }]);
+    return q;
+  });
+
+  /* ---- 3. 5 and 10 camp (U9 L1, L3) ---- */
+  var HALVE = [5,10,12,16,18,20].filter(function(n){ return ok(5, n) && ok(10, n); });
+  GEN.push(function(){
+    var q = [], n = pick(HALVE);
+    q.push(['ask', { prompt:'10 × ' + n + ' = ' + 10*n + '. To multiply by 5, multiply by 10 and halve. 5 × ' + n + ' = ___',
+      numeric:true, answers:[String(5*n)],
+      nudge:'The 5s are half the 10s. Halve the answer to the 10s fact.',
+      hint:'To halve, split the number into two equal parts. Halve the hundreds and tens first, then the ones.',
+      praise:'Yes. Half of the 10s.', task:'5 and 10: halve the 10s', chk:{t:'halve', n:n} }]);
+    var n2 = pick(HALVE.filter(function(x){ return x !== n; }));
+    q.push(['choose', { prompt:'Ali wants to work out 5 × ' + n2 + '. He works out 10 × ' + n2 + ' first. What does he do next?',
+      options:mix([
+        { text:'Halve it', why:'Yes. 5 is half of 10, so the 5s are half the 10s.', right:true },
+        { text:'Double it', why:'Doubling makes it bigger. Is 5 bigger or smaller than 10?' },
+        { text:'Add 5', why:'Adding 5 only adds one more 5. How is 5 linked to 10?' }
+      ]), task:'5 and 10: method' }]);
+    var m = pick([2,5,10]), nums = [], used = {};
+    function fresh(last, three) { for (;;) { var x = numberEnding(last, three); if (!used[x]) { used[x] = 1; return x; } } }
+    var yes = [0,1,2].map(function(i){ return fresh(pick(ENDS[m].yes), i < 2); });
+    var no = [0,1,2].map(function(i){ return fresh(i === 0 && m === 10 ? 5 : pick(ENDS[m].no), i > 0); });
+    yes.forEach(function(x){ nums.push({ text:String(x), value:'yes' }); });
+    no.forEach(function(x){ nums.push({ text:String(x), value:'no' }); });
+    q.push(['sortInto', { prompt:'Sort the numbers. Drag each one into a basket, or tap a number and then a basket.',
+      targets:[{ label:'Multiple of ' + m, accept:'yes' }, { label:'Not a multiple of ' + m, accept:'no' }],
+      items:nums, nudge:'Look at the last digit of the number.', hint:RULE[m],
+      praise:'Yes.', done:'Every number is in the right basket.', task:'5 and 10: sort multiples of ' + m, chk:{t:'sort', m:m} }]);
+    var m2 = pick([2,5,10].filter(function(x){ return x !== m; })), u2 = {};
+    function fresh2(last) { for (;;) { var x = numberEnding(last, coin()); if (!u2[x]) { u2[x] = 1; return x; } } }
+    var good = fresh2(pick(ENDS[m2].yes));
+    var opts = [{ text:String(good), right:true, why:'Yes. ' + good + ' ends in ' + good % 10 + ', so it\'s a multiple of ' + m2 + '.' }];
+    mix(ENDS[m2].no).slice(0, 2).forEach(function(last){
+      var x = fresh2(last);
+      opts.push({ text:String(x), why:x + ' ends in ' + last + '. ' + RULE[m2].replace('Look at the ones digit only. ', '') });
+    });
+    q.push(['choose', { prompt:'Which number is a multiple of ' + m2 + '?', options:mix(opts), task:'5 and 10: spot a multiple', chk:{t:'multiple', m:m2} }]);
+    var kind = pick(['5not10', 'even', '10']), ex;
+    var spec = {
+      '5not10': { prompt:'Write a 3-digit number that is a multiple of 5 but not a multiple of 10.', test:function(x){ return x % 5 === 0 && x % 10 !== 0; }, end:5,
+        hint:'A multiple of 10 ends in 0. So your number must end in the other digit that multiples of 5 end in.' },
+      even: { prompt:'Write a 3-digit even number.', test:function(x){ return x % 2 === 0; }, end:pick([2,4,6,8]),
+        hint:RULE[2] },
+      '10': { prompt:'Write a 3-digit number that is a multiple of 10.', test:function(x){ return x % 10 === 0; }, end:0,
+        hint:RULE[10] }
+    }[kind];
+    ex = numberEnding(spec.end, true);
+    q.push(['ask', { prompt:spec.prompt, numeric:true, answers:[String(ex)],
+      accept:function(v){ var t = String(v).replace(/\s+/g, ''); return /^[1-9]\d\d$/.test(t) && spec.test(+t); },
+      nudge:'Check two things: it has 3 digits, and look at the ones digit.', hint:spec.hint,
+      praise:'Yes, that number works.', task:'5 and 10: write a number', chk:{t:'open', kind:kind} }]);
+    var f = orient(pick(factsFrom([5,10])));
+    q.push(['ask', { prompt:f[0] + ' × ' + f[1] + ' = ___', numeric:true, answers:[String(f[0]*f[1])],
+      nudge:'Count in 5s or 10s.', hint:hintTimes(f[0], f[1]), praise:'Yes.', task:'5 and 10: fact' }]);
+    return q;
+  });
+
+  /* ---- 4. Doubling camp (U9 L2, L4): 2s, 4s, 8s ---- */
+  var D24 = [3,6].filter(function(n){ return ok(2, n) && ok(4, n); });
+  var D48 = [3,4,8].filter(function(n){ return ok(4, n) && ok(8, n); });
+  var JUMPS = factsFrom([2,4,8]).filter(function(f){ return f[1] >= 3; });
+  function jumpPair() { var f = pick(JUMPS); return { s:f[0], k:f[1] }; }
+  GEN.push(function(){
+    var q = [], n = Math.random() < 0.1 ? 1 : pick(D24);
+    q.push(['ask', { prompt:'2 × ' + n + ' = ' + 2*n + '. Double the 2s to get the 4s. 4 × ' + n + ' = ___', numeric:true,
+      answers:[String(4*n)], nudge:'The 4s are double the 2s.',
+      hint:'Double means add the number to itself. Add the answer to the 2s fact to itself.',
+      praise:'Yes. Double the 2s.', task:'Doubling: 2s to 4s', chk:{t:'double', from:2, to:4, n:n} }]);
+    var n2 = Math.random() < 0.1 ? 1 : pick(D48);
+    q.push(['ask', { prompt:'4 × ' + n2 + ' = ' + 4*n2 + '. Double again for the 8s. 8 × ' + n2 + ' = ___', numeric:true,
+      answers:[String(8*n2)], nudge:'The 8s are double the 4s.',
+      hint:'Double means add the number to itself. Add the answer to the 4s fact to itself.',
+      praise:'Yes. Double the 4s.', task:'Doubling: 4s to 8s', chk:{t:'double', from:4, to:8, n:n2} }]);
+    var J = jumpPair();
+    q.push(['ask', { prompt:'Ali jumps along the line in ' + J.s + 's. Where does he land?', numeric:true,
+      figure:lineSvg(J.k, J.s), figureLabel:lineLabel(J.k, J.s), answers:[String(J.k*J.s)],
+      nudge:'Count the jumps first. Then think about the step.',
+      hint:'Count the jumps. Then count in ' + J.s + 's, one number for each jump.',
+      praise:'Yes. Jumps times the step.', task:'Doubling: number line', chk:{t:'land', k:J.k, s:J.s} }]);
+    var K;
+    do { K = jumpPair(); } while (K.k === J.k && K.s === J.s);
+    var kp = K.k*K.s;
+    q.push(['choose', { prompt:'Which number sentence matches these jumps? Write the number of jumps first and then the step number.',
+      figure:lineSvg(K.k, K.s), figureLabel:lineLabel(K.k, K.s),
+      options:mix([
+        { text:K.k + ' × ' + K.s + ' = ' + kp, why:'Yes. ' + K.k + ' jumps, and each jump is ' + K.s + '.', right:true },
+        { text:K.k + ' × ' + K.s + ' = ' + (kp + K.s), why:'The jumps and the step are right, but the answer isn\'t. Count in the step, once for each jump.' },
+        { text:K.k + ' + ' + K.s + ' = ' + (K.k + K.s), why:'Every jump is the same size, so it\'s lots of the step. That needs ×.' }
+      ]), task:'Doubling: number sentence', chk:{t:'sentence', k:K.k, s:K.s} }]);
+    var s = pick([4,8]);
+    var cards = take(factsFrom([s], true).map(function(f){ return s*f[1]; }), 5);
+    var sorted = cards.slice().sort(function(x, y){ return x - y; });
+    var shown;
+    do { shown = mix(cards); } while (shown.every(function(x, i){ return x === sorted[i]; }));
+    q.push(['order', { prompt:'These numbers are all in the ' + s + 's. Put them in order, smallest first. Tap a card, then tap another to swap them.',
+      items:shown.map(function(x){ return { text:String(x), pos:sorted.indexOf(x) + 1 }; }),
+      nudge:'Compare the tens digits first.',
+      hint:'Count in ' + s + 's from ' + s + '. The numbers come in the order you say them.',
+      praise:'Smallest to biggest.', task:'Doubling: order the ' + s + 's' }]);
+    var M = distinctAnswers(factsFrom([2,4,8]), 4);
+    q.push(['memory', { prompt:'Find the pairs. Match each fact with its answer.', back:'jump',
+      pairs:M.map(function(f){ var o = orient(f); return [o[0] + ' × ' + o[1], String(o[0]*o[1])]; }),
+      nudge:'Those two cards are not a pair. Work out the fact, then look for its answer.',
+      hint:'Remember where each card was. Turn over a fact first and work it out. Then look for the card with that number.',
+      praise:'A pair!', done:'All the pairs are found.', task:'Doubling: fact pairs', chk:{t:'factpairs'} }]);
+    q.push(coin()
+      ? ['choose', { prompt:'The 8s are double the …', options:mix([
+          { text:'4s', why:'Yes. Double the 4s to get the 8s.', right:true },
+          { text:'2s', why:'Double the 2s gives the 4s. Double once more.' },
+          { text:'6s', why:'Double 6 is 12, not 8. Which number doubles to 8?' }
+        ]), task:'Doubling: 8s are double' }]
+      : ['choose', { prompt:'The 4s are double the …', options:mix([
+          { text:'2s', why:'Yes. Double the 2s to get the 4s.', right:true },
+          { text:'8s', why:'Double 8 is 16. Which number doubles to 4?' },
+          { text:'3s', why:'Double 3 is 6. Which number doubles to 4?' }
+        ]), task:'Doubling: 4s are double' }]);
+    return q;
+  });
+
+  /* ---- 5. 3, 6, 9 camp (U10 L1-L2) ---- */
+  var D36 = [2,3,4,6,9].filter(function(n){ return ok(3, n) && ok(6, n); });
+  var T39 = [3,4,6].filter(function(n){ return ok(3, n) && ok(9, n); });
+  var NINES = factsFrom([9]).map(function(f){ return 9*f[1]; });
+  GEN.push(function(){
+    var q = [], g = countGap(3, [1,2,3]);
+    q.push(['ask', { prompt:'Count in 3s:  ' + g.terms.map(function(t, i){ return i === g.gap ? '___' : t; }).join(', '),
+      numeric:true, answers:[String(g.terms[g.gap])],
+      nudge:'Each number is 3 more than the one before.',
+      hint:'Use the number next to the gap. Add 3 if the gap comes after it, or take away 3 if the gap comes before it.',
+      praise:'Yes. Steps of 3.', task:'3, 6, 9: count in 3s', chk:{t:'seq', s:3, terms:g.terms, gap:g.gap} }]);
+    var n = pick(D36);
+    q.push(['ask', { prompt:'3 × ' + n + ' = ' + 3*n + '. The 6s are double the 3s. 6 × ' + n + ' = ___', numeric:true,
+      answers:[String(6*n)], nudge:'Double the answer to the 3s fact.',
+      hint:'Double means add the number to itself. Add the answer to the 3s fact to itself.',
+      praise:'Yes. Double the 3s.', task:'3, 6, 9: 6s are double', chk:{t:'double', from:3, to:6, n:n} }]);
+    var n3 = pick(T39);
+    q.push(['ask', { prompt:'3 × ' + n3 + ' = ' + 3*n3 + '. The 9s are triple the 3s. 9 × ' + n3 + ' = ___', numeric:true,
+      answers:[String(9*n3)], nudge:'Triple means 3 lots of the 3s answer.',
+      hint:'Write the answer to the 3s fact three times and add them up.',
+      praise:'Yes. Triple the 3s.', task:'3, 6, 9: 9s are triple', chk:{t:'triple', n:n3} }]);
+    var y = pick([27, 45, 72]);
+    q.push(['choose', { prompt:'In the 9s, the tens digit goes up 1 and the ones digit goes down 1. What comes after ' + y + '?',
+      options:mix([
+        { text:String(y + 9), why:'Yes. The tens went up 1 and the ones went down 1.', right:true },
+        { text:String(y + 10), why:'The tens went up 1, but the ones digit stayed the same. In the 9s it goes down 1.' },
+        { text:String(y + 11), why:'The ones digit went up. In the 9s it goes down 1.' }
+      ]), task:'3, 6, 9: 9s pattern', chk:{t:'nines', y:y} }]);
+    var ins = take(NINES.filter(function(x){ return x > 9; }), 4);
+    var outs = take([19,28,35,46,53,64,82,91,38,47,29,56].filter(function(x){ return x % 9 !== 0; }), 3);
+    q.push(['sortInto', { prompt:'Which numbers are in the 9s? Drag each one into a basket, or tap a number and then a basket.',
+      targets:[{ label:'In the 9s', accept:'yes' }, { label:'Not in the 9s', accept:'no' }],
+      items:ins.map(function(x){ return { text:String(x), value:'yes' }; }).concat(outs.map(function(x){ return { text:String(x), value:'no' }; })),
+      nudge:'Try adding the two digits together.',
+      hint:'Add the two digits. In the 9s up to 90, the two digits always add up to 9.',
+      praise:'Yes.', done:'Every number is in the right basket.', task:'3, 6, 9: sort the 9s', chk:{t:'sort9'} }]);
+    var s = pick([3,6]);
+    var cards = take(factsFrom([s], true).map(function(f){ return s*f[1]; }), 5);
+    var sorted = cards.slice().sort(function(x, z){ return x - z; }), shown;
+    do { shown = mix(cards); } while (shown.every(function(x, i){ return x === sorted[i]; }));
+    q.push(['order', { prompt:'These numbers are all in the ' + s + 's. Put them in order, smallest first. Tap a card, then tap another to swap them.',
+      items:shown.map(function(x){ return { text:String(x), pos:sorted.indexOf(x) + 1 }; }),
+      nudge:'Compare the tens digits first.',
+      hint:'Count in ' + s + 's from ' + s + '. The numbers come in the order you say them.',
+      praise:'Smallest to biggest.', task:'3, 6, 9: order the ' + s + 's' }]);
+    var M = distinctAnswers(factsFrom([3,6,9]), 4);
+    q.push(['memory', { prompt:'Find the pairs. Match each fact with its answer.', back:'fire',
+      pairs:M.map(function(f){ var o = orient(f); return [o[0] + ' × ' + o[1], String(o[0]*o[1])]; }),
+      nudge:'Those two cards are not a pair. Work out the fact, then look for its answer.',
+      hint:'Remember where each card was. Turn over a fact first and work it out. Then look for the card with that number.',
+      praise:'A pair!', done:'All the pairs are found.', task:'3, 6, 9: fact pairs', chk:{t:'factpairs'} }]);
+    return q;
+  });
+
+  /* ---- 6. Mixed challenge: tables 1, 2, 3, 4, 5, 6, 8, 9, 10 ---- */
+  var ALL = factsFrom(TABLES.slice(1), false);
+  function mixedFact() { return orient(Math.random() < 0.08 ? pick(factsFrom([1], true).filter(function(f){ return f[1] !== 1; })) : pick(ALL)); }
+  GEN.push(function(){
+    var q = [], used = {};
+    function fresh() { for (;;) { var f = mixedFact(), k = Math.min(f[0], f[1]) + 'x' + Math.max(f[0], f[1]); if (!used[k]) { used[k] = 1; return f; } } }
+    [0,1].forEach(function(i){
+      var f = fresh();
+      q.push(['ask', { prompt:f[0] + ' × ' + f[1] + ' = ___', numeric:true, answers:[String(f[0]*f[1])],
+        nudge:'Count in ' + f[0] + 's, or turn it round and count in ' + f[1] + 's.', hint:hintTimes(f[0], f[1]),
+        praise:'Yes.', task:'Mixed: × fact ' + (i + 1) }]);
+    });
+    var mf = fresh();
+    q.push(['ask', { prompt:'Find the missing number:  ___ × ' + mf[1] + ' = ' + mf[0]*mf[1], numeric:true, answers:[String(mf[0])],
+      nudge:'Read it as a whole fact. Is it true with your number in the gap?', hint:HINT_MISSING,
+      praise:'Yes.', task:'Mixed: missing number' }]);
+    [0,1].forEach(function(i){
+      var f = fresh(), p = f[0]*f[1];
+      q.push(['ask', { prompt:p + ' ÷ ' + f[0] + ' = ___', numeric:true, answers:[String(f[1])],
+        nudge:'Think of the × fact that uses these numbers.', hint:HINT_DIVIDE,
+        praise:'Yes. The inverse helped.', task:'Mixed: ÷ fact ' + (i + 1) }]);
+    });
+    var M = distinctAnswers(ALL, 4);
+    q.push(['memory', { prompt:'Find the pairs. Match each fact with its answer.', back:'star',
+      pairs:M.map(function(f){ var o = orient(f); return [o[0] + ' × ' + o[1], String(o[0]*o[1])]; }),
+      nudge:'Those two cards are not a pair. Work out the fact, then look for its answer.',
+      hint:'Remember where each card was. Turn over a fact first and work it out. Then look for the card with that number.',
+      praise:'A pair!', done:'All the pairs are found.', task:'Mixed: fact pairs', chk:{t:'factpairs'} }]);
+    var three = distinctAnswers(ALL, 3).map(orient), target = three[0][0]*three[0][1];
+    q.push(['choose', { prompt:'Which fact has the answer ' + target + '?',
+      options:mix(three.map(function(f, i){
+        return i === 0 ? { text:f[0] + ' × ' + f[1], why:'Yes. ' + f[0] + ' lots of ' + f[1] + ' make ' + target + '.', right:true }
+                       : { text:f[0] + ' × ' + f[1], why:'Work it out: count in ' + f[0] + 's, ' + f[1] + ' times. Is that the number you need?' };
+      })), task:'Mixed: which fact', chk:{t:'which', target:target} }]);
+    return q;
+  });
+
+  /* Turn a generated list into a cfg the engine takes: a choose() keeps the
+     place of its right option in cfg.answer. */
+  function prepare(item) {
+    var cfg = item[1];
+    if (item[0] === 'choose') {
+      cfg.answer = cfg.options.map(function(o){ return !!o.right; }).indexOf(true);
+    }
+    return item;
+  }
+
+  var NAMES = ['Arrays', 'Opposites', '5 and 10', 'Doubling', '3, 6, 9', 'Mixed'];
+  window.TrainingCamp = { BANNED:BANNED, GEN:GEN, ok:ok, okArray:okArray, readFact:readFact,
+    build:function(n){ return GEN[n - 1]().map(prepare); } };
+
+  /* ============ The page ============ */
+  var steps = [{ icon:'tent', label:'The camp' }];
+  NAMES.forEach(function(name, i){ steps.push({ icon:['array','swap','star','jump','fire','medal'][i], label:name }); });
+  steps.push({ icon:'trophy', label:'Champion' });
+  Station.init(steps, { onEnter:function(n){ if (n === 7) Station.renderMyWork(); } });
+
+  function host(id) { return document.getElementById(id); }
+  function station(n) {
+    var h = host('st' + n);
+    h.innerHTML = '';
+    window.TrainingCamp.build(n).forEach(function(item){ Station[item[0]](h, item[1]); });
+  }
+  var won = 0;
+  function paintMedals() {
+    var c = host('medalCount');
+    if (c) c.textContent = won === 6 ? 'You have all 6 badges!'
+      : 'You have ' + won + ' of the 6 badges. Go back to any station to win more.';
+    if (won === 6) host('champ').classList.add('on');
+  }
+  for (var n = 1; n <= 6; n++) {
+    station(n);
+    Station.badge(host('badge' + n), { n:n, name:NAMES[n - 1], icon:steps[n].icon, watch:host('st' + n), step:n,
+      onWon:function(B){
+        won++;
+        var m = document.querySelector('.medal[data-m="' + B.n + '"]');
+        if (m) { m.classList.add('won'); m.setAttribute('aria-label', B.name + ' badge: won'); }
+        paintMedals();
+      } });
+  }
+  document.querySelectorAll('[data-reroll]').forEach(function(b){
+    b.addEventListener('click', function(){ station(+b.getAttribute('data-reroll')); });
+  });
+})();
+</script>
+</body>
+</html>
