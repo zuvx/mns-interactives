@@ -823,14 +823,15 @@
   /* ---------- Walk to another counter ---------- */
   var COUNTERS = [
     ['L1-pay-exactly.html', 'Pay exactly'], ['L2-the-basket.html', 'Basket'],
-    ['L3-change.html', 'Change'], ['L4-problems.html', 'Problems']
+    ['L3-change.html', 'Change'], ['L4-problems.html', 'Problems'],
+    ['money-table.html', 'Money table']
   ];
   function buildCounters(current) {
     var nav = document.getElementById('counters');
     if (!nav) return;
     nav.innerHTML = COUNTERS.map(function (c, i) {
       return '<a href="' + c[0] + '"' + (i + 1 === current ? ' aria-current="page"' : '') +
-        '><b>' + (i + 1) + '</b> ' + c[1] + '</a>';
+        '>' + (i < 4 ? '<b>' + (i + 1) + '</b> ' : '') + c[1] + '</a>';
     }).join('');
   }
 
@@ -1022,7 +1023,9 @@
   }
 
   window.Shop = {
-    init: init, icon: icon, record: record, live: live,
+    init: init, icon: icon,
+    // The Money table is a tool, not a counter: icons and the walk, no purse or steps.
+    initTable: function () { injectSprite(); buildCounters(5); }, record: record, live: live,
     ask: ask, choose: choose, picks: picks, tray: tray, store: store,
     stations: stations, rounds: rounds,
     bd: bd, bdAnswer: bdAnswer, inWords: inWords, after: after,

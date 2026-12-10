@@ -307,7 +307,7 @@ table.pc th,table.pc td{border:2px solid var(--sand-2);padding:.25rem .625rem;te
    The shop
    ============================================================ */
 /* Walk to another counter: four big links under the header */
-.counters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.5rem;margin:.75rem 0 0}
+.counters{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.5rem;margin:.75rem 0 0}
 .counters a{min-height:var(--tap);display:flex;align-items:center;justify-content:center;gap:.375rem;
   padding:.375rem .5rem;border-radius:14px;border:3px solid var(--sea);background:var(--paper);
   color:var(--sea);font:700 .9375rem var(--display);text-decoration:none;text-align:center;line-height:1.2}
@@ -316,7 +316,8 @@ table.pc th,table.pc td{border:2px solid var(--sand-2);padding:.25rem .625rem;te
 .counters a[aria-current="page"]{background:var(--sea);color:var(--paper)}
 .counters a[aria-current="page"] b{background:var(--gold);color:var(--ink)}
 .counters a:active{transform:translateY(2px)}
-@media (max-width:560px){.counters{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:700px){.counters{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:420px){.counters{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* Wafi's room */
 .stage{border-radius:18px;overflow:hidden;border:3px solid var(--sea);background:#FDF1DC;line-height:0}
@@ -413,3 +414,26 @@ table.pc th,table.pc td{border:2px solid var(--sand-2);padding:.25rem .625rem;te
 .pick{font-family:var(--body);color:var(--ink)}
 .mini .price{white-space:nowrap}
 .stage.compact{max-width:24rem;margin-inline:auto}
+
+/* ---- Money table: an open bench, no steps (tb-: shop.css already uses .mini, .pick) ---- */
+.tb-modes{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:.5rem}
+.tb-mode{min-height:var(--tap);padding:.5rem 1.25rem;border-radius:14px;border:3px solid var(--sea);
+  background:var(--paper);color:var(--sea);font:700 1.0625rem var(--display);cursor:pointer}
+.tb-mode[aria-pressed="true"]{background:var(--sea);color:var(--paper)}
+.tb-mode:active{transform:translateY(2px)}
+.tb-setup{display:flex;flex-wrap:wrap;gap:.625rem;align-items:center;margin:.25rem 0 .75rem;font-weight:700}
+.tb-setup[hidden],.tb-pick[hidden],.tb-pick [hidden]{display:none}
+.tb-setup input.money,.tb-answer input.money{min-height:var(--tap);font:700 1.25rem var(--display);width:9.5rem;
+  padding:.25rem .625rem;border:3px solid var(--sea-2);border-radius:12px;color:var(--ink)}
+.tb-notes{display:flex;gap:.625rem;flex-wrap:wrap;width:100%;margin-bottom:.375rem}
+.tb-notes .money-btn[aria-pressed="true"]{outline:4px solid var(--sea);outline-offset:3px}
+.money-btn.sel{outline:4px solid var(--coral);outline-offset:3px}
+.card .tb-label{display:block;margin:.25rem 0 .375rem;font:700 1rem var(--display);color:var(--sea)}
+.tb-hint{font-weight:400;font-size:.875rem;color:var(--ink)}
+.tb-mat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.75rem}
+.tb-zone{border:3px dashed var(--sea-2);border-radius:16px;padding:.5rem .625rem;min-height:7rem;background:#F3F5FB}
+.tb-zone.dinars{border-color:var(--gold-deep);background:#FFF8E6}
+.tb-pile{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+.tb-pick,.tb-swaps{display:flex;gap:.625rem;flex-wrap:wrap;align-items:center;margin-top:.625rem;font-weight:700}
+.tb-answer label{font-weight:700}
+@media (max-width:700px){.tb-mat{grid-template-columns:minmax(0,1fr)}}

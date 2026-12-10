@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wafi's Shop · Money table</title>
+<link rel="stylesheet" href="shop.css">
+</head>
+<body data-lesson="u13-table">
+<div class="wrap">
+  <header>
+    <div class="waves"></div>
+    <div class="head-body">
+      <svg class="icon icon-lg head-mark" aria-hidden="true" focusable="false"><use href="#i-coin"></use></svg>
+      <div><h1>Wafi's Shop</h1><p class="sub">Money table · Put, take, break and swap</p></div>
+      <div class="pill">Unit 13 · 3Nm.01 · 3Nm.02</div>
+    </div>
+  </header>
+
+  <nav class="counters" id="counters" aria-label="Walk to another counter"></nav>
+
+  <section class="card">
+    <div class="tb-modes" role="group" aria-label="What do you want to do?">
+      <button type="button" class="tb-mode" data-mode="count" aria-pressed="true">Count</button>
+      <button type="button" class="tb-mode" data-mode="make" aria-pressed="false">Make</button>
+      <button type="button" class="tb-mode" data-mode="pay" aria-pressed="false">Pay and change</button>
+    </div>
+    <p class="lead" id="prompt"></p>
+
+    <div class="tb-setup" id="setup-make" hidden>
+      <label for="target">Make this amount:</label>
+      <input id="target" class="money" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="BD 0.000">
+      <button type="button" class="btn ghost" id="new-amount">New amount</button>
+    </div>
+
+    <div class="tb-setup" id="setup-pay" hidden>
+      <span class="tb-label">Pay with:</span>
+      <div class="tb-notes" role="group" aria-label="The note you pay with" id="pay-notes"></div>
+      <label for="price">The price:</label>
+      <input id="price" class="money" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="BD 0.000">
+      <button type="button" class="btn ghost" id="new-price">New price</button>
+      <button type="button" class="btn sea" id="start">Pay</button>
+    </div>
+
+    <div id="bank-box">
+      <h2 class="tb-label">Tap money to put it on the table</h2>
+      <div class="bank" id="bank" role="group" aria-label="Money to put on the table"></div>
+    </div>
+
+    <div class="tb-mat" aria-label="The table">
+      <div class="tb-zone dinars"><h2 class="tb-label">Dinars</h2><div class="tb-pile" id="pile-d"></div></div>
+      <div class="tb-zone"><h2 class="tb-label">Fils <span class="tb-hint">less than BD 1</span></h2><div class="tb-pile" id="pile-f"></div></div>
+    </div>
+
+    <div class="tb-pick" id="pick" hidden>
+      <span id="pick-name"></span>
+      <button type="button" class="btn gold" id="break">Break it</button>
+      <button type="button" class="btn ghost" id="take">Take it away</button>
+    </div>
+    <div class="tb-swaps" id="swaps"></div>
+
+    <div class="btnrow tb-answer">
+      <label for="answer" id="answer-label">How much is on the table?</label>
+      <input id="answer" class="money" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="BD 0.000" aria-describedby="fb">
+      <button type="button" class="btn" id="check">Check</button>
+      <button type="button" class="btn ghost" id="clear">Clear the table</button>
+    </div>
+    <p class="ask-fb" id="fb" role="status" aria-live="polite"></p>
+  </section>
+</div>
+
+<script src="shop-art.js"></script>
+<script src="shop.js"></script>
+<script src="table.js"></script>
+<script>
+(function(){
+  Shop.initTable();
+  var $ = function(id){ return document.getElementById(id); };
+  var T = Table, bd = Shop.bd;
+  var PROMPT = {
+    count: 'Put any money on the table. How much is there? Write it in BD.',
+    make: 'Write an amount, or press New amount. Then put that money on the table.',
+    pay: 'Pick the note you pay with and write the price. Press Pay, then take the price off the table. What change is left?'
+  };
+  var mode = 'count', mat = [], sel = -1, note = 5000, paidNote = 5000, price = 0, taken = 0, paying = false;
+
+  function say(text, kind){ $('fb').className = 'ask-fb' + (kind ? ' ' + kind : ''); $('fb').textContent = text; }
+
+  function piece(v, label){
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'money-btn' + (v >= 500 ? ' is-note' : '');
+    b.innerHTML = ShopArt.money(v);
+    b.setAttribute('aria-label', label);
+    b.dataset.v = v;
+    return b;
+  }
+
+  // The bank: tap to put a piece on the table.
+  ShopArt.VALUES.forEach(function(v){
+    var b = piece(v, 'Put a ' + ShopArt.moneyName(v) + ' on the table');
+    b.addEventListener('click', function(){ setMat(mat.concat([v]).sort(function(x, y){ return y - x; })); });
+    $('bank').appendChild(b);
+  });
+
+  // Notes to pay with in Pay and change.
+  [1000, 5000, 10000, 20000].forEach(function(v){
+    var b = piece(v, 'Pay with a ' + ShopArt.moneyName(v));
+    b.setAttribute('aria-pressed', v === note ? 'true' : 'false');
+    b.addEventListener('click', function(){
+      note = v;
+      Array.prototype.forEach.call($('pay-notes').children, function(c){ c.setAttribute('aria-pressed', c === b ? 'true' : 'false'); });
+    });
+    $('pay-notes').appendChild(b);
+  });
+
+  function setMat(m, keepSay){
+    mat = m; sel = -1;
+    if (!keepSay) say('');
+    paint();
+  }
+
+  function paint(){
+    ['d', 'f'].forEach(function(z){ $('pile-' + z).innerHTML = ''; });
+    mat.forEach(function(v, i){
+      var b = piece(v, 'Pick the ' + ShopArt.moneyName(v) + ' on the table');
+      if (i === sel) b.classList.add('sel');
+      b.addEventListener('click', function(){ sel = sel === i ? -1 : i; paint(); });
+      $(v >= 1000 ? 'pile-d' : 'pile-f').appendChild(b);
+    });
+    if (!mat.length) $('pile-f').innerHTML = '<span class="tray-empty">' +
+      (mode === 'pay' && !paying ? 'Press Pay to put your note here.' : 'The table is empty.') + '</span>';
+    // The picked piece and what it can do.
+    $('pick').hidden = sel < 0;
+    if (sel >= 0) {
+      $('pick-name').textContent = 'The ' + ShopArt.moneyName(mat[sel]) + ':';
+      $('break').hidden = !(mat[sel] in T.BREAK);
+    }
+    // Swaps the table can make right now.
+    $('swaps').innerHTML = '';
+    T.swaps(mat).forEach(function(v){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'btn teal';
+      b.innerHTML = Shop.icon('swap') + ' Swap for a ' + ShopArt.moneyName(v);
+      b.addEventListener('click', function(){ setMat(T.swapUp(mat, v)); });
+      $('swaps').appendChild(b);
+    });
+  }
+
+  $('break').addEventListener('click', function(){
+    var m = T.breakPiece(mat, sel);
+    if (!m) { say('The table is full. Swap some coins first.', 'bad'); return; }
+    setMat(m);
+  });
+  $('take').addEventListener('click', function(){
+    if (mode === 'pay') taken += mat[sel];
+    var m = mat.slice(); m.splice(sel, 1);
+    setMat(m);
+  });
+
+  function setMode(m){
+    mode = m; paying = false; taken = 0;
+    Array.prototype.forEach.call(document.querySelectorAll('.tb-mode'), function(b){ b.setAttribute('aria-pressed', b.dataset.mode === m ? 'true' : 'false'); });
+    $('prompt').textContent = PROMPT[m];
+    $('setup-make').hidden = m !== 'make';
+    $('setup-pay').hidden = m !== 'pay';
+    $('bank-box').hidden = m === 'pay';
+    $('answer').hidden = $('answer-label').hidden = m === 'make';
+    $('answer-label').textContent = m === 'pay' ? 'What change is left?' : 'How much is on the table?';
+    $('clear').textContent = m === 'pay' ? 'Start again' : 'Clear the table';
+    $('answer').value = '';
+    setMat([]);
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.tb-mode'), function(b){
+    b.addEventListener('click', function(){ setMode(b.dataset.mode); });
+  });
+
+  $('new-amount').addEventListener('click', function(){ $('target').value = bd(T.newAmount(Math.random, 30000)); say(''); });
+  $('new-price').addEventListener('click', function(){ $('price').value = bd(T.newAmount(Math.random, note - 50)); say(''); });
+  $('start').addEventListener('click', function(){
+    var p = T.readAmount($('price').value);
+    if (p.error) { say(p.error === 'empty' ? 'Write the price first, or press New price.' : problem(p.error), 'bad'); return; }
+    var s = T.startPay(note, p.fils);
+    if (s.error) { say('That price is more than your note. Pick a bigger note.', 'bad'); return; }
+    if (p.fils === 0) { say('Write a price bigger than 0.', 'bad'); return; }
+    price = p.fils; paidNote = note; taken = 0; paying = true; $('answer').value = '';
+    setMat(s.mat, true);
+    say('You paid with a ' + ShopArt.moneyName(note) + '. Now take ' + bd(price) + ' off the table. Break the note if you need to.');
+  });
+  $('clear').addEventListener('click', function(){
+    if (mode === 'pay' && paying) { taken = 0; $('answer').value = ''; setMat([paidNote]); return; }
+    $('answer').value = ''; setMat([]);
+  });
+
+  var WRITE = 'Write the dinars, then a point, then three digits for the fils, like BD 3.250.';
+  // Fils always end in 0 or 5: there is no coin smaller than 5 fils.
+  function problem(err){ return err === 'coins' ? 'Our coins can\'t make that. The fils always end in 0 or 5.' : WRITE; }
+  function readTyped(text){
+    var a = T.readAmount(text);
+    if (a.error === 'empty') say('Write the amount first, then press Check.', 'bad');
+    else if (a.error) say(problem(a.error), 'bad');
+    return a.error ? null : a.fils;
+  }
+
+  $('check').addEventListener('click', function(){
+    var have = T.total(mat);
+    if (mode === 'count') {
+      if (!mat.length) { say('Put some money on the table first.', 'bad'); return; }
+      var t = readTyped($('answer').value);
+      if (t === null) return;
+      if (t === have) { say('Yes! There is ' + bd(have) + ' on the table.', 'good'); return; }
+      if (t * 1000 === have && !/\./.test($('answer').value)) { say(WRITE, 'bad'); return; }
+      say((t > have ? 'Too much. ' : 'Not enough. ') + 'Count the notes first, then count on with the coins, biggest first.', 'bad');
+    } else if (mode === 'make') {
+      var goal = T.readAmount($('target').value);
+      if (goal.error) { say(goal.error === 'empty' ? 'Write an amount first, or press New amount.' : problem(goal.error), 'bad'); return; }
+      if (have === goal.fils) { say('Yes! That makes ' + bd(goal.fils) + '. Can you make it a different way?', 'good'); return; }
+      say(have > goal.fils ? 'Too much. Take something away, or break a note and take some of it.'
+        : 'Not enough yet. Count what is there, then think: how much more do you need?', 'bad');
+    } else {
+      if (!paying) { say('Press Pay first.', 'bad'); return; }
+      if (taken > price) { say('You have taken away too much. Press Start again.', 'bad'); return; }
+      if (taken < price) { say('You have not taken away the whole price yet. Break the note if you need smaller money.', 'bad'); return; }
+      var c = readTyped($('answer').value);
+      if (c === null) return;
+      if (c === have) { say('Yes! Your change is ' + bd(have) + '. ' + bd(price) + ' and ' + bd(have) + ' make ' + bd(paidNote) + '.', 'good'); return; }
+      say('Count the money left on the table. That is your change.', 'bad');
+    }
+  });
+
+  setMode('count');
+})();
+</script>
+</body>
+</html>
