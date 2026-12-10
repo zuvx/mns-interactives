@@ -66,13 +66,23 @@
     }
   }
 
+  // Progress Check change sums [paid, price], copied from check-shop.js PC_SUB.
+  var PC_SUB = [[10000, 6000], [10000, 4500], [5000, 3500], [20000, 13000], [4000, 3500], [900, 500]];
+  // A price to pay with `note`: never a PC change sum, nor its inverse (the change being the PC price).
+  function newPrice(rand, note) {
+    for (;;) {
+      var p = newAmount(rand, note - 50);
+      if (!PC_SUB.some(function (s) { return s[0] === note && (p === s[1] || note - p === s[1]); })) return p;
+    }
+  }
+
   function startPay(note, price) {
     return price > note ? { error: 'more' } : { mat: [note] };
   }
 
   var Table = { BREAK: BREAK, MAX_PIECES: MAX_PIECES, AVOID: AVOID, total: total,
     breakPiece: breakPiece, swaps: swaps, swapUp: swapUp, readAmount: readAmount,
-    newAmount: newAmount, startPay: startPay };
+    newAmount: newAmount, newPrice: newPrice, PC_SUB: PC_SUB, startPay: startPay };
   if (typeof module !== 'undefined' && module.exports) module.exports = Table;
   else window.Table = Table;
 })();

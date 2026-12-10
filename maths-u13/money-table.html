@@ -177,7 +177,7 @@
   });
 
   $('new-amount').addEventListener('click', function(){ $('target').value = bd(T.newAmount(Math.random, 30000)); say(''); });
-  $('new-price').addEventListener('click', function(){ $('price').value = bd(T.newAmount(Math.random, note - 50)); say(''); });
+  $('new-price').addEventListener('click', function(){ $('price').value = bd(T.newPrice(Math.random, note)); say(''); });
   $('start').addEventListener('click', function(){
     var p = T.readAmount($('price').value);
     if (p.error) { say(p.error === 'empty' ? 'Write the price first, or press New price.' : problem(p.error), 'bad'); return; }
