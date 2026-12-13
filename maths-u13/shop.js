@@ -698,6 +698,164 @@
   }
 
 
+  /* ---------- table: the Money table's bench ----------
+     A bank of notes and coins, a table split into Dinars and Fils, and the
+     moves of table.js: tap a piece on the table to take it away or break it,
+     and a Swap button turns up when a set makes a bigger piece. It never shows
+     its total: the page asks for it. No ids inside, so a page can hold two.
+     cfg.start: the pieces it starts with. cfg.bank: false hides the bank.
+     cfg.take: false hides Take it away (a table only for counting or swapping).
+     cfg.boxes: [[...], [...]] adds Box 1 and Box 2 for halving and doubling.
+       Pieces move between the table and the boxes by dragging (the teacher
+       asked for it, Dec 2026) or by tap then "Put in box 1 / 2", so a drag
+       that fails on a tablet never leaves a child stuck.
+     cfg.onChange(mat, taken) after every move. */
+  function table(host, cfg) {
+    cfg = cfg || {};
+    var T = window.Table, boxed = !!cfg.boxes;
+    var mat = [], box = [[], []], sel = null, taken = 0;
+    function sorted(m) { return m.sort(function (x, y) { return y - x; }); }
+    var el = document.createElement('div');
+    el.className = 'tb' + (boxed ? ' boxed' : '');
+    el.innerHTML =
+      (cfg.bank === false ? '' : '<p class="tb-label">Tap money to put it on the table</p>' +
+        '<div class="bank tb-bank" role="group" aria-label="Money to put on the table"></div>') +
+      '<div class="tb-mat tb-drop" data-to="t" role="group" aria-label="The table">' +
+      '<div class="tb-zone dinars"><p class="tb-label">Dinars</p><div class="tb-pile"></div></div>' +
+      '<div class="tb-zone fils"><p class="tb-label">Fils <span class="tb-hint">less than BD 1</span></p><div class="tb-pile"></div></div></div>' +
+      (boxed ? '<div class="tb-boxes">' + [0, 1].map(function (k) {
+        return '<div class="tb-box tb-drop" data-to="' + k + '" role="group" aria-label="Box ' + (k + 1) + '">' +
+          '<p class="tb-label">Box ' + (k + 1) + '</p><div class="tb-pile"></div></div>';
+      }).join('') + '</div>' : '') +
+      '<div class="tb-pick" hidden><span class="tb-pick-name"></span>' +
+      '<button type="button" class="btn gold tb-break">Break it</button>' +
+      '<button type="button" class="btn ghost tb-take">Take it away</button>' +
+      (boxed ? '<button type="button" class="btn sea tb-to" data-to="0">Put in box 1</button>' +
+        '<button type="button" class="btn sea tb-to" data-to="1">Put in box 2</button>' +
+        '<button type="button" class="btn ghost tb-back">Back to the table</button>' : '') +
+      '</div><div class="tb-swaps"></div><p class="ask-fb tb-fb" role="status"></p>';
+    host.appendChild(el);
+    function q(c) { return el.querySelector(c); }
+    function list(w) { return w === 't' ? mat : box[w]; }
+    function piece(v, label) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'money-btn' + (v >= 500 ? ' is-note' : '');
+      b.innerHTML = ShopArt.money(v);
+      b.setAttribute('aria-label', label);
+      b.dataset.v = v;
+      return b;
+    }
+    function say(text) { q('.tb-fb').className = 'ask-fb tb-fb' + (text ? ' bad' : ''); q('.tb-fb').textContent = text || ''; }
+    function changed() {
+      sel = null; say('');
+      paint();
+      if (cfg.onChange) cfg.onChange(mat.slice(), taken);
+    }
+    function move(from, i, to) {
+      if (from === to) { paint(); return; }
+      var v = list(from).splice(i, 1)[0];
+      sorted(list(to)).push(v);
+      sorted(list(to));
+      changed();
+    }
+    if (cfg.bank !== false) (cfg.bank || ShopArt.VALUES).forEach(function (v) {
+      var b = piece(v, 'Put a ' + ShopArt.moneyName(v) + ' on the table');
+      b.addEventListener('click', function () {
+        if (mat.length >= T.MAX_PIECES) { say('The table is full. Swap some coins first.'); return; }
+        mat = sorted(mat.concat([v]));
+        changed();
+      });
+      q('.tb-bank').appendChild(b);
+    });
+    // Drag a piece to the table or a box. A short press stays a tap.
+    function draggable(b, w, i) {
+      var id = null, x0 = 0, y0 = 0, on = false;
+      b.addEventListener('pointerdown', function (e) { id = e.pointerId; x0 = e.clientX; y0 = e.clientY; on = false; });
+      b.addEventListener('pointermove', function (e) {
+        if (e.pointerId !== id) return;
+        var dx = e.clientX - x0, dy = e.clientY - y0;
+        if (!on && Math.abs(dx) + Math.abs(dy) > 10) { on = true; b.setPointerCapture(id); b.classList.add('dragging'); }
+        if (on) b.style.transform = 'translate(' + dx + 'px,' + dy + 'px)';
+      });
+      b.addEventListener('pointerup', function (e) {
+        if (e.pointerId !== id) return;
+        id = null;
+        if (!on) return;
+        on = false;
+        b.style.visibility = 'hidden';
+        var under = document.elementFromPoint(e.clientX, e.clientY);
+        b.style.visibility = '';
+        var drop = under && under.closest('.tb-drop');
+        if (drop && el.contains(drop)) move(w, i, drop.dataset.to === 't' ? 't' : +drop.dataset.to);
+        else paint();
+      });
+      b.addEventListener('pointercancel', function () { id = null; on = false; paint(); });
+    }
+    function paint() {
+      var piles = el.querySelectorAll('.tb-mat .tb-pile');
+      piles[0].innerHTML = piles[1].innerHTML = '';
+      var draw = function (w, v, i, into) {
+        var b = piece(v, 'Pick the ' + ShopArt.moneyName(v) + (w === 't' ? ' on the table' : ' in box ' + (w + 1)));
+        if (sel && sel.w === w && sel.i === i) b.classList.add('sel');
+        b.addEventListener('click', function () { sel = sel && sel.w === w && sel.i === i ? null : { w: w, i: i }; paint(); });
+        if (boxed) draggable(b, w, i);
+        into.appendChild(b);
+      };
+      mat.forEach(function (v, i) { draw('t', v, i, piles[v >= 1000 ? 0 : 1]); });
+      if (!mat.length) piles[1].innerHTML = '<span class="tray-empty">The table is empty.</span>';
+      if (boxed) [0, 1].forEach(function (k) {
+        var pile = el.querySelectorAll('.tb-box .tb-pile')[k];
+        pile.innerHTML = '';
+        box[k].forEach(function (v, i) { draw(k, v, i, pile); });
+      });
+      q('.tb-pick').hidden = !sel;
+      if (sel) {
+        var v = list(sel.w)[sel.i], onTable = sel.w === 't';
+        q('.tb-pick-name').textContent = 'The ' + ShopArt.moneyName(v) + ':';
+        q('.tb-break').hidden = !onTable || !(v in T.BREAK);
+        q('.tb-take').hidden = !onTable || cfg.take === false;
+        Array.prototype.forEach.call(el.querySelectorAll('.tb-to'), function (b) { b.hidden = !onTable; });
+        if (boxed) q('.tb-back').hidden = onTable;
+      }
+      var sw = q('.tb-swaps');
+      sw.innerHTML = '';
+      T.swaps(mat).forEach(function (v) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'btn teal';
+        b.innerHTML = icon('swap') + ' Swap for a ' + ShopArt.moneyName(v);
+        b.addEventListener('click', function () { mat = T.swapUp(mat, v); changed(); });
+        sw.appendChild(b);
+      });
+    }
+    q('.tb-break').addEventListener('click', function () {
+      var m = T.breakPiece(mat, sel.i);
+      if (!m) { say('The table is full. Swap some coins first.'); return; }
+      mat = m;
+      changed();
+    });
+    q('.tb-take').addEventListener('click', function () {
+      taken += mat[sel.i];
+      mat.splice(sel.i, 1);
+      changed();
+    });
+    Array.prototype.forEach.call(el.querySelectorAll('.tb-to'), function (b) {
+      b.addEventListener('click', function () { move('t', sel.i, +b.dataset.to); });
+    });
+    if (boxed) q('.tb-back').addEventListener('click', function () { move(sel.w, sel.i, 't'); });
+    function set(m, bx) {
+      taken = 0;
+      mat = sorted(m.slice());
+      box = boxed ? [sorted((bx || cfg.boxes)[0].slice()), sorted((bx || cfg.boxes)[1].slice())] : [[], []];
+      changed();
+    }
+    set(cfg.start || []);
+    return { el: el, mat: function () { return mat.slice(); }, taken: function () { return taken; },
+      boxes: function () { return [box[0].slice(), box[1].slice()]; },
+      set: set, reset: function () { set(cfg.start || []); } };
+  }
+
   /* ---------- Stations: one counter as a walk through several activities ----------
      rounds(n, fn) turns fn(host, i, next) into a station's run(host, done):
      round i+1 appears only when round i calls next().
@@ -725,11 +883,13 @@
   }
 
   function stations(cfg) {
+    // cfg.word names the steps ('bay' on the Money table); counters say 'station'.
+    var word = cfg.word || 'station', Word = word.charAt(0).toUpperCase() + word.slice(1);
     var host = typeof cfg.host === 'string' ? document.getElementById(cfg.host) : cfg.host;
     var list = cfg.list, reached = 0, current = 0, done = [], panels = [];
     var strip = document.createElement('nav');
     strip.className = 'st-strip';
-    strip.setAttribute('aria-label', 'Stations');
+    strip.setAttribute('aria-label', Word + 's');
     var wrap = document.createElement('div');
     host.appendChild(strip);
     host.appendChild(wrap);
@@ -750,7 +910,7 @@
         b.classList.toggle('done', !!done[k]);
         if (k === current) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
         b.innerHTML = '<b>' + (done[k] ? icon('tick') : k + 1) + '</b><span>' + list[k].title + '</span>';
-        b.setAttribute('aria-label', 'Station ' + (k + 1) + ': ' + list[k].title +
+        b.setAttribute('aria-label', Word + ' ' + (k + 1) + ': ' + list[k].title +
           (done[k] ? ', done' : locked ? ', locked' : ''));
       });
     }
@@ -765,7 +925,7 @@
       var panel = document.createElement('section');
       panel.className = 'st-panel';
       panel.hidden = true;
-      panel.setAttribute('aria-label', 'Station ' + (k + 1) + ': ' + st.title);
+      panel.setAttribute('aria-label', Word + ' ' + (k + 1) + ': ' + st.title);
       panel.innerHTML = '<h3>' + st.title + '</h3><p class="st-intro">' + st.intro + '</p>';
       var body = document.createElement('div');
       panel.appendChild(body);
@@ -780,7 +940,7 @@
       cheer();
       var p = document.createElement('p');
       p.className = 'counter-done';
-      p.textContent = 'Station done! Wafi has a new ' + prize.name + ' for his room. Look at the top of the page.';
+      p.textContent = Word + ' done! Wafi has a new ' + prize.name + ' for his room. Look at the top of the page.';
       panel.appendChild(p);
       live(p.textContent);
       var row = document.createElement('div');
@@ -791,7 +951,7 @@
       if (k + 1 < list.length) {
         reached = Math.max(reached, k + 1);
         if (!panels[k + 1]) open(k + 1);
-        b.textContent = 'On to station ' + (k + 2);
+        b.textContent = 'On to ' + word + ' ' + (k + 2);
         b.addEventListener('click', function () { show(k + 1); });
       } else {
         b.textContent = 'See Wafi\'s room';
@@ -1026,7 +1186,7 @@
     init: init, icon: icon,
     // The Money table is a tool, not a counter: icons and the walk, no purse or steps.
     initTable: function () { injectSprite(); buildCounters(5); }, record: record, live: live,
-    ask: ask, choose: choose, picks: picks, tray: tray, store: store,
+    ask: ask, choose: choose, picks: picks, tray: tray, store: store, table: table,
     stations: stations, rounds: rounds,
     bd: bd, bdAnswer: bdAnswer, inWords: inWords, after: after,
     myWork: function () { return { solved: purse.solved, points: purse.points, firstTry: purse.firstTry }; },

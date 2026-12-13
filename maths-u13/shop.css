@@ -423,6 +423,7 @@ table.pc th,table.pc td{border:2px solid var(--sand-2);padding:.25rem .625rem;te
 .tb-mode:active{transform:translateY(2px)}
 .tb-setup{display:flex;flex-wrap:wrap;gap:.625rem;align-items:center;margin:.25rem 0 .75rem;font-weight:700}
 .tb-setup[hidden],.tb-pick[hidden],.tb-pick [hidden]{display:none}
+.tb.no-bank .tb-bank,.tb.no-bank > .tb-label:first-child{display:none}
 .tb-setup input.money,.tb-answer input.money{min-height:var(--tap);font:700 1.25rem var(--display);width:9.5rem;
   padding:.25rem .625rem;border:3px solid var(--sea-2);border-radius:12px;color:var(--ink)}
 .tb-notes{display:flex;gap:.625rem;flex-wrap:wrap;width:100%;margin-bottom:.375rem}
@@ -437,3 +438,7 @@ table.pc th,table.pc td{border:2px solid var(--sand-2);padding:.25rem .625rem;te
 .tb-pick,.tb-swaps{display:flex;gap:.625rem;flex-wrap:wrap;align-items:center;margin-top:.625rem;font-weight:700}
 .tb-answer label{font-weight:700}
 @media (max-width:700px){.tb-mat{grid-template-columns:minmax(0,1fr)}}
+.tb-boxes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.75rem;margin-top:.75rem}
+.tb-box{border:3px solid var(--ok);border-radius:16px;padding:.5rem .625rem;min-height:7.5rem;background:#F1FAF4}
+.tb.boxed .tb-pile .money-btn{touch-action:none}
+.money-btn.dragging{position:relative;z-index:5;opacity:.85;transition:none}

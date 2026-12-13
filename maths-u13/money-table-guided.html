@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wafi's Shop · Money table: guided bays</title>
+<link rel="stylesheet" href="shop.css">
+</head>
+<body data-lesson="u13-table-guided">
+<div class="wrap">
+  <header>
+    <div class="waves"></div>
+    <div class="head-body">
+      <svg class="icon icon-lg head-mark" aria-hidden="true" focusable="false"><use href="#i-coin"></use></svg>
+      <div><h1>Wafi's Shop</h1><p class="sub">Money table · Guided bays</p></div>
+      <div class="pill">Unit 13 · 3Nm.01 · 3Nm.02</div>
+    </div>
+  </header>
+
+  <nav class="counters" id="counters" aria-label="Walk to another counter"></nav>
+  <div class="toolbar" id="toolbar"></div>
+  <p class="sr-only" id="live" role="status" aria-live="polite"></p>
+
+  <details class="keys">
+    <summary><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-scroll"></use></svg> Key words: tap to open</summary>
+    <div class="krow">
+      <div class="kcard" data-word="break"><div class="ktext"><b>break</b><span>Change one note or coin for smaller ones worth the same.</span></div></div>
+      <div class="kcard" data-word="swap"><div class="ktext"><b>swap</b><span>Change smaller money for one bigger note or coin worth the same.</span></div></div>
+      <div class="kcard" data-word="change"><div class="ktext"><b>change</b><span>The money you get back when you pay too much.</span></div></div>
+      <div class="kcard" data-word="half price"><div class="ktext"><b>half price</b><span>You pay half of the price.</span></div></div>
+    </div>
+  </details>
+
+  <nav class="rail" id="rail" aria-label="Steps"></nav>
+
+  <section class="screen on" data-s="0"><div class="card">
+    <span class="tag"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-door"></use></svg> Welcome</span>
+    <h2>Welcome to the money table!</h2>
+    <p class="lead">Wafi wants to know when you need to break money into smaller pieces, and when you can swap it for bigger ones. Work through seven bays. Each one gives Wafi something new!</p>
+    <div class="stage big" data-room></div>
+    <h3>How the bays work</h3>
+    <ol class="steps">
+      <li>First, think: what will happen?</li>
+      <li>Then do it with the money on the table.</li>
+      <li>Then write the amount.</li>
+      <li>The last bay has a star. It's the hardest one!</li>
+    </ol>
+    <div class="btnrow">
+      <button class="btn" type="button" onclick="go(1)">Go to the bays</button>
+      <a class="btn ghost" href="money-table.html">Open table</a>
+    </div>
+  </div></section>
+
+  <section class="screen" data-s="1"><div class="card">
+    <span class="tag"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-coin"></use></svg> Bays</span>
+    <h2>Guided bays</h2>
+    <div class="stage compact" data-room></div>
+    <div id="stations"></div>
+    <div class="btnrow"><button class="btn sea" type="button" onclick="go(2)">Go to Wafi's room</button></div>
+  </div></section>
+
+  <section class="screen" data-s="2"><div class="card">
+    <span class="tag"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-home"></use></svg> Wafi's room</span>
+    <h2>Wafi's room</h2>
+    <div class="stage big" data-room></div>
+    <div class="mywork" id="mywork"></div>
+    <p class="note">Teacher: the points are kept in memory only. A reload starts again.</p>
+  </div></section>
+
+  <div class="summary" id="summary" role="region" aria-label="Session summary">
+    <h3>Session summary</h3>
+    <div data-summary-body></div>
+    <p class="privacy">Held in memory only. Nothing is saved and nothing leaves this device. It disappears when the page reloads.</p>
+  </div>
+
+  <p class="note">Wafi's Shop · Stage 3 · Unit 13 (3Nm.01, 3Nm.02). Bahraini dinars. Works offline. No timers.</p>
+</div>
+
+<script type="application/json" id="data">
+{
+ "bays": [
+  {
+   "id": "portal",
+   "title": "Break a dinar",
+   "prize": "cap",
+   "intro": "Money can change its pieces and still be worth the same. Let's try it with a BD 1 note.",
+   "rounds": [
+    [
+     {
+      "kind": "predict",
+      "prompt": "If you break a BD 1 note into smaller money, how much money will there be?",
+      "options": [
+       "Still BD 1",
+       "Less than BD 1",
+       "More than BD 1"
+      ],
+      "answer": 0,
+      "why": "Breaking only changes the pieces. The money stays the same."
+     },
+     {
+      "kind": "table",
+      "say": "Tap the BD 1 note, then press Break it.",
+      "goal": "exact",
+      "start": [
+       1000
+      ],
+      "exact": [
+       500,
+       500
+      ],
+      "bank": false
+     },
+     {
+      "kind": "table",
+      "say": "Two 500 fils notes. Now swap them back for a BD 1 note.",
+      "goal": "exact",
+      "start": [
+       500,
+       500
+      ],
+      "exact": [
+       1000
+      ],
+      "bank": false
+     },
+     {
+      "kind": "write",
+      "prompt": "How many fils make BD 1?",
+      "answer": 1000,
+      "as": "fils"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "count",
+   "title": "Count the money",
+   "prize": "glasses",
+   "intro": "Count the notes first. Then count on with the coins, biggest first.",
+   "rounds": [
+    [
+     {
+      "kind": "predict",
+      "prompt": "Wafi has a pile of money. What do you count first?",
+      "options": [
+       "The notes",
+       "The smallest coins",
+       "Any piece you like"
+      ],
+      "answer": 0,
+      "why": "Start with the notes. Then count on with the coins, biggest first."
+     },
+     {
+      "kind": "table",
+      "say": "Here is Wafi's money. You can break or swap pieces if it helps you count.",
+      "goal": "count",
+      "start": [
+       5000,
+       1000,
+       500,
+       100,
+       50,
+       25,
+       10
+      ],
+      "bank": false
+     },
+     {
+      "kind": "write",
+      "prompt": "How much money is on the table? Write it in BD.",
+      "answer": 6685,
+      "as": "bd"
+     }
+    ],
+    [
+     {
+      "kind": "table",
+      "say": "Here is some more of Wafi's money.",
+      "goal": "count",
+      "start": [
+       10000,
+       1000,
+       100,
+       100,
+       5
+      ],
+      "bank": false
+     },
+     {
+      "kind": "write",
+      "prompt": "How much money is on the table? Write it in BD.",
+      "answer": 11205,
+      "as": "bd"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "holder",
+   "title": "The zero that holds a place",
+   "prize": "scarf",
+   "intro": "Fils always take three digits after the point. Sometimes one of them is a 0.",
+   "rounds": [
+    [
+     {
+      "kind": "predict",
+      "prompt": "How many digits go after the point when you write money in BD?",
+      "options": [
+       "3",
+       "2",
+       "1"
+      ],
+      "answer": 0,
+      "why": "Fils always have three digits after the point, like BD 3.250."
+     },
+     {
+      "kind": "table",
+      "say": "Put 1 dinar and 50 fils on the table.",
+      "goal": "make",
+      "start": [],
+      "amount": 1050,
+      "bank": [
+       1000,
+       500,
+       100,
+       50,
+       25,
+       10,
+       5
+      ]
+     },
+     {
+      "kind": "write",
+      "prompt": "Write the money on the table in BD.",
+      "answer": 1050,
+      "as": "bd",
+      "holder": true
+     }
+    ],
+    [
+     {
+      "kind": "table",
+      "say": "Now put 80 fils on this new table.",
+      "goal": "make",
+      "start": [],
+      "amount": 80,
+      "bank": [
+       1000,
+       500,
+       100,
+       50,
+       25,
+       10,
+       5
+      ]
+     },
+     {
+      "kind": "write",
+      "prompt": "Write the money on the table in BD.",
+      "answer": 80,
+      "as": "bd",
+      "holder": true
+     }
+    ]
+   ]
+  },
+  {
+   "id": "totals",
+   "title": "Rosy's notebooks",
+   "prize": "redshirt",
+   "intro": "Rosy buys notebooks. A big one is BD 1.500 and a small one is BD 1.000. Put the prices together and find the total.",
+   "rounds": [
+    [
+     {
+      "kind": "predict",
+      "prompt": "A big notebook and a small one. Will you need to swap any money for a bigger piece?",
+      "options": [
+       "No",
+       "Yes"
+      ],
+      "answer": 0,
+      "why": "There's only one 500 fils note, and that isn't enough to make a new dinar."
+     },
+     {
+      "kind": "table",
+      "say": "Here are both prices. Swap if you can. Press Check when nothing more can be swapped.",
+      "goal": "tidy",
+      "start": [
+       1000,
+       500,
+       1000
+      ],
+      "bank": false
+     },
+     {
+      "kind": "write",
+      "prompt": "What is the total? Write it in BD.",
+      "answer": 2500,
+      "as": "bd"
+     }
+    ],
+    [
+     {
+      "kind": "predict",
+      "prompt": "Two big notebooks. Will you need to swap any money for a bigger piece?",
+      "options": [
+       "Yes",
+       "No"
+      ],
+      "answer": 0,
+      "why": "Two 500 fils notes make 1000 fils. That's a new dinar."
+     },
+     {
+      "kind": "table",
+      "say": "Here are both prices. Swap if you can. Press Check when nothing more can be swapped.",
+      "goal": "tidy",
+      "start": [
+       1000,
+       500,
+       1000,
+       500
+      ],
+      "bank": false
+     },
+     {
+      "kind": "write",
+      "prompt": "What is the total? Write it in BD.",
+      "answer": 3000,
+      "as": "bd"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "change",
+   "title": "Change",
+   "prize": "football",
+   "intro": "Pay, take the price off the table, and what's left is your change.",
+   "rounds": [
+    [
+     {
+      "kind": "predict",
+      "prompt": "A book costs BD 5.000. You pay with two BD 5 notes. Do you need to break a note?",
+      "options": [
+       "No",
+       "Yes"
+      ],
+      "answer": 0,
+      "why": "One BD 5 note is exactly the price, so you can just take it away."
+     },
+     {
+      "kind": "table",
+      "say": "Take the price, BD 5.000, off the table.",
+      "goal": "take",
+      "start": [
+       5000,
+       5000
+      ],
+      "amount": 5000,
+      "bank": false
+     },
+     {
+      "kind": "write",
+      "prompt": "What change is left? Write it in BD.",
+      "answer": 5000,
+      "as": "bd"
+     }
+    ],
+    [
+     {
+      "kind": "predict",
+      "prompt": "Macaroni cheese costs BD 2.500. You pay with a BD 5 note. Do you need to break it?",
+      "options": [
+       "Yes",
+       "No"
+      ],
+      "answer": 0,
+      "why": "You can't take BD 2.500 from one BD 5 note. Break it into smaller money first."
+     },
+     {
+      "kind": "table",
+      "say": "Take the price, BD 2.500, off the table. Break the note first.",
+      "goal": "take",
+      "start": [
+       5000
+      ],
+      "amount": 2500,
+      "bank": false
+     },
+     {
+      "kind": "write",
+      "prompt": "What change is left? Write it in BD.",
+      "answer": 2500,
+      "as": "bd"
+     }
+    ],
+    [
+     {
+      "kind": "table",
+      "say": "Jemma's jacket costs BD 25.000. She pays with two BD 20 notes. Take the price off the table.",
+      "goal": "take",
+      "start": [
+       20000,
+       20000
+      ],
+      "amount": 25000,
+      "bank": false
+     },
+     {
+      "kind": "predict",
+      "prompt": "Jemma says her change is BD 10.000. Is she right?",
+      "options": [
+       "No",
+       "Yes"
+      ],
+      "answer": 0,
+      "why": "Two BD 20 notes make BD 40.000, not BD 20.000. Count what's left on the table."
+     },
+     {
+      "kind": "write",
+      "prompt": "What is Jemma's change? Write it in BD.",
+      "answer": 15000,
+      "as": "bd"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "half",
+   "title": "Half and double",
+   "prize": "icecream",
+   "intro": "Half: share the money into two boxes the same. Double: make two boxes the same, then put them together.",
+   "rounds": [
+    [
+     {
+      "kind": "predict",
+      "prompt": "The gorilla costs BD 20.000, in two BD 10 notes. It's half price. Do you need to break a note?",
+      "options": [
+       "No",
+       "Yes"
+      ],
+      "answer": 0,
+      "why": "Two notes the same: half is one of them."
+     },
+     {
+      "kind": "table",
+      "say": "Share the money into the two boxes, so both boxes have the same. Drag it, or tap a note and press Put in box 1 or 2.",
+      "goal": "share",
+      "start": [
+       10000,
+       10000
+      ],
+      "bank": false
+     },
+     {
+      "kind": "write",
+      "prompt": "What is the gorilla at half price? Write it in BD.",
+      "answer": 10000,
+      "as": "bd"
+     }
+    ],
+    [
+     {
+      "kind": "predict",
+      "prompt": "The lion costs BD 9.000: a BD 5 note and four BD 1 notes. It's half price. Do you need to break a note?",
+      "options": [
+       "Yes",
+       "No"
+      ],
+      "answer": 0,
+      "why": "BD 9 won't share into two equal piles of these notes. Break them so you can share fairly."
+     },
+     {
+      "kind": "table",
+      "say": "Share the money into the two boxes, so both boxes have the same. Drag it, or tap a note and press Put in box 1 or 2.",
+      "goal": "share",
+      "start": [
+       5000,
+       1000,
+       1000,
+       1000,
+       1000
+      ],
+      "bank": false
+     },
+     {
+      "kind": "write",
+      "prompt": "What is the lion at half price? Write it in BD.",
+      "answer": 4500,
+      "as": "bd"
+     }
+    ],
+    [
+     {
+      "kind": "predict",
+      "prompt": "The seal costs BD 9.000. To find double the price, how many seals do you pay for?",
+      "options": [
+       "Two",
+       "One",
+       "Three"
+      ],
+      "answer": 0,
+      "why": "Double means two times as much: two seals."
+     },
+     {
+      "kind": "table",
+      "say": "Box 1 has the price of one seal. Put the same money in Box 2. Tap the money at the top, then drag it into Box 2.",
+      "goal": "double",
+      "start": [],
+      "boxes": [
+       [
+        5000,
+        1000,
+        1000,
+        1000,
+        1000
+       ],
+       []
+      ],
+      "bank": [
+       5000,
+       1000,
+       500
+      ]
+     },
+     {
+      "kind": "write",
+      "prompt": "What is double the price of the seal? Write it in BD.",
+      "answer": 18000,
+      "as": "bd"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "star",
+   "title": "Two steps",
+   "prize": "teddy",
+   "intro": "A seal costs BD 9.000. A giraffe costs BD 10.000, and today it's half price. You pay with a BD 20 note.",
+   "rounds": [
+    [
+     {
+      "kind": "predict",
+      "prompt": "You buy the seal and the giraffe at half price. What do you do first?",
+      "options": [
+       "Find half the giraffe's price",
+       "Take money away from BD 20",
+       "Add BD 9 and BD 10"
+      ],
+      "answer": 0,
+      "why": "Half price first, then the total, then the change."
+     },
+     {
+      "kind": "table",
+      "say": "Share the money into the two boxes, so both boxes have the same. Drag it, or tap a note and press Put in box 1 or 2.",
+      "goal": "share",
+      "start": [
+       10000
+      ],
+      "bank": false
+     },
+     {
+      "kind": "write",
+      "prompt": "What is the giraffe at half price? Write it in BD.",
+      "answer": 5000,
+      "as": "bd"
+     }
+    ],
+    [
+     {
+      "kind": "write",
+      "prompt": "The seal is BD 9.000 and the giraffe is now BD 5.000. What is the total?",
+      "answer": 14000,
+      "as": "bd",
+      "sum": [
+       9000,
+       5000
+      ]
+     },
+     {
+      "kind": "table",
+      "say": "You pay with a BD 20 note. Take the total off the table.",
+      "goal": "take",
+      "start": [
+       20000
+      ],
+      "amount": 14000,
+      "bank": false
+     },
+     {
+      "kind": "write",
+      "prompt": "What change is left? Write it in BD.",
+      "answer": 6000,
+      "as": "bd"
+     }
+    ]
+   ]
+  }
+ ]
+}
+</script>
+<script src="shop-art.js"></script>
+<script src="shop.js"></script>
+<script src="table.js"></script>
+<script>
+(function(){
+  'use strict';
+  var D = JSON.parse(document.getElementById('data').textContent);
+  var W = Shop, T = Table;
+  W.init([{icon:'door', label:'Start'}, {icon:'coin', label:'Bays'}, {icon:'home', label:"Wafi's room"}],
+    {counter:5, onEnter:function(n){ if (n === 2) W.renderMyWork(); }});
+
+  var WRITE = { bd: { nudge:'Count the dinars, then the fils. Write a point between them.',
+      hint:'Write the dinars, then a point, then three digits for the fils. Count the notes first, then count on with the coins.' },
+    fils: { nudge:'How many fils make one dinar?', hint:'When you broke the BD 1 note, you got two 500 fils notes. Add their fils together.' },
+    holder: 'Fils always need three digits after the point. Use 0 to hold a place.' };
+  // What the table says when the goal isn't met yet, then (after two tries) the method.
+  var GOAL = {
+    make: ['Count what is on the table. Is it too much or not enough?', 'Put on the dinars first, then the fils. Tap a piece on the table to take it off again.'],
+    take: ['Count what you have taken away so far.', 'Take away the notes you can. If a note is too big, tap it and press Break it, then take what you need.'],
+    share: ['Both boxes must have the same money, and the table must be empty.', 'Put the same notes in each box. If a note has no partner, leave it on the table and break it into smaller money.'],
+    double: ['Box 2 must have the same money as Box 1, and the table must be empty.', 'Look at each note in Box 1. Tap the same note at the top, then put it in Box 2.'],
+    tidy: ['Look for a Swap button under the table.', 'Two 500 fils notes make a dinar. Press Swap until there is no Swap button left.'],
+    exact: ['Look at the pieces on the table again.', 'Tap a piece and press Break it, or press a Swap button.']
+  };
+
+  function goalMet(st, t){
+    var mat = t.mat(), taken = t.taken(), start = T.total(st.start);
+    if (st.goal === 'make') return T.total(mat) === st.amount;
+    if (st.goal === 'take') return taken === st.amount;
+    var bx = t.boxes(), b0 = T.total(bx[0]), b1 = T.total(bx[1]);
+    if (st.goal === 'share') return !mat.length && b0 === b1 && b0 * 2 === start;
+    if (st.goal === 'double') return !mat.length && b0 === T.total(st.boxes[0]) && b1 === b0;
+    if (st.goal === 'tidy') return !T.swaps(mat).length && T.total(mat) === start;
+    if (st.goal === 'exact') return mat.join() === st.exact.slice().sort(function(a, b){ return b - a; }).join();
+    return false;
+  }
+  function tooFar(st, t){
+    if (st.goal === 'make') return T.total(t.mat()) > st.amount;
+    if (st.goal === 'take') return t.taken() > st.amount;
+    return false;
+  }
+
+  /* One table step: the money, a Start again button and, unless it's only for
+     counting, a Check that tests the goal by value (any pieces will do). */
+  function tableStep(host, st, task, done){
+    var box = document.createElement('div');
+    box.className = 'ask tb-step';
+    box.innerHTML = '<p class="ask-q">' + st.say + '</p>';
+    host.appendChild(box);
+    var t = W.table(box, { start: st.start, bank: st.bank === false ? false : st.bank, boxes: st.boxes || (st.goal === 'share' ? [[], []] : null),
+      take: ['count', 'tidy', 'share', 'double'].indexOf(st.goal) < 0 });
+    if (st.goal === 'count') { box.classList.add('solved'); done(); return; }
+    var row = document.createElement('div'), fb = document.createElement('p');
+    row.className = 'btnrow';
+    fb.className = 'ask-fb'; fb.setAttribute('role', 'status');
+    row.innerHTML = '<button type="button" class="btn teal tb-check">Check</button>' +
+      '<button type="button" class="btn ghost tb-again">Start again</button>';
+    box.appendChild(row); box.appendChild(fb);
+    var tries = 0, solved = false;
+    row.querySelector('.tb-again').addEventListener('click', function(){ if (!solved) { t.reset(); fb.textContent = ''; } });
+    row.querySelector('.tb-check').addEventListener('click', function(){
+      if (solved) return;
+      tries++;
+      if (goalMet(st, t)) {
+        solved = true;
+        fb.className = 'ask-fb good';
+        fb.textContent = 'Yes! ' + (tries === 1 ? 'First try.' : 'You got there in ' + tries + '.');
+        box.classList.add('solved');
+        t.el.inert = true;
+        Array.prototype.forEach.call(row.children, function(b){ b.disabled = true; });
+        W.record({ task: task, result: 'correct in ' + tries });
+        done();
+      } else {
+        fb.className = 'ask-fb bad';
+        fb.textContent = tries >= 2 ? GOAL[st.goal][1]
+          : (tooFar(st, t) ? 'That\'s too much. Press Start again and try once more.' : GOAL[st.goal][0]);
+        W.record({ task: task, result: 'tried' });
+      }
+    });
+    // The browser scan solves it like a child: break and take, biggest first.
+    window.__widgets.push({ el: box, solve: function(){
+      var tap = function(sel){ var b = box.querySelector(sel); if (b) b.click(); return b; };
+      var piece = function(v){ return tap('.tb-pile [data-v="' + v + '"]'); };
+      t.reset();
+      if (st.goal === 'make') {
+        var left = st.amount;
+        Array.prototype.forEach.call(box.querySelectorAll('.tb-bank [data-v]'), function(b){
+          while (+b.dataset.v <= left) { b.click(); left -= +b.dataset.v; }
+        });
+      } else if (st.goal === 'share') {
+        var half = T.total(st.start) / 2;
+        for (var s = 0; s < 80 && t.mat().length; s++) {
+          var top = t.mat()[0], bx = t.boxes().map(T.total);
+          var into = bx[0] + top <= half ? 0 : bx[1] + top <= half ? 1 : -1;
+          piece(top);
+          tap(into < 0 ? '.tb-break' : '.tb-to[data-to="' + into + '"]');
+        }
+      } else if (st.goal === 'double') {
+        var need = T.total(st.boxes[0]);
+        Array.prototype.forEach.call(box.querySelectorAll('.tb-bank [data-v]'), function(b){
+          while (+b.dataset.v <= need) { b.click(); need -= +b.dataset.v; }
+        });
+        while (t.mat().length) { piece(t.mat()[0]); tap('.tb-to[data-to="1"]'); }
+      } else if (st.goal === 'take') {
+        var want = st.amount;
+        for (var n = 0; n < 80 && t.taken() < want; n++) {
+          var need = want - t.taken(), mat = t.mat();
+          var fit = mat.filter(function(v){ return v <= need; })[0];
+          if (fit) { piece(fit); tap('.tb-take'); }
+          else { piece(mat[mat.length - 1] > need ? mat.filter(function(v){ return v > need; }).pop() : mat[0]); tap('.tb-break'); }
+        }
+      } else {
+        for (var k = 0; k < 20 && !goalMet(st, t); k++) {
+          if (!tap('.tb-swaps button')) { piece(t.mat()[0]); tap('.tb-break'); }
+        }
+      }
+      row.querySelector('.tb-check').click();
+    }});
+  }
+
+  function writeStep(host, st, task, done){
+    var bd = st.as === 'bd';
+    W.ask(host, { prompt: st.prompt, money: bd, unit: bd ? undefined : 'fils',
+      answer: bd ? W.bdAnswer(st.answer) : st.answer, task: task,
+      nudge: st.holder ? WRITE.holder : WRITE[st.as].nudge, hint: WRITE[st.as].hint, onSolved: done });
+  }
+
+  function predictStep(host, st, task, done){
+    W.choose(host, { prompt: st.prompt, options: st.options, answer: st.answer, task: task,
+      praise: 'Yes! ' + st.why, nudge: 'Not quite. Think about the pieces on the table.', hint: st.why,
+      onSolved: done });
+  }
+
+  function runSteps(host, steps, bay, done){
+    var k = 0;
+    (function one(){
+      if (k >= steps.length) { done(); return; }
+      var st = steps[k++], task = bay.title + ': ' + (st.prompt || st.say);
+      ({ predict: predictStep, table: tableStep, write: writeStep })[st.kind](host, st, task, one);
+    })();
+  }
+
+  W.stations({ host: 'stations', word: 'bay', list: D.bays.map(function(bay){
+    return { title: bay.title, prize: bay.prize, intro: bay.intro,
+      run: W.rounds(bay.rounds.length, function(host, i, next){ runSteps(host, bay.rounds[i], bay, next); }) };
+  }) });
+})();
+</script>
+</body>
+</html>
