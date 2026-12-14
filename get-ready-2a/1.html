@@ -48,9 +48,9 @@
     <span class="tag"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-array"></use></svg> Station 1</span>
     <h2>Arrays camp</h2>
     <p class="lead">Grandad sets out counters on the sand in neat <b>rows</b> and <b>columns</b>. Ali calls
-      them "lots of": 4 rows of 6 is <b>4 lots of 6</b>, or 4 × 6.</p>
-    <p class="lead">If you turn an array round, it still has the same counters. It doesn't matter which way
-      round you multiply, the answer is the same.</p>
+      them "lots of": 4 rows of 6 is <b>4 lots of 6</b>: 6 × 4. Turn it round and it's 4 × 6, the same answer.</p>
+    <p class="lead">If you turn an array round, it still has the same counters. Multiplication is
+      <b>commutative</b>: it doesn't matter which way round you multiply, the answer is the same.</p>
     <div id="st1"></div>
     <div id="badge1"></div>
     <div class="btnrow"><button class="btn ghost" type="button" data-reroll="1"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-dice"></use></svg>New questions</button>
@@ -61,7 +61,8 @@
     <span class="tag"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-swap"></use></svg> Station 2</span>
     <h2>Opposites camp</h2>
     <p class="lead">Noor walks to the well, then back again. Back is the opposite of there.
-      In maths, <b>inverse means opposite</b>. × and ÷ are inverses: one undoes the other.</p>
+      In maths, <b>inverse means opposite</b>. × and ÷ are inverses: one undoes the other.
+      The answer to × is the product. The answer to ÷ is the quotient.</p>
     <p class="lead">Three numbers that go together make a <b>trio</b>. One trio gives you two × facts
       and two ÷ facts. Today we use the 2s, 5s and 10s.</p>
     <div id="st2"></div>
@@ -87,8 +88,8 @@
     <span class="tag"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-jump"></use></svg> Station 4</span>
     <h2>Doubling camp</h2>
     <p class="lead">Ali is doing long jumps on the sand. Each jump is the same size.</p>
-    <p class="lead">Double the 2s to get the 4s. Double again for the 8s. On a number line, write the
-      number of jumps first and then the step number.</p>
+    <p class="lead">Double the 2s to get the 4s. Double again for the 8s. On a number line, count the
+      jumps and look at the size of each jump.</p>
     <div id="st4"></div>
     <div id="badge4"></div>
     <div class="btnrow"><button class="btn ghost" type="button" data-reroll="4"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-dice"></use></svg>New questions</button>
@@ -170,11 +171,16 @@
     sequences: [[51,56,61],[44,36,28],[49,58,67]]
   };
 
+  /* Also kept out because the paper pack dropped them (Collins U8 PC 1b,
+     U9 SB p38 / WB p71, WB p78): the fact 4 × 3 = 12 in any order, and the
+     doubling pair 6 × 3 → 6 × 6. The ×10-then-halve numbers avoid 12-20. */
+  var AVOID = { pairs: [[3,4]] };
+
   var TABLES = [1,2,3,4,5,6,8,9,10];          // no 7
   function same(p, a, b) { return (p[0]===a && p[1]===b) || (p[0]===b && p[1]===a); }
   function ok(a, b) {
     if (a === 7 || b === 7) return false;
-    return !BANNED.pairs.some(function(p){ return same(p, a, b); });
+    return !BANNED.pairs.concat(AVOID.pairs).some(function(p){ return same(p, a, b); });
   }
   function okArray(a, b) {
     return ok(a, b) && BANNED.arrayTotals.indexOf(a*b) === -1 &&
@@ -301,18 +307,18 @@
       figure:arraySvg(r, c), figureLabel:arrayLabel(r, c), answers:[String(p)],
       nudge:'Count the counters in one row first.',
       hint:'Count how many counters are in one row. Then count in that number, once for every row.',
-      praise:'Yes. Rows times the number in each row.', task:'Arrays: count', chk:{t:'count', r:r, c:c} }]);
+      praise:'Yes. The number in each row × the number of rows.', task:'Arrays: count', chk:{t:'count', r:r, c:c} }]);
     q.push(['ask', { prompt:'Now write a × fact for the same array. Type x for times, like this: 1\u00a0x\u00a02\u00a0=\u00a02.',
-      answers:[r + ' x ' + c + ' = ' + p],
+      answers:[c + ' x ' + r + ' = ' + p],
       accept:function(v){ var f = readFact(v); return !!f && f[2] === p && ((f[0] === r && f[1] === c) || (f[0] === c && f[1] === r)); },
-      nudge:'Check your fact. Does it use the number of rows and the number in each row?',
-      hint:'Count the rows. Count how many counters are in one row. Write rows x number in a row = how many altogether.',
+      nudge:'Check your fact. Does it use the number in each row and the number of rows?',
+      hint:'Count how many counters are in one row. Count the rows. Write the number in a row x the number of rows = how many altogether. You can write it the other way round too.',
       praise:'Yes, that fact matches the array.', task:'Arrays: write a fact', chk:{t:'fact', r:r, c:c} }]);
     q.push(['choose', { prompt:'Ali turns the array round. Now it has ' + c + ' rows. Which × fact matches it?',
       figure:arraySvg(c, r), figureLabel:arrayLabel(c, r),
       options:mix([
-        { text:c + ' × ' + r + ' = ' + p, why:'Yes. It doesn\'t matter which way round you multiply, the answer is the same.', right:true },
-        { text:c + ' × ' + r + ' = ' + (p + r), why:'Turning the array round doesn\'t add any counters. Count them again.' },
+        { text:r + ' × ' + c + ' = ' + p, why:'Yes. It doesn\'t matter which way round you multiply, the answer is the same.', right:true },
+        { text:r + ' × ' + c + ' = ' + (p + r), why:'Turning the array round doesn\'t add any counters. Count them again.' },
         { text:c + ' + ' + r + ' = ' + (c + r), why:'That adds the rows to the number in a row. An array needs ×.' }
       ]), task:'Arrays: turn it round', chk:{t:'turn', r:c, c:r} }]);
     q.push(['ask', { prompt:B[0] + ' × ' + B[1] + ' = ' + B[1] + ' × ___', numeric:true, answers:[String(B[0])],
@@ -322,8 +328,8 @@
     var pc = C[0]*C[1];
     q.push(['choose', { prompt:'Ali says: "' + pc + ' ÷ ' + C[0] + ' is the same as ' + C[0] + ' ÷ ' + pc + '." Is he right?',
       options:[
-        { text:'Yes. You can turn it round.', why:'You can turn round a ×. Try it with ÷: can you put ' + C[0] + ' counters into ' + pc + ' equal rows?' },
-        { text:'No. With ÷ the order matters.', why:'Yes. Turning round works for ×, but not for ÷.', right:true }
+        { text:'Yes. You can turn it round.', why:'Both can be worked out, but they give different answers. With ÷, the order matters.' },
+        { text:'No. With ÷ the order matters.', why:'Right. Both can be worked out, but they give different answers. With ÷, the order matters.', right:true }
       ], task:'Arrays: ÷ order', chk:{t:'divorder'} }]);
     var M = distinctAnswers(ARRAYS, 4);
     q.push(['memory', { prompt:'Find the pairs. Match each "lots of" card with its × fact.', back:'array',
@@ -405,7 +411,7 @@
   });
 
   /* ---- 3. 5 and 10 camp (U9 L1, L3) ---- */
-  var HALVE = [5,10,12,16,18,20].filter(function(n){ return ok(5, n) && ok(10, n); });
+  var HALVE = [5,10,24,26,28].filter(function(n){ return ok(5, n) && ok(10, n); });
   GEN.push(function(){
     var q = [], n = pick(HALVE);
     q.push(['ask', { prompt:'10 × ' + n + ' = ' + 10*n + '. To multiply by 5, multiply by 10 and halve. 5 × ' + n + ' = ___',
@@ -480,15 +486,15 @@
       figure:lineSvg(J.k, J.s), figureLabel:lineLabel(J.k, J.s), answers:[String(J.k*J.s)],
       nudge:'Count the jumps first. Then think about the step.',
       hint:'Count the jumps. Then count in ' + J.s + 's, one number for each jump.',
-      praise:'Yes. Jumps times the step.', task:'Doubling: number line', chk:{t:'land', k:J.k, s:J.s} }]);
+      praise:'Yes. The size of each jump × the number of jumps.', task:'Doubling: number line', chk:{t:'land', k:J.k, s:J.s} }]);
     var K;
     do { K = jumpPair(); } while (K.k === J.k && K.s === J.s);
     var kp = K.k*K.s;
-    q.push(['choose', { prompt:'Which number sentence matches these jumps? Write the number of jumps first and then the step number.',
+    q.push(['choose', { prompt:'Which number sentence matches these jumps?',
       figure:lineSvg(K.k, K.s), figureLabel:lineLabel(K.k, K.s),
       options:mix([
-        { text:K.k + ' × ' + K.s + ' = ' + kp, why:'Yes. ' + K.k + ' jumps, and each jump is ' + K.s + '.', right:true },
-        { text:K.k + ' × ' + K.s + ' = ' + (kp + K.s), why:'The jumps and the step are right, but the answer isn\'t. Count in the step, once for each jump.' },
+        { text:K.s + ' × ' + K.k + ' = ' + kp, why:'Yes. ' + K.k + ' jumps, and each jump is ' + K.s + '.', right:true },
+        { text:K.s + ' × ' + K.k + ' = ' + (kp + K.s), why:'The jumps and the step are right, but the answer isn\'t. Count in the step, once for each jump.' },
         { text:K.k + ' + ' + K.s + ' = ' + (K.k + K.s), why:'Every jump is the same size, so it\'s lots of the step. That needs ×.' }
       ]), task:'Doubling: number sentence', chk:{t:'sentence', k:K.k, s:K.s} }]);
     var s = pick([4,8]);
@@ -522,7 +528,7 @@
   });
 
   /* ---- 5. 3, 6, 9 camp (U10 L1-L2) ---- */
-  var D36 = [2,3,4,6,9].filter(function(n){ return ok(3, n) && ok(6, n); });
+  var D36 = [2,3,4,9].filter(function(n){ return ok(3, n) && ok(6, n); });
   var T39 = [3,4,6].filter(function(n){ return ok(3, n) && ok(9, n); });
   var NINES = factsFrom([9]).map(function(f){ return 9*f[1]; });
   GEN.push(function(){
@@ -606,7 +612,7 @@
     var three = distinctAnswers(ALL, 3).map(orient), target = three[0][0]*three[0][1];
     q.push(['choose', { prompt:'Which fact has the answer ' + target + '?',
       options:mix(three.map(function(f, i){
-        return i === 0 ? { text:f[0] + ' × ' + f[1], why:'Yes. ' + f[0] + ' lots of ' + f[1] + ' make ' + target + '.', right:true }
+        return i === 0 ? { text:f[0] + ' × ' + f[1], why:'Yes. ' + f[1] + ' lots of ' + f[0] + ' make ' + target + '.', right:true }
                        : { text:f[0] + ' × ' + f[1], why:'Work it out: count in ' + f[0] + 's, ' + f[1] + ' times. Is that the number you need?' };
       })), task:'Mixed: which fact', chk:{t:'which', target:target} }]);
     return q;
@@ -623,7 +629,7 @@
   }
 
   var NAMES = ['Arrays', 'Opposites', '5 and 10', 'Doubling', '3, 6, 9', 'Mixed'];
-  window.TrainingCamp = { BANNED:BANNED, GEN:GEN, ok:ok, okArray:okArray, readFact:readFact,
+  window.TrainingCamp = { BANNED:BANNED, AVOID:AVOID, HALVE:HALVE, GEN:GEN, ok:ok, okArray:okArray, readFact:readFact,
     build:function(n){ return GEN[n - 1]().map(prepare); } };
 
   /* ============ The page ============ */

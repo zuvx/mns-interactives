@@ -457,8 +457,12 @@
     host.appendChild(box);
     /* The scan's way in: swaps with the cards' own taps, then Check. */
     function tapSwap(a, b) { list.children[a].click(); list.children[b].click(); }
+    /* A card left picked up (a stray tap) would turn the first tap below
+       into a swap, so both start from nothing picked. */
+    function putDown() { if (picked !== -1) { picked = -1; paint(); } }
     widgets.push({ el: box, kind: 'order',
       solve: function () {
+        putDown();
         for (var k = 0; k < items.length; k++) {
           var at = items.map(function (it) { return it.pos; }).indexOf(k + 1);
           if (at !== k) tapSwap(k, at);
@@ -467,6 +471,7 @@
       },
       wrong: function () {
         var out = [];
+        putDown();
         for (var t = 0; t < 2; t++) {
           if (!items.some(function (it, i) { return it.pos !== i + 1; })) tapSwap(0, 1);
           btn.click(); out.push(fb.textContent);
