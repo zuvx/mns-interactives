@@ -396,9 +396,15 @@ section.screen.on{display:block;animation:rise .35s cubic-bezier(.22,1,.36,1)}
 .pip.rival{border-radius:5px}
 .pip.gap{margin-left:7px}
 .pip.done{background:var(--house);box-shadow:inset 0 0 0 2px var(--paper)}
+.word{display:inline-flex;gap:4px;padding:0 4px}
+.wl{display:grid;place-items:center;width:26px;height:30px;border-radius:7px;font-size:1rem;font-weight:700;
+  background:rgba(40,65,143,.18);color:rgba(40,65,143,.55);border:2px solid transparent}
+.wl.lit{background:#28418F;color:#E8B530;border-color:#E8B530}
+.wl.pop{animation:pop .45s cubic-bezier(.34,1.56,.64,1)}
 @media (max-width:899px){                            /* portrait iPads and phones: the pips get their own row */
   .school-page .hud{flex-wrap:wrap;row-gap:6px}
   .school-page .pips{order:5;width:100%;justify-content:center}
+  .school-page .word{order:4}
 }
 @media (max-width:560px){
   .school-page .hud-crest,.school-page .badge-name{display:none}
@@ -504,10 +510,10 @@ html[data-house="AIR"] .cup-still-banner{color:var(--ink)}
 .arena-wafi.lunge{animation:lunge .5s cubic-bezier(.3,.1,.3,1)}
 .arena.shake{animation:arenaShake .35s ease}
 .arena-wafi{animation:breathe 2.4s ease-in-out infinite}
-.arena-rival.idle-couch{animation:breathe 2s ease-in-out infinite}
-.arena-rival.idle-fizzy{animation:wiggle 1.2s ease-in-out infinite}
-.arena-rival.idle-owl{animation:tilt 2.2s ease-in-out infinite}
-.arena-rival.idle-cloud{animation:drift 3s ease-in-out infinite}
+.arena-rival.idle-sam{animation:breathe 2s ease-in-out infinite}
+.arena-rival.idle-gus{animation:wiggle 1.2s ease-in-out infinite}
+.arena-rival.idle-professor{animation:tilt 2.2s ease-in-out infinite}
+.arena-rival.idle-tourist{animation:drift 3s ease-in-out infinite}
 .arena-rival.smug{animation:smug .6s ease}
 @keyframes burst{0%{transform:translate(-50%,-50%) scale(.2) rotate(-20deg);opacity:1}100%{transform:translate(-50%,-50%) scale(1.15) rotate(10deg);opacity:0}}
 @keyframes ptsUp{0%{transform:translate(-50%,-30%);opacity:0}20%{opacity:1}100%{transform:translate(-50%,-160%);opacity:0}}
@@ -521,3 +527,32 @@ html[data-house="AIR"] .cup-still-banner{color:var(--ink)}
 .battle .choices{grid-template-columns:repeat(2,minmax(0,1fr))}
 .battle .choice{text-align:left;padding-left:18px;border-left:12px solid var(--house);font-size:1.15rem}
 @media (max-width:560px){.battle .choices{grid-template-columns:1fr}.habit{width:76%}.habit-track{min-width:60px}}
+
+/* ---------- How to play (school mode): Wafi and a bubble, a picture, dots, Next ---------- */
+.how{display:flex;flex-direction:column;gap:14px;max-width:640px;border-top:12px solid var(--house)}
+.how-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.how-title{margin:0!important;font-size:1.2rem!important;color:var(--ink-soft)}
+.how-skip{min-height:56px;min-width:56px;padding:0 18px;font-size:1.05rem}
+.how-skip .icon{width:20px;height:20px}
+.how-talk{display:flex;align-items:center;gap:14px}
+.how-wafi{flex:0 0 auto;width:clamp(72px,16vw,104px)}
+.how-wafi svg{display:block;width:100%;height:auto}
+.how-bubble{position:relative;flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:10px;padding:14px 16px;
+  background:var(--house-soft);border:3px solid var(--line);border-radius:20px}
+.how-bubble::before{content:"";position:absolute;left:-12px;top:50%;width:18px;height:18px;margin-top:-9px;transform:rotate(45deg);
+  background:var(--house-soft);border-left:3px solid var(--line);border-bottom:3px solid var(--line)}
+.how-bubble p{flex:1 1 auto;margin:0;font-size:clamp(1.15rem,3.4vw,1.5rem);font-weight:700;line-height:1.35;overflow-wrap:anywhere}
+.how-bubble .say{flex:0 0 auto}
+.how-pic{display:flex;align-items:center;justify-content:center;gap:12px;height:clamp(110px,24vh,190px);overflow:hidden}
+.how-pic svg,.how-pic canvas{display:block;height:100%;width:auto;max-width:100%}
+.how-pic .chest{width:auto;height:100%}
+.how-pic .end-cup{position:static;transform:none;width:auto;height:100%}
+.how-rival{display:block;height:100%;aspect-ratio:1}
+.how-svg-t{font-family:var(--school)}
+.how-dots{display:flex;justify-content:center;gap:10px}
+.how-dots span{width:14px;height:14px;border-radius:50%;background:var(--paper);border:3px solid var(--line)}
+.how-dots span.on{background:var(--house)}
+.how-next{width:100%;min-height:64px;font-size:1.35rem}
+.how.flip .how-talk,.how.flip .how-pic{animation:fade .22s ease}
+@media (max-height:520px){.how-pic{height:90px}}
+@media (max-width:420px){.how-talk{gap:8px}.how-wafi{width:52px}.how-bubble{padding:10px 12px;gap:6px}.how-bubble p{font-size:1.05rem;line-height:1.3;overflow-wrap:break-word}.how-pic{height:clamp(80px,17vh,120px)}.how-next{min-height:60px;font-size:1.25rem}}

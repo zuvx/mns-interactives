@@ -226,14 +226,14 @@
      on the zone's floor. name is short, for the sign by the door. */
   var ZONES = [
     { id: 'y6m', name: 'Year 6M', floor: 'up', pipe: 0, kind: 'room', icon: 'maths', door: '1', rect: [35, 1, 40, 5] },
-    { id: 'court', name: 'Court', floor: 'ground', pipe: 1, kind: 'rival', icon: 'ball', rival: { ch: 'E', kind: 'couch' }, rect: [28, 29, 33, 32] },
+    { id: 'court', name: 'Court', floor: 'ground', pipe: 1, kind: 'rival', icon: 'ball', rival: { ch: 'E', kind: 'sam' }, rect: [28, 29, 33, 32] },
     { id: 'library', name: 'Library', floor: 'ground', pipe: 2, kind: 'room', icon: 'book', door: '2', rect: [28, 2, 32, 7] },
     { id: 'y3m', name: 'Year 3M', floor: 'up', pipe: 3, kind: 'room', icon: 'pencil', door: '3', rect: [23, 1, 28, 5] },
-    { id: 'garden', name: 'Garden', floor: 'ground', pipe: 4, kind: 'rival', icon: 'sun', rival: { ch: 'F', kind: 'cloud' }, rect: [28, 21, 32, 25] },
+    { id: 'garden', name: 'Garden', floor: 'ground', pipe: 4, kind: 'rival', icon: 'sun', rival: { ch: 'F', kind: 'gus' }, rect: [28, 21, 32, 25] },
     { id: 'y5', name: 'Year 5', floor: 'up', pipe: 5, kind: 'room', icon: 'globe', door: '4', rect: [1, 1, 6, 5] },
-    { id: 'nurse', name: 'Nurse', floor: 'ground', pipe: 6, kind: 'rival', icon: 'moon', rival: { ch: 'N', kind: 'owl' }, rect: [22, 2, 25, 7] },
+    { id: 'nurse', name: 'Nurse', floor: 'ground', pipe: 6, kind: 'rival', icon: 'book', rival: { ch: 'N', kind: 'professor' }, rect: [22, 2, 25, 7] },
     { id: 'art', name: 'Art', floor: 'up', pipe: 7, kind: 'room', icon: 'palette', door: '5', rect: [42, 1, 50, 5] },
-    { id: 'cantina', name: 'Canteen', floor: 'ground', pipe: 8, kind: 'rival', icon: 'fork', rival: { ch: 'W', kind: 'fizzy' }, rect: [47, 23, 52, 26] },
+    { id: 'cantina', name: 'Canteen', floor: 'ground', pipe: 8, kind: 'rival', icon: 'fork', rival: { ch: 'W', kind: 'tourist' }, rect: [47, 23, 52, 26] },
     { id: 'music', name: 'Music', floor: 'ground', pipe: 9, kind: 'room', icon: 'note', door: '6', rect: [36, 2, 39, 7] }
   ];
 
@@ -377,7 +377,24 @@
     return options[Math.floor(rand() * options.length)];
   }
 
-  var SchoolMap = { FLOORS: FLOORS, LEGEND: LEGEND, ZONES: ZONES, ROOMS: ROOMS, STAIRS: STAIRS, DIFF: DIFF,
+  /* THRIVES letters and house stars. The 7 fruit tiles nearest the start (by walking
+     distance) hold T H R I V E S in order, the 8 farthest hold stars, the middle one
+     stays empty. Every 2nd star is a point; the 2nd, 4th, 6th and 7th letter are. */
+  var LETTERS = 'THRIVES', LETTER_PTS = [2, 4, 6, 7];
+  function placeItems(tiles, distFn) {
+    var ranked = tiles.map(function (t, i) { return { t: t, i: i, d: distFn(t) }; })
+      .sort(function (a, b) { return a.d - b.d || a.i - b.i; });
+    return ranked.map(function (x, k) {
+      if (k < 7) return { c: x.t.c, r: x.t.r, kind: 'letter', ch: LETTERS.charAt(k) };
+      return k > 7 ? { c: x.t.c, r: x.t.r, kind: 'star' } : null;
+    }).filter(Boolean);
+  }
+  /* For ranking only: doors, rivals and the cup spot count as open ground. */
+  function openGround(ch) { return walkable(ch) || /[1-6EFNWdC]/.test(ch); }
+  function letterPoint(n) { return LETTER_PTS.indexOf(n) >= 0; }
+  function starPoint(n) { return n % 2 === 0; }
+
+  var SchoolMap = { LETTERS: LETTERS, letterPoints: LETTER_PTS.length, starPoints: 4, placeItems: placeItems, openGround: openGround, letterPoint: letterPoint, starPoint: starPoint, FLOORS: FLOORS, LEGEND: LEGEND, ZONES: ZONES, ROOMS: ROOMS, STAIRS: STAIRS, DIFF: DIFF,
     parse: parse, walkable: walkable, zoneAt: zoneAt, findPath: findPath, foodStep: foodStep, groundUnder: groundUnder };
   if (typeof module !== 'undefined' && module.exports) { module.exports = SchoolMap; return; }
   window.SchoolMap = SchoolMap;

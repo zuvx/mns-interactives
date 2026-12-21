@@ -326,8 +326,7 @@
   /* One question for a pipe, drawn when its chest is first opened: an unused
      card of the pupil's level, else of the other level. Pools outside the
      banks have no level, so any unused one. */
-  function draw(year, pipe, level, used) {
-    var pool = YEARS[year][pipe];
+  function drawFrom(pool, level, used) {
     var fresh = pool.filter(function (c) { return !used.has(c.cfg.prompt); });
     if (!fresh.length) fresh = pool;
     var mine = fresh.filter(function (c) { return c.level === level; });
@@ -335,6 +334,43 @@
     var card = from[Math.floor(Math.random() * from.length)];
     used.add(card.cfg.prompt);
     return card;
+  }
+  function draw(year, pipe, level, used) { return drawFrom(YEARS[year][pipe], level, used); }
+
+  /* ---------- School mode: THRIVES theme ----------
+     The four rivals draw from their own bank subjects. The park pools above
+     are left alone (the new subjects are not in PIPE_SUBJECTS). */
+  var SCHOOL_THEME = {
+    letters: 'THRIVES',
+    values: { T: 'Teamwork', H: 'Hope', R: 'Resilient', I: 'Inclusive', V: 'Virtue', E: 'Empower', S: 'Support' },
+    letterPoints: [2, 4, 6, 7], stars: 8, starsPerPoint: 2, grumbles: ['grumpy', 'bored', 'weepy']
+  };
+  var SCHOOL_RIVALS = { 1: 'sam', 4: 'gus', 6: 'professor', 8: 'tourist' };
+  var SCHOOL_SUBJECTS = {
+    sam: ['Teamwork', 'Support', 'Inclusive'],
+    gus: ['Hope', 'Resilient', 'Virtue', 'Empower'],
+    professor: ['General knowledge'],
+    tourist: ['Bahrain']
+  };
+  function schoolPools(year) {
+    var cards = BANK[year] || [], out = {};
+    Object.keys(SCHOOL_RIVALS).forEach(function (p) {
+      var subs = SCHOOL_SUBJECTS[SCHOOL_RIVALS[p]];
+      out[p] = { main: cards.filter(function (c) { return subs.indexOf(c.subject) !== -1; }).map(fromCard) };
+    });
+    // Gus's other half is the park's healthy-habits pools (Exercise, Feelings, Sleep, Water).
+    out[4].alt = [1, 4, 6, 8].reduce(function (a, p) { return a.concat(YEARS[year][p]); }, []);
+    return out;
+  }
+  function schoolDraw(year, pipe, level, used, rnd) {
+    if (!SCHOOL_RIVALS[pipe]) return draw(year, pipe, level, used);
+    var p = schoolPools(year)[pipe];
+    var order = p.alt && rnd() >= 0.5 ? [p.alt, p.main] : [p.main, p.alt];
+    // Take the chosen half; if every card in it is used (or it is empty), the other half.
+    var pool = order.filter(function (x) { return x && x.some(function (c) { return !used.has(c.cfg.prompt); }); })[0]
+      || order.filter(function (x) { return x && x.length; })[0];
+    // ponytail: empty-pool fallback to the park draw exists only until the content tasks land; the CONTENT_READY test in check-quest.js guards it.
+    return pool ? drawFrom(pool, level, used) : draw(year, pipe, level, used);
   }
   /* Two right-first-time answers in a row move up to level 2; any answer
      that isn't right first time goes back to level 1. */
@@ -622,7 +658,8 @@
   }
 
   var Quest = {
-    ask: ask, chestPoints: chestPoints, draw: draw, nextLevel: nextLevel, speak: speak, icon: icon, el: el, plural: plural,
+    ask: ask, chestPoints: chestPoints, draw: draw, schoolDraw: schoolDraw, schoolPools: schoolPools,
+    SCHOOL_THEME: SCHOOL_THEME, SCHOOL_RIVALS: SCHOOL_RIVALS, nextLevel: nextLevel, speak: speak, icon: icon, el: el, plural: plural,
     chestSvg: chestSvg, sayButton: sayButton,
     YEARS: YEARS, YEAR_LIST: YEAR_LIST, HOUSES: HOUSES, THEME: THEME
   };

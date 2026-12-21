@@ -39,7 +39,7 @@
   var house = null, year = null;
   var frozen = true, time = 0;
   var opened = {};        // door -> true once opened: own doors by digit, classrooms by room id
-  var beaten = {};        // rival zone id -> true once its habit has changed
+  var beaten = {};        // rival zone id -> true once it has changed its mind
   var painted = {};       // zone id -> true once its question is answered
   var decoyHouse = {};    // "c,r" -> house of that decoy door
   var wafi = { c: map.start.c, r: map.start.r, fc: map.start.c, fr: map.start.r, t: 1, moving: false,
@@ -47,7 +47,7 @@
   var held = [];          // directions held down, newest last
   var notes = [], splats = [], bloom = {}, noteWait = 0, splatWait = 0;
   var parts = [], MAX_PARTS = 120, finale = null;
-  var foods = [], fruit = [], floaters = [], told = {};
+  var foods = [], items = [], floaters = [], told = {};
   var goldPaws = [], prints = [], quietFor = 0;
   var carrying = false, cupTaken = false, allOpenTold = false;   // the House Cup: on the stage, then with Wafi
   var delivered = false, handedIn = false;                        // the cup on the notice board; the game over
@@ -121,7 +121,7 @@
       prints.push({ c: wafi.fc, r: wafi.fr, dir: wafi.dir, life: 2.5 });
       if (prints.length > 14) prints.shift();
     }
-    pickFruit(c, r);
+    pickItem(c, r);
     pickPaw(c, r);
     if (tile(c, r) === '^') takeStairs(c, r);
   }
@@ -153,7 +153,7 @@
     if (fade.t >= FADE) { fade = null; frozen = false; }
   }
   /* Put one floor on screen. Everything drawn from the floor's data starts
-     afresh; what the pupil has done (doors, chests, rivals, fruit) stays. */
+     afresh; what the pupil has done (doors, chests, rivals, letters and stars) stays. */
   function setFloor(id, at) {
     floor = id; map = M.parse(id); FD = M.FLOORS[id];
     MAP_W = map.w * T; MAP_H = map.h * T;
@@ -315,12 +315,13 @@
     }
   }
 
-  /* ---------- Healthy choices: fruit to collect, unhealthy foods to avoid ----------
-     Same rules as the park: every 2 fruit and veg win a point; bumping a food
+  /* ---------- THRIVES letters and house stars to collect, Grumbles to avoid ----------
+     The 2nd, 4th, 6th and 7th letter win a point, and every 2 stars win one
+     (school-map.js placeItems / letterPoint); bumping a Grumble
      costs a point (never below 0) and gives 2 s of shield; jumping onto one
-     squashes it. Foods are slower than Wafi and only chase from close by. */
+     squashes it. Grumbles are slower than Wafi and only chase from close by. */
   function foodAt(c, r) {
-    if (floor !== 'ground') return null;               // fruit, foods and paws are all downstairs
+    if (floor !== 'ground') return null;               // letters, stars, foods and paws are all downstairs
     for (var i = 0; i < foods.length; i++) if (!foods[i].dead && foods[i].c === c && foods[i].r === r) return foods[i];
     return null;
   }
@@ -328,9 +329,13 @@
     var d = M.DIFF[year] || M.DIFF[3];
     foods = map.foodHomes.slice(0, d.foods).map(function (h, i) {
       return { c: h.c, r: h.r, fc: h.c, fr: h.r, t: 1, home: { c: h.c, r: h.r }, chase: d.chase, stepMs: d.stepMs,
-        wait: (i * 137) % d.stepMs, kind: Q.THEME.avoid[i % Q.THEME.avoid.length], dead: 0 };
+        wait: (i * 137) % d.stepMs, kind: Q.SCHOOL_THEME.grumbles[i % Q.SCHOOL_THEME.grumbles.length], dead: 0 };
     });
-    fruit = map.fruit.map(function (f, i) { return { c: f.c, r: f.r, kind: Q.THEME.collect[i % Q.THEME.collect.length], got: false }; });
+    var start = M.parse('ground').start;
+    items = M.placeItems(map.fruit, function (t) {      // walking distance from the gate, shut doors counting as open
+      var p = M.findPath(start, t, function (c, r) { return !M.openGround(tile(c, r)); });
+      return p ? p.length : 999;
+    }).map(function (it) { it.got = false; return it; });
     goldPaws = map.paws.map(function (w) { return { c: w.c, r: w.r, got: false }; });
   }
   function moveFoods(dt) {
@@ -429,176 +434,128 @@
     UI.sfx('squash');
     if (!told.squash) { told.squash = true; UI.toast(SL.squash); }
   }
-  function pickFruit(c, r) {
+  function pickItem(c, r) {
     if (floor !== 'ground') return;
     var st = UI.state;
-    fruit.forEach(function (f) {
+    items.forEach(function (f) {
       if (f.got || f.c !== c || f.r !== r) return;
       f.got = true;
-      st.foods++;
-      var point = st.foods % Q.THEME.perPoint === 0;
-      UI.sfx(point ? 'point' : 'fruit');
+      var point, done = false, th = Q.SCHOOL_THEME;
+      if (f.kind === 'letter') {
+        st.letters += f.ch;
+        point = M.letterPoint(st.letters.length);
+        done = st.letters.length === th.letters.length;
+      } else {
+        st.stars++;
+        point = M.starPoint(st.stars);
+      }
+      UI.sfx(done ? 'fanfare' : point ? 'point' : 'fruit');
       if (point) {
         st.gems++; st.bonus++;
         UI.paintGems();
-        floaters.push({ x: c * T + T / 2, y: r * T - 10, text: '+1', col: '#2B8A3E', life: 1.1 });
+        floaters.push({ x: c * T + T / 2, y: r * T - 10, text: '+1', col: '#28418F', life: 1.1 });
       }
+      burstHouse(c * T + T / 2, r * T + T / 2, house, point ? 10 : 5);
       UI.paintHud();
-      if (!told.fruit) { told.fruit = true; UI.toast(SL.fruit(Q.THEME.perPoint)); }
+      if (f.kind === 'letter') {
+        UI.paintWord(f.ch);
+        UI.toast(done ? SL.thrives : SL.letter(f.ch, th.values[f.ch]));
+      } else if (!told.star) { told.star = true; UI.toast(SL.star(th.starsPerPoint)); }
     });
   }
-  /* ---------- The park's fruit and food sprites ----------
-     ponytail: copied from game.js (blob, drawFood, foeEyes, drawFoe) so both modes look the
-     same; move to a shared file if school mode stays. */
+  /* ---------- Letters, stars and Grumbles ---------- */
   function blob(parts, fill) {          // overlapping circles with one outline round the lot
     parts.forEach(function (c) { circle(c[0], c[1], c[2] + 1.3); ctx.fillStyle = LINE; ctx.fill(); });
     parts.forEach(function (c) { circle(c[0], c[1], c[2] - 1.2); ctx.fillStyle = fill; ctx.fill(); });
   }
-  function parkFood(kind, x, y) {
-    ctx.save();
-    ctx.translate(x, y);
-    ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+  /* A THRIVES letter: navy tile, gold letter (the school's values-page colours). */
+  function drawLetter(ch, x, y) {
+    ctx.save(); ctx.translate(x, y);
     circle(0, 0, 19); ctx.fillStyle = 'rgba(255,255,255,.55)'; ctx.fill();
-    if (kind === 'apple') {
-      ctx.beginPath(); ctx.moveTo(0, -7);
-      ctx.bezierCurveTo(-6, -13, -15, -8, -13, 2); ctx.bezierCurveTo(-11, 11, -4, 14, 0, 11);
-      ctx.bezierCurveTo(4, 14, 11, 11, 13, 2); ctx.bezierCurveTo(15, -8, 6, -13, 0, -7);
-      ctx.closePath(); fillStroke('#E5383B', 2.5);
-      ctx.strokeStyle = '#6E3A15'; ctx.lineWidth = 2.5;
-      ctx.beginPath(); ctx.moveTo(0, -7); ctx.lineTo(1, -13); ctx.stroke();
-      ctx.beginPath(); ctx.ellipse(6, -13, 5, 2.6, -0.5, 0, Math.PI * 2); fillStroke('#51CF66', 2);
-    } else if (kind === 'carrot') {
-      [-5, 0, 5].forEach(function (dx) {
-        ctx.beginPath(); ctx.ellipse(dx, -13, 2.4, 5.5, dx * 0.09, 0, Math.PI * 2); fillStroke('#51CF66', 2);
-      });
-      ctx.beginPath(); ctx.moveTo(-8, -8); ctx.quadraticCurveTo(0, -11, 8, -8);
-      ctx.lineTo(1.5, 13); ctx.quadraticCurveTo(0, 15, -1.5, 13); ctx.closePath();
-      fillStroke('#FD7E14', 2.5);
-      ctx.strokeStyle = 'rgba(122,58,0,.55)'; ctx.lineWidth = 1.6;
-      ctx.beginPath(); ctx.moveTo(-5, -2); ctx.lineTo(-1, -2); ctx.moveTo(1, 4); ctx.lineTo(4, 4); ctx.stroke();
-    } else if (kind === 'banana') {
-      ctx.beginPath(); ctx.moveTo(-11, -10);
-      ctx.quadraticCurveTo(-11, 12, 13, 8); ctx.quadraticCurveTo(-1, 5, -5, -11);
-      ctx.closePath(); fillStroke('#FFD43B', 2.5);
-      ctx.fillStyle = '#6E3A15'; circle(-8, -11, 2.2); ctx.fill(); circle(13, 8, 1.8); ctx.fill();
-    } else if (kind === 'broccoli') {
-      rrect(-4, 0, 8, 13, 3); fillStroke('#A9E34B', 2.5);
-      blob([[-7, -3, 7], [7, -3, 7], [0, -8, 8], [-2, 1, 6], [3, 1, 6]], '#2F9E44');
-      ctx.fillStyle = 'rgba(255,255,255,.3)'; circle(-3, -9, 2.5); ctx.fill();
-    } else if (kind === 'strawberry') {
-      ctx.beginPath(); ctx.moveTo(0, 13);
-      ctx.bezierCurveTo(-14, 2, -13, -9, -5, -9); ctx.lineTo(5, -9); ctx.bezierCurveTo(13, -9, 14, 2, 0, 13);
-      ctx.closePath(); fillStroke('#F03E3E', 2.5);
-      ctx.fillStyle = '#FFE066';
-      [[-5, -3], [3, -4], [-1, 2], [5, 3], [-4, 6], [1, 8]].forEach(function (d) { circle(d[0], d[1], 1.1); ctx.fill(); });
-      ctx.beginPath(); ctx.moveTo(-8, -9); ctx.lineTo(-3, -12); ctx.lineTo(0, -16); ctx.lineTo(3, -12);
-      ctx.lineTo(8, -9); ctx.lineTo(0, -7); ctx.closePath(); fillStroke('#51CF66', 2);
-    } else {
-      circle(0, 1, 12); fillStroke('#FF922B', 2.5);
-      ctx.fillStyle = 'rgba(255,255,255,.45)'; circle(-4, -3, 3); ctx.fill();
-      ctx.beginPath(); ctx.ellipse(4, -12, 4.5, 2.4, -0.4, 0, Math.PI * 2); fillStroke('#51CF66', 2);
+    ctx.lineJoin = 'round';
+    rrect(-14, -16, 28, 32, 7); fillStroke('#28418F', 2.5);
+    ctx.strokeStyle = '#E8B530'; ctx.lineWidth = 2; rrect(-11, -13, 22, 26, 5); ctx.stroke();
+    ctx.font = '700 22px ' + FONT; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillStyle = '#E8B530'; ctx.fillText(ch, 0, 1.5);
+    ctx.restore();
+  }
+  /* A five-point star in the pupil's house colour, with a gold outline. */
+  function drawStar(x, y) {
+    ctx.save(); ctx.translate(x, y);
+    circle(0, 0, 19); ctx.fillStyle = 'rgba(255,255,255,.55)'; ctx.fill();
+    ctx.lineJoin = 'round';
+    ctx.beginPath();
+    for (var i = 0; i < 10; i++) {
+      var a = -Math.PI / 2 + i * Math.PI / 5, rad = i % 2 ? 7.5 : 17;
+      ctx.lineTo(Math.cos(a) * rad, Math.sin(a) * rad + 1);
     }
+    ctx.closePath(); fillStroke(PAINT[house || 'FIRE'].main, 3);
+    ctx.strokeStyle = '#E8B530'; ctx.lineWidth = 2; ctx.stroke();
     ctx.restore();
   }
 
-  function foeEyes(y, dir) {
-    [-6, 6].forEach(function (x) {
-      ctx.beginPath(); ctx.ellipse(x, y, 4, 4.6, 0, 0, Math.PI * 2); fillStroke('#FFFFFF', 2);
-      ctx.fillStyle = LINE; circle(x + dir * 1.6, y + 0.8, 2); ctx.fill();
-    });
-    ctx.strokeStyle = LINE; ctx.lineWidth = 2;
-    ctx.beginPath(); ctx.arc(0, y + 5, 3, 0.2 * Math.PI, 0.8 * Math.PI); ctx.stroke();
-  }
-  /* Feet on the ground at (0, 0), about 40 wide and 36 tall. */
-  function parkFoe(e) {
-    var dying = e.dead > 0;
-    var bob = dying ? 0 : Math.abs(Math.sin(e.t * 8)) * 2;
-    var step = dying ? 0 : Math.sin(e.t * 8) * 3;
+  /* ---------- Grumbles: small grey clouds with a face ----------
+     drawGrumble(c, kind, x, y, t, state) draws on any 2D context c, feet on the ground at (x, y), about 40 wide and
+     36 tall. kind: 'grumpy' | 'bored' | 'weepy'. t: seconds, drives the idle bob (still when reduce motion is on).
+     state (optional): 'squash' (flattened) or 'asleep' (eyes shut, z z). Silly and friendly, never scary. */
+  function drawGrumble(c, kind, x, y, t, state) {
+    var saved = ctx; ctx = c;
+    var squash = state === 'squash', sleep = state === 'asleep';
+    var bob = squash || sleep || reduce ? 0 : Math.abs(Math.sin(t * 8)) * 2;
+    var step = squash || sleep || reduce ? 0 : Math.sin(t * 8) * 3;
     ctx.save();
-    ctx.translate(e.x + e.w / 2, e.y + e.h);
-    if (e.lift > 0) {                                  // shadow left on the ground by a hopper
-      ctx.fillStyle = 'rgba(36,33,59,.18)';
-      ctx.beginPath(); ctx.ellipse(0, e.lift, Math.max(8, 18 - e.lift / 6), 4, 0, 0, Math.PI * 2); ctx.fill();
-    }
-    if (dying) ctx.scale(1.15, 0.35);
+    ctx.translate(x, y);
+    if (squash) ctx.scale(1.15, 0.35);
     ctx.lineJoin = 'round'; ctx.lineCap = 'round';
     ctx.fillStyle = LINE;
     ctx.beginPath(); ctx.ellipse(-8 + step, -2.5, 6, 3.5, 0, 0, Math.PI * 2); ctx.fill();
     ctx.beginPath(); ctx.ellipse(8 - step, -2.5, 6, 3.5, 0, 0, Math.PI * 2); ctx.fill();
     ctx.translate(0, -bob);
-    var k = e.kind;
-    if (k === 'burger') {
-      rrect(-18, -12, 36, 9, [2, 2, 6, 6]); fillStroke('#E8A33D', 2.5);
-      rrect(-19, -18, 38, 7, 3); fillStroke('#7A3E1B', 2.5);
-      ctx.beginPath(); ctx.moveTo(-20, -19);
-      for (var i = 0; i < 5; i++) ctx.quadraticCurveTo(-16 + i * 8, -14, -12 + i * 8, -19);
-      ctx.lineTo(20, -21); ctx.lineTo(-20, -21); ctx.closePath(); fillStroke('#69DB7C', 2);
-      ctx.beginPath(); ctx.moveTo(-16, -21); ctx.lineTo(16, -21); ctx.lineTo(8, -16); ctx.lineTo(2, -20);
-      ctx.lineTo(-6, -15); ctx.closePath(); fillStroke('#FFD43B', 2);
-      ctx.beginPath(); ctx.moveTo(-19, -21); ctx.quadraticCurveTo(-19, -39, 0, -39);
-      ctx.quadraticCurveTo(19, -39, 19, -21); ctx.closePath(); fillStroke('#F0B04A', 2.5);
-      ctx.fillStyle = '#FFF3D6';
-      [[-12, -30], [-1, -36], [12, -31], [9, -24]].forEach(function (d) {
-        ctx.beginPath(); ctx.ellipse(d[0], d[1], 1.8, 1, 0.4, 0, Math.PI * 2); ctx.fill();
-      });
-      foeEyes(-30.5, e.dir);
-    } else if (k === 'doughnut') {
-      circle(0, -19, 17); fillStroke('#D9974E', 2.5);
-      ctx.beginPath();
-      for (var a = 0; a <= 64; a++) {
-        var ang = a / 64 * Math.PI * 2, r = 13.5 + Math.sin(ang * 7) * 1.4;
-        ctx.lineTo(Math.cos(ang) * r, -19 + Math.sin(ang) * r);
+    blob([[-12, -17, 9], [0, -19, 11], [12, -17, 9], [-7, -27, 9], [7, -27, 9], [0, -31, 7]], '#C9CED8');
+    ctx.fillStyle = 'rgba(255,255,255,.45)'; circle(-9, -31, 3); ctx.fill();
+    ctx.fillStyle = 'rgba(244,143,177,.55)';                    // pink cheeks keep it friendly
+    circle(-12, -18, 3); ctx.fill(); circle(12, -18, 3); ctx.fill();
+    ctx.strokeStyle = LINE; ctx.lineWidth = 2;
+    var ey = -22;
+    [-6.5, 6.5].forEach(function (ex, i) {
+      if (sleep) { ctx.beginPath(); ctx.arc(ex, ey, 3.2, 0.1 * Math.PI, 0.9 * Math.PI); ctx.stroke(); return; }
+      ctx.beginPath(); ctx.ellipse(ex, ey, 4, 4.6, 0, 0, Math.PI * 2); fillStroke('#FFFFFF', 2);
+      ctx.fillStyle = LINE; circle(ex, ey + 0.8, 2); ctx.fill();
+      if (kind === 'bored') {                                    // heavy lids over the top half
+        ctx.beginPath(); ctx.ellipse(ex, ey, 4.6, 5.2, 0, Math.PI, 0); ctx.closePath(); fillStroke('#AEB4C0', 2);
+      } else if (kind === 'grumpy') {                            // cross brows slanting down to the middle
+        ctx.beginPath(); ctx.moveTo(ex + (i ? 5 : -5), ey - 8); ctx.lineTo(ex + (i ? -3 : 3), ey - 5); ctx.stroke();
+      } else {                                                   // weepy: worried brows
+        ctx.beginPath(); ctx.moveTo(ex + (i ? 5 : -5), ey - 5); ctx.lineTo(ex + (i ? -3 : 3), ey - 8); ctx.stroke();
       }
-      ctx.closePath(); fillStroke('#F783AC', 2);
-      circle(0, -16, 4.5); fillStroke('#B8753A', 2);
-      var cols = ['#FFFFFF', '#FFD43B', '#4DABF7', '#69DB7C'];
-      [[-11, -16, 0.5], [10, -15, -0.6], [-7, -8, 1.2], [6, -8, 0.2], [0, -30, 1.5], [-12, -24, -0.3], [12, -23, 0.8]].forEach(function (d, i) {
-        ctx.save(); ctx.translate(d[0], d[1]); ctx.rotate(d[2]);
-        ctx.fillStyle = cols[i % cols.length]; rrect(-2.5, -1, 5, 2, 1); ctx.fill(); ctx.restore();
-      });
-      foeEyes(-25, e.dir);
-    } else if (k === 'fizzy') {
-      ctx.fillStyle = 'rgba(255,255,255,.9)';
-      [[-6, -46, 2.2], [-2, -51, 1.8], [-6, -55, 1.4]].forEach(function (b) { circle(b[0], b[1], b[2]); ctx.fill(); });
-      ctx.lineCap = 'round';
-      ctx.strokeStyle = LINE; ctx.lineWidth = 6.5;
-      ctx.beginPath(); ctx.moveTo(3, -40); ctx.lineTo(8, -55); ctx.lineTo(13, -57); ctx.stroke();
-      ctx.strokeStyle = '#FF6B6B'; ctx.lineWidth = 3;
-      ctx.beginPath(); ctx.moveTo(3, -40); ctx.lineTo(8, -55); ctx.lineTo(13, -57); ctx.stroke();
-      rrect(-12, -38, 24, 36, 6); fillStroke('#7048E8', 2.5);
-      rrect(-10, -41, 20, 5, 2); fillStroke('#DEE2E6', 2);
-      ctx.fillStyle = '#9775FA'; ctx.fillRect(-10.5, -15, 21, 7);
-      ctx.fillStyle = 'rgba(255,255,255,.35)'; rrect(-8, -34, 4, 16, 2); ctx.fill();
-      foeEyes(-27, e.dir);
-    } else {
-      ctx.beginPath(); ctx.moveTo(-14, -17); ctx.lineTo(14, -17); ctx.lineTo(10, -2); ctx.lineTo(-10, -2);
-      ctx.closePath(); fillStroke('#4DABF7', 2.5);
-      ctx.strokeStyle = 'rgba(255,255,255,.6)'; ctx.lineWidth = 2;
-      ctx.beginPath(); ctx.moveTo(-6, -15); ctx.lineTo(-5, -4); ctx.moveTo(0, -15); ctx.lineTo(0, -4);
-      ctx.moveTo(6, -15); ctx.lineTo(5, -4); ctx.stroke();
-      blob([[-10, -21, 7], [0, -22, 8], [10, -21, 7], [-5, -29, 7], [5, -29, 7], [0, -35, 6]], '#FFC9DE');
-      ctx.strokeStyle = '#2B8A3E'; ctx.lineWidth = 2;
-      ctx.beginPath(); ctx.moveTo(2, -44); ctx.quadraticCurveTo(4, -50, 8, -51); ctx.stroke();
-      circle(2, -43, 4); fillStroke('#E03131', 2);
-      foeEyes(-25, e.dir);
+    });
+    ctx.beginPath();
+    if (sleep) ctx.arc(0, ey + 8, 2.5, 0, Math.PI);              // small open snore
+    else if (kind === 'bored') { ctx.moveTo(-3.5, ey + 8); ctx.lineTo(3.5, ey + 8); }
+    else if (kind === 'grumpy') ctx.arc(0, ey + 11, 3.5, 1.15 * Math.PI, 1.85 * Math.PI);
+    else ctx.arc(0, ey + 11, 3, 1.2 * Math.PI, 1.8 * Math.PI);
+    ctx.stroke();
+    if (kind === 'weepy' && !sleep) {                            // one big tear, sliding down the cheek
+      var drip = reduce ? 0 : (t * 1.5 % 1) * 5;
+      ctx.beginPath(); ctx.moveTo(-8.5, ey + 5 + drip); ctx.quadraticCurveTo(-11.5, ey + 10 + drip, -8.5, ey + 12 + drip);
+      ctx.quadraticCurveTo(-5.5, ey + 10 + drip, -8.5, ey + 5 + drip); ctx.closePath(); fillStroke('#74C0FC', 1.5);
+    }
+    if (sleep) {
+      ctx.font = '700 14px ' + FONT; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+      ctx.lineWidth = 4; ctx.strokeStyle = '#FFFFFF'; ctx.strokeText('z z', 10, -40);
+      ctx.fillStyle = '#5C5F99'; ctx.fillText('z z', 10, -40);
     }
     ctx.restore();
+    ctx = saved;
   }
 
-  var FOE_H = { burger: 40, doughnut: 36, fizzy: 42, cupcake: 46 };
-  function drawFoodItem(f) {
-    parkFood(f.kind, f.c * T + T / 2, f.r * T + T / 2 + (reduce ? 0 : Math.sin(time * 3 + f.c) * 2));
+  function drawItem(f) {
+    var x = f.c * T + T / 2, y = f.r * T + T / 2 + (reduce ? 0 : Math.sin(time * 3 + f.c) * 2);
+    if (f.kind === 'letter') drawLetter(f.ch, x, y); else drawStar(x, y);
   }
   function drawFoe(f) {
     var k = ease(f.t), x = (f.fc + (f.c - f.fc) * k) * T + T / 2, y = (f.fr + (f.r - f.fr) * k) * T + T - 6;
-    var h = FOE_H[f.kind] || 40;
-    parkFoe({ kind: f.kind, x: x - 18, y: y - h, w: 36, h: h, t: time * 1.2 + f.home.c, dir: f.c >= f.fc ? 1 : -1,
-      dead: f.dead > 0 ? f.dead : 0, lift: 0 });
-    if (asleep() && !f.dead) {                          // fast asleep
-      ctx.font = '700 14px ' + FONT; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
-      ctx.lineWidth = 4; ctx.strokeStyle = '#FFFFFF'; ctx.strokeText('z z', x + 10, y - h - 2);
-      ctx.fillStyle = '#5C5F99'; ctx.fillText('z z', x + 10, y - h - 2);
-    }
+    drawGrumble(ctx, f.kind, x, y, time * 1.2 + f.home.c, f.dead > 0 ? 'squash' : asleep() && !f.dead ? 'asleep' : '');
   }
   function drawFloater(f) {
     ctx.globalAlpha = Math.min(1, f.life * 2);
@@ -1652,10 +1609,10 @@
     ctx.fillStyle = '#1C2C70'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
     ctx.fillText(s.label, x + pad, y + h / 2 + 1);
   }
-  /* A rival stands in its doorway, bobbing; once its habit has changed it
+  /* A rival stands in its doorway, bobbing; once it has changed its mind it
      walks off as its new self and fades. */
   var RIVAL_ART = {}, leaving = [], rainbow = false;
-  ['couch', 'cloud', 'owl', 'fizzy'].forEach(function (k) {
+  ['sam', 'gus', 'tourist', 'professor'].forEach(function (k) {
     RIVAL_ART[k] = { before: bake(ART.rival(k, 'before'), ART.SIZE.rival, 1.5), after: bake(ART.rival(k, 'after'), ART.SIZE.rival, 1.5) };
   });
   function drawRival(kind, x, y, which, alpha) {
@@ -1758,7 +1715,7 @@
       drawCook(r);
       staff.forEach(function (f) { if (f.r === r) drawTeacher(f); });
       if (floor === 'ground') {
-        fruit.forEach(function (f) { if (!f.got && f.r === r) drawFoodItem(f); });
+        items.forEach(function (f) { if (!f.got && f.r === r) drawItem(f); });
         goldPaws.forEach(function (w) { if (!w.got && w.r === r) drawGoldPaw(w); });
         foods.forEach(function (f) { if (Math.max(f.r, f.fr) === r) drawFoe(f); });
       }
@@ -2333,6 +2290,7 @@
     isPainted: function (id) { return !!painted[id]; },
     beat: function (id) { beaten[id] = true; },
     releaseKeys: releaseKeys,
+    drawGrumble: drawGrumble,
     map: map, T: T, PAINT: PAINT
   };
   window.School = School;
@@ -2347,8 +2305,10 @@
       },
       teleport: function (c, r) { wafi.c = wafi.fc = c; wafi.r = wafi.fr = r; wafi.t = 1; wafi.moving = false; wafi.path = []; },
       tap: tapTile,
-      placeFood: function (c, r) { foods.push({ c: c, r: r, fc: c, fr: r, t: 1, home: { c: c, r: r }, chase: 0, stepMs: 99999, wait: 0, kind: 'burger', dead: 0 }); },
-      foods: function () { return foods.map(function (f) { return { c: f.c, r: f.r, dead: !!f.dead }; }); },
+      placeFood: function (c, r) { foods.push({ c: c, r: r, fc: c, fr: r, t: 1, home: { c: c, r: r }, chase: 0, stepMs: 99999, wait: 0, kind: 'grumpy', dead: 0 }); },
+      items: function () { return items.map(function (i) { return { c: i.c, r: i.r, kind: i.kind, ch: i.ch, got: i.got }; }); },
+      collect: pickItem,
+      foods: function () { return foods.map(function (f) { return { c: f.c, r: f.r, kind: f.kind, dead: !!f.dead }; }); },
       clearFoods: function () { foods = []; },
       decorTypes: function () {
         var seen = {};
@@ -2406,9 +2366,11 @@
   UI.onBump = worldBump;
   var begin = function (s) {
     house = s.house;
-    playIntro(function () {
-      School.start(s);
-      UI.toast(SL.letsFind(Q.HOUSES[s.house].colour));
+    UI.howToPlay(function () {
+      playIntro(function () {
+        School.start(s);
+        UI.toast(SL.letsFind(Q.HOUSES[s.house].colour));
+      });
     });
   };
   UI.init(begin);

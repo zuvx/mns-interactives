@@ -13,6 +13,8 @@
   'use strict';
 
   var LINE = '#2A2745';
+  /* The school stack from quest.css --school, written out: the art is reused as a standalone SVG string. */
+  var FONT = "'Century Gothic','CenturyGothic','Futura','Avenir Next','URW Gothic','Questrial','Didact Gothic','Trebuchet MS',system-ui,sans-serif";
   var FUR = '#56657D', FUR_DARK = '#3F4B5F', WHITE = '#F6F4EF';
   var EYE = '#A6CE6E', NOSE = '#F3A1B2', SHIRT = '#1F2D6B', ORANGE = '#F2A33A';
   var NAVY = '#1C2C70', GOLD = '#F2C94C', GOLD_DEEP = '#9C7A1E', RIBBON = '#EED48A';
@@ -296,94 +298,131 @@
     return svg('0 0 320 200', s);
   }
 
-  /* ---------- The four habit rivals (school mode) ----------
-     120 x 120 each. 'before' is the habit; 'after' is the healthy change. */
+  /* ---------- The four THRIVES rivals (school mode) ----------
+     120 x 120 each. 'before' is the attitude; 'after' is the change of heart. */
   function eyesPair(x1, x2, y, r, look) {
     return [x1, x2].map(function (x) {
       return '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="#FFFFFF" stroke="' + LINE + '" stroke-width="2.4"/>' +
         '<circle cx="' + (x + (look || 0)) + '" cy="' + (y + 1) + '" r="' + r * 0.45 + '" fill="' + LINE + '"/>';
     }).join('');
   }
-  function sleepy(x1, x2, y) { return path('M' + (x1 - 6) + ',' + y + ' Q' + x1 + ',' + (y + 5) + ' ' + (x1 + 6) + ',' + y + ' M' + (x2 - 6) + ',' + y + ' Q' + x2 + ',' + (y + 5) + ' ' + (x2 + 6) + ',' + y, null, LINE, 3); }
+  /* A pupil at 120 x 120: head, hair, shirt, shorts and shoes. The arms and
+     the face change from one picture to the next, so they are left to the caller. */
+  function kid(skin, hair, shirt, shorts) {
+    return '<rect x="47" y="88" width="10" height="18" rx="4" fill="' + skin + '" stroke="' + LINE + '" stroke-width="2.5"/>' +
+      '<rect x="63" y="88" width="10" height="18" rx="4" fill="' + skin + '" stroke="' + LINE + '" stroke-width="2.5"/>' +
+      '<ellipse cx="50" cy="107" rx="9" ry="5" fill="#FFFFFF" stroke="' + LINE + '" stroke-width="2.5"/>' +
+      '<ellipse cx="70" cy="107" rx="9" ry="5" fill="#FFFFFF" stroke="' + LINE + '" stroke-width="2.5"/>' +
+      '<rect x="43" y="88" width="34" height="14" rx="5" fill="' + shorts + '" stroke="' + LINE + '" stroke-width="3"/>' +
+      '<rect x="40" y="56" width="40" height="40" rx="12" fill="' + shirt + '" stroke="' + LINE + '" stroke-width="3"/>';
+  }
+  function pupilHead(skin, hair, y, hairD) {
+    return '<circle cx="60" cy="' + y + '" r="21" fill="' + skin + '" stroke="' + LINE + '" stroke-width="3"/>' +
+      path(hairD, hair, LINE, 3);
+  }
+  var SKIN_A = '#C68A5B', SKIN_B = '#EBC59A';
   var RIVAL_ART = {
-    couch: {
+    sam: {
       before: function () {
-        return '<rect x="10" y="64" width="100" height="34" rx="12" fill="#C2410C" stroke="' + LINE + '" stroke-width="3"/>' +
-          '<rect x="4" y="56" width="20" height="44" rx="9" fill="#9A3412" stroke="' + LINE + '" stroke-width="3"/>' +
-          '<rect x="96" y="56" width="20" height="44" rx="9" fill="#9A3412" stroke="' + LINE + '" stroke-width="3"/>' +
-          '<rect x="16" y="98" width="8" height="10" fill="' + LINE + '"/><rect x="96" y="98" width="8" height="10" fill="' + LINE + '"/>' +
-          '<ellipse cx="60" cy="58" rx="32" ry="26" fill="#C8955A" stroke="' + LINE + '" stroke-width="3"/>' +
-          '<circle cx="44" cy="46" r="2.5" fill="#8A5F34"/><circle cx="78" cy="66" r="2.5" fill="#8A5F34"/><circle cx="72" cy="40" r="2" fill="#8A5F34"/>' +
-          sleepy(50, 70, 54) + path('M52,68 Q60,64 68,68', null, LINE, 2.6) +
-          '<rect x="84" y="70" width="10" height="20" rx="3" fill="#495057" stroke="' + LINE + '" stroke-width="2" transform="rotate(20 89 80)"/>' +
-          '<circle cx="88" cy="74" r="1.8" fill="#FF6B6B"/>';
+        return kid(SKIN_A, '#3B2A20', '#E5383B', '#1C3F94') +
+          '<circle cx="92" cy="90" r="13" fill="#FFFFFF" stroke="' + LINE + '" stroke-width="3"/>' +
+          path('M92,83 L98,88 L96,95 L88,95 L86,88 Z', LINE) +
+          pupilHead(SKIN_A, '#3B2A20', 36, 'M39,34 Q42,12 60,13 Q78,12 81,34 Q70,24 60,25 Q50,24 39,34 Z') +
+          path('M47,32 L55,35 M73,32 L65,35', null, LINE, 3) +
+          eyesPair(51, 69, 40, 5, 2) + path('M52,52 H68', null, LINE, 3) +
+          outlined('M44,66 Q60,76 78,68', 7, SKIN_A) + outlined('M76,66 Q62,78 44,70', 7, SKIN_A) +
+          '<text x="60" y="86" text-anchor="middle" font-family="' + FONT + '" font-weight="700" font-size="14" fill="#FFFFFF">1</text>';
       },
       after: function () {
-        return path('M40,36 H82', null, '#FF6B6B', 6) +
-          '<ellipse cx="60" cy="56" rx="26" ry="30" fill="#C8955A" stroke="' + LINE + '" stroke-width="3"/>' +
-          path('M36,40 Q60,30 84,40', null, '#E5383B', 6) +
-          '<circle cx="48" cy="70" r="2.5" fill="#8A5F34"/><circle cx="74" cy="48" r="2" fill="#8A5F34"/>' +
-          eyesPair(51, 69, 54, 5.5) + path('M50,66 Q60,76 70,66', null, LINE, 2.8) +
-          outlined('M44,84 L34,100', 5, '#C8955A') + outlined('M76,84 L88,98', 5, '#C8955A') +
-          '<path d="M24,98 h18 a6,6 0 0 1 0,10 h-22 z" fill="#4DABF7" stroke="' + LINE + '" stroke-width="2.5"/>' +
-          '<path d="M80,96 h18 a6,6 0 0 1 0,10 h-22 z" fill="#4DABF7" stroke="' + LINE + '" stroke-width="2.5"/>' +
-          path('M100,30 Q106,38 100,44 Q94,38 100,30 Z', '#A5D8FF', LINE, 1.6);
+        return '<circle cx="96" cy="104" r="9" fill="#FFFFFF" stroke="' + LINE + '" stroke-width="3"/>' +
+          path('M96,99 L100,102 L99,107 L93,107 L92,102 Z', LINE) +
+          kid(SKIN_A, '#3B2A20', '#E5383B', '#1C3F94') +
+          outlined('M44,64 Q30,48 40,28', 7, SKIN_A) + outlined('M76,64 Q90,48 80,28', 7, SKIN_A) +
+          pupilHead(SKIN_A, '#3B2A20', 38, 'M39,36 Q42,14 60,15 Q78,14 81,36 Q70,26 60,27 Q50,26 39,36 Z') +
+          eyesPair(51, 69, 42, 5, 0) + path('M49,52 Q60,63 71,52', '#FFFFFF', LINE, 2.8) +
+          '<circle cx="42" cy="52" r="4" fill="#F4978E"/><circle cx="78" cy="52" r="4" fill="#F4978E"/>' +
+          path('M60,8 V16 M46,12 L50,18 M74,12 L70,18', null, '#FAB005', 3.5) +
+          '<text x="60" y="86" text-anchor="middle" font-family="' + FONT + '" font-weight="700" font-size="14" fill="#FFFFFF">1</text>';
       }
     },
-    cloud: {
+    gus: {
       before: function () {
-        var drops = [30, 48, 66, 84].map(function (x, i) { return path('M' + x + ',' + (88 + i % 2 * 8) + ' q-4,8 0,12 q4,-4 0,-12 z', '#4DABF7', LINE, 1.6); }).join('');
-        return drops + path('M22,74 C8,74 8,52 24,50 C24,30 48,24 58,38 C66,22 94,26 94,46 C112,46 114,74 96,74 Z', '#ADB5BD', LINE, 3) +
-          path('M40,46 L52,50 M80,46 L68,50', null, LINE, 3) + eyesPair(48, 72, 56, 5, 0) + path('M50,68 Q60,62 70,68', null, LINE, 3);
+        return '<rect x="78" y="48" width="30" height="22" rx="4" fill="#FFE066" stroke="' + LINE + '" stroke-width="3" transform="rotate(8 93 59)"/>' +
+          '<text x="93" y="58" text-anchor="middle" font-family="' + FONT + '" font-weight="700" font-size="8" fill="' + LINE + '" transform="rotate(8 93 59)">TOO</text>' +
+          '<text x="93" y="67" text-anchor="middle" font-family="' + FONT + '" font-weight="700" font-size="8" fill="' + LINE + '" transform="rotate(8 93 59)">HARD</text>' +
+          kid(SKIN_B, '#B5651D', '#4DABF7', '#495057') +
+          outlined('M44,66 Q38,82 42,96', 7, SKIN_B) + outlined('M76,68 Q78,76 84,76', 7, SKIN_B) +
+          pupilHead(SKIN_B, '#B5651D', 44, 'M39,42 Q40,20 60,21 Q80,20 81,42 Q72,32 60,33 Q48,32 39,42 Z') +
+          path('M46,44 L54,41 M74,44 L66,41', null, LINE, 3) +
+          eyesPair(51, 69, 49, 4.5, -1) + path('M52,61 Q60,55 68,61', null, LINE, 3) +
+          path('M80,36 q3,5 0,8 q-3,-3 0,-8 z', '#A5D8FF', LINE, 1.6);
       },
       after: function () {
-        var bow = ['#E5383B', '#FD7E14', '#FAB005', '#40C057', '#1C7ED6'].map(function (c, i) {
-          return path('M' + (14 + i * 5) + ',100 A' + (46 - i * 5) + ',' + (46 - i * 5) + ' 0 0 1 ' + (106 - i * 5) + ',100', null, c, 5);
-        }).join('');
-        return bow + '<circle cx="92" cy="26" r="13" fill="#FFD43B" stroke="' + LINE + '" stroke-width="2.5"/>' +
-          path('M22,74 C8,74 8,52 24,50 C24,30 48,24 58,38 C66,22 94,26 94,46 C112,46 114,74 96,74 Z', '#FFFFFF', LINE, 3) +
-          eyesPair(48, 72, 56, 5, 0) + path('M48,64 Q60,74 72,64', null, LINE, 3) +
-          '<circle cx="40" cy="64" r="4" fill="#FFB3C1"/><circle cx="80" cy="64" r="4" fill="#FFB3C1"/>';
+        return '<rect x="14" y="94" width="30" height="18" rx="4" fill="#FFE066" stroke="' + LINE + '" stroke-width="3" transform="rotate(-10 29 103)"/>' +
+          '<text x="29" y="107" text-anchor="middle" font-family="' + FONT + '" font-weight="700" font-size="9" fill="' + LINE + '" transform="rotate(-10 29 103)">I CAN</text>' +
+          kid(SKIN_B, '#B5651D', '#4DABF7', '#495057') +
+          outlined('M44,64 Q32,60 34,46', 7, SKIN_B) + outlined('M76,64 Q88,60 86,46', 7, SKIN_B) +
+          pupilHead(SKIN_B, '#B5651D', 38, 'M39,36 Q40,14 60,15 Q80,14 81,36 Q72,26 60,27 Q48,26 39,36 Z') +
+          eyesPair(51, 69, 42, 5, 0) + path('M49,52 Q60,63 71,52', '#FFFFFF', LINE, 2.8) +
+          '<circle cx="42" cy="52" r="4" fill="#F4978E"/><circle cx="78" cy="52" r="4" fill="#F4978E"/>' +
+          path('M96,22 L98,28 L104,28 L99,32 L101,38 L96,34 L91,38 L93,32 L88,28 L94,28 Z', '#FFD43B', LINE, 1.8);
       }
     },
-    owl: {
+    tourist: {
       before: function () {
-        return '<ellipse cx="60" cy="66" rx="34" ry="38" fill="#7048E8" stroke="' + LINE + '" stroke-width="3"/>' +
-          path('M30,36 L36,20 L46,34 Z M90,36 L84,20 L74,34 Z', '#7048E8', LINE, 3) +
-          '<ellipse cx="60" cy="78" rx="20" ry="22" fill="#B197FC"/>' +
-          '<circle cx="46" cy="52" r="13" fill="#FFFFFF" stroke="' + LINE + '" stroke-width="2.5"/><circle cx="74" cy="52" r="13" fill="#FFFFFF" stroke="' + LINE + '" stroke-width="2.5"/>' +
-          '<circle cx="46" cy="54" r="6" fill="' + LINE + '"/><circle cx="74" cy="54" r="6" fill="' + LINE + '"/>' +
-          path('M56,62 L60,70 L64,62 Z', '#FAB005', LINE, 2) +
-          '<rect x="44" y="78" width="32" height="22" rx="4" fill="#2A2745"/><rect x="47" y="81" width="26" height="16" rx="2" fill="#74C0FC"/>' +
-          '<ellipse cx="60" cy="70" rx="20" ry="6" fill="rgba(116,192,252,.35)"/>';
+        return kid('#D9A066', '#6B4226', '#FF922B', '#E9D8A6') +
+          '<rect x="46" y="62" width="14" height="10" rx="3" fill="#343A40" stroke="' + LINE + '" stroke-width="2.5"/><circle cx="53" cy="67" r="3" fill="#74C0FC"/>' +
+          path('M52,56 Q53,64 53,62', null, LINE, 2) +
+          pupilHead('#D9A066', '#6B4226', 38, 'M42,38 Q42,24 60,24 Q78,24 78,38 Q60,30 42,38 Z') +
+          path('M26,32 Q60,14 94,32 Q94,38 60,34 Q26,38 26,32 Z', '#F6D365', LINE, 3) +
+          path('M42,32 Q60,20 78,32', null, '#E5383B', 4) +
+          path('M47,41 L55,39 M73,41 L65,39', null, LINE, 3) +
+          eyesPair(51, 69, 45, 5, 0) + '<ellipse cx="60" cy="57" rx="4" ry="5" fill="#FFFFFF" stroke="' + LINE + '" stroke-width="2.5"/>' +
+          outlined('M44,68 Q36,76 40,82', 7, '#D9A066') + outlined('M76,66 Q84,64 84,56', 7, '#D9A066') +
+          '<rect x="68" y="30" width="38" height="28" rx="3" fill="#FFF3BF" stroke="' + LINE + '" stroke-width="3" transform="rotate(14 87 44)"/>' +
+          path('M76,40 L84,46 L92,40 L98,48', null, '#E5383B', 2.5) +
+          '<text x="87" y="26" text-anchor="middle" font-family="' + FONT + '" font-weight="700" font-size="20" fill="#E5383B">?</text>';
       },
       after: function () {
-        return '<ellipse cx="60" cy="68" rx="34" ry="36" fill="#7048E8" stroke="' + LINE + '" stroke-width="3"/>' +
-          path('M26,40 Q60,4 94,40 Z', '#4C6EF5', LINE, 3) + '<circle cx="98" cy="40" r="7" fill="#FFFFFF" stroke="' + LINE + '" stroke-width="2.5"/>' +
-          '<ellipse cx="60" cy="80" rx="20" ry="20" fill="#B197FC"/>' +
-          sleepy(46, 74, 56) + path('M56,64 L60,71 L64,64 Z', '#FAB005', LINE, 2) +
-          '<text x="92" y="24" font-family="Arial, sans-serif" font-weight="700" font-size="14" fill="#4C6EF5">Zzz</text>';
+        return kid('#D9A066', '#6B4226', '#FF922B', '#E9D8A6') +
+          '<rect x="46" y="62" width="14" height="10" rx="3" fill="#343A40" stroke="' + LINE + '" stroke-width="2.5"/><circle cx="53" cy="67" r="3" fill="#74C0FC"/>' +
+          outlined('M44,66 Q32,60 30,48', 7, '#D9A066') + outlined('M76,66 Q82,74 70,76', 7, '#D9A066') +
+          '<rect x="14" y="26" width="26" height="20" rx="3" fill="#FFF3BF" stroke="' + LINE + '" stroke-width="3" transform="rotate(-8 27 36)"/>' +
+          path('M18,36 L25,41 L31,35 L36,41', null, '#E5383B', 2.5) +
+          pupilHead('#D9A066', '#6B4226', 38, 'M42,38 Q42,24 60,24 Q78,24 78,38 Q60,30 42,38 Z') +
+          path('M26,32 Q60,14 94,32 Q94,38 60,34 Q26,38 26,32 Z', '#F6D365', LINE, 3) +
+          path('M42,32 Q60,20 78,32', null, '#E5383B', 4) +
+          eyesPair(51, 69, 45, 5, 0) + path('M49,54 Q60,66 71,54', '#FFFFFF', LINE, 2.8) +
+          '<circle cx="42" cy="54" r="4" fill="#F4978E"/><circle cx="78" cy="54" r="4" fill="#F4978E"/>' +
+          path('M96,20 L98,26 L104,26 L99,30 L101,36 L96,32 L91,36 L93,30 L88,26 L94,26 Z', '#FFD43B', LINE, 1.8);
       }
     },
-    fizzy: {
+    professor: {
       before: function () {
-        var bubbles = [[40, 20, 4], [52, 12, 3], [66, 18, 5], [78, 8, 3]].map(function (b) {
-          return '<circle cx="' + b[0] + '" cy="' + b[1] + '" r="' + b[2] + '" fill="#FFFFFF" stroke="' + LINE + '" stroke-width="1.5"/>';
-        }).join('');
-        return bubbles + outlined('M70,30 L80,8 L90,6', 4, '#FF6B6B') +
-          '<rect x="32" y="28" width="56" height="80" rx="12" fill="#7048E8" stroke="' + LINE + '" stroke-width="3"/>' +
-          '<rect x="34" y="24" width="52" height="10" rx="4" fill="#DEE2E6" stroke="' + LINE + '" stroke-width="2.5"/>' +
-          '<rect x="33" y="78" width="54" height="14" fill="#9775FA"/>' +
-          path('M42,48 L54,52 M78,48 L66,52', null, LINE, 3) + eyesPair(50, 70, 58, 5.5, 1) +
-          path('M46,70 Q60,80 74,68', null, LINE, 3) + path('M52,72 L54,77 M66,73 L64,78', null, '#FFFFFF', 2);
+        return '<ellipse cx="60" cy="68" rx="34" ry="36" fill="#8D6E63" stroke="' + LINE + '" stroke-width="3"/>' +
+          path('M32,44 L36,28 L48,40 Z M88,44 L84,28 L72,40 Z', '#8D6E63', LINE, 3) +
+          '<ellipse cx="60" cy="80" rx="20" ry="20" fill="#D7CCC8"/>' +
+          '<circle cx="46" cy="54" r="12" fill="#FFFFFF" stroke="' + LINE + '" stroke-width="2.5"/><circle cx="74" cy="54" r="12" fill="#FFFFFF" stroke="' + LINE + '" stroke-width="2.5"/>' +
+          '<circle cx="48" cy="57" r="5" fill="' + LINE + '"/><circle cx="76" cy="57" r="5" fill="' + LINE + '"/>' +
+          '<path d="M33,47 Q46,44 59,50 L59,44 Q46,40 33,43 Z M87,47 Q74,44 61,50 L61,44 Q74,40 87,43 Z" fill="#8D6E63" stroke="' + LINE + '" stroke-width="2.5" stroke-linejoin="round"/>' +
+          path('M56,64 L60,72 L64,64 Z', '#FAB005', LINE, 2) +
+          path('M30,30 L60,16 L90,30 L60,44 Z', '#2A2745', LINE, 3) + path('M88,30 V46', null, '#FAB005', 3) + '<circle cx="88" cy="48" r="3.5" fill="#FAB005"/>' +
+          '<rect x="40" y="86" width="40" height="22" rx="3" fill="#E5383B" stroke="' + LINE + '" stroke-width="3"/>' +
+          path('M60,86 V108', null, LINE, 2.5);
       },
       after: function () {
-        return '<rect x="48" y="14" width="24" height="10" rx="3" fill="#1C7ED6" stroke="' + LINE + '" stroke-width="2.5"/>' +
-          path('M46,24 H74 L80,40 V100 Q80,108 72,108 H48 Q40,108 40,100 V40 Z', 'rgba(165,216,255,.85)', LINE, 3) +
-          '<rect x="41" y="62" width="38" height="44" rx="4" fill="#4DABF7"/>' +
-          eyesPair(52, 68, 52, 5, 0) + path('M50,62 Q60,70 70,62', null, LINE, 2.8) +
-          path('M88,30 Q94,40 88,46 Q82,40 88,30 Z', '#4DABF7', LINE, 1.6) +
-          path('M46,32 L46,54', null, 'rgba(255,255,255,.7)', 3);
+        return '<ellipse cx="60" cy="68" rx="34" ry="36" fill="#8D6E63" stroke="' + LINE + '" stroke-width="3"/>' +
+          path('M32,44 L36,28 L48,40 Z M88,44 L84,28 L72,40 Z', '#8D6E63', LINE, 3) +
+          '<ellipse cx="60" cy="80" rx="20" ry="20" fill="#D7CCC8"/>' +
+          '<circle cx="46" cy="54" r="13" fill="#FFFFFF" stroke="' + LINE + '" stroke-width="2.5"/><circle cx="74" cy="54" r="13" fill="#FFFFFF" stroke="' + LINE + '" stroke-width="2.5"/>' +
+          '<circle cx="46" cy="54" r="7" fill="' + LINE + '"/><circle cx="74" cy="54" r="7" fill="' + LINE + '"/>' +
+          '<circle cx="48" cy="51" r="2.5" fill="#FFFFFF"/><circle cx="76" cy="51" r="2.5" fill="#FFFFFF"/>' +
+          path('M55,64 L60,73 L65,64 Z', '#FAB005', LINE, 2) +
+          path('M30,30 L60,16 L90,30 L60,44 Z', '#2A2745', LINE, 3) + path('M88,30 V46', null, '#FAB005', 3) + '<circle cx="88" cy="48" r="3.5" fill="#FAB005"/>' +
+          '<rect x="40" y="86" width="40" height="22" rx="3" fill="#E5383B" stroke="' + LINE + '" stroke-width="3"/>' +
+          path('M60,86 V108', null, LINE, 2.5) +
+          path('M104,56 L106,63 L113,63 L107,67 L109,74 L104,70 L99,74 L101,67 L95,63 L102,63 Z', '#FFD43B', LINE, 1.8) +
+          path('M14,56 L16,63 L23,63 L17,67 L19,74 L14,70 L9,74 L11,67 L5,63 L12,63 Z', '#FFD43B', LINE, 1.8);
       }
     }
   };
@@ -393,26 +432,20 @@
   var TEACHERS = {};
 
 
-  /* Wafi's healthy power against each rival, 60 x 60: a ball for Couch
-     Potato, a splash of water for Fizzy Fiend, a lullaby moon for Night Owl,
-     a heart and sunshine for Grumpy Cloud. */
+  /* Wafi's power against each rival, 60 x 60: a ball for Solo Sam, a gold
+     star for Give-up Gus, a compass for the Lost Tourist, a book for Professor Owl. */
   function power(kind) {
     var body;
-    if (kind === 'fizzy') {
-      body = path('M30,6 C30,6 12,28 12,38 A18,18 0 0 0 48,38 C48,28 30,6 30,6 Z', '#4DABF7', LINE, 3) +
-        path('M22,36 Q22,44 30,46', null, '#FFFFFF', 3) +
-        '<circle cx="8" cy="18" r="4" fill="#A5D8FF" stroke="' + LINE + '" stroke-width="1.5"/>' +
-        '<circle cx="52" cy="16" r="3" fill="#A5D8FF" stroke="' + LINE + '" stroke-width="1.5"/>';
-    } else if (kind === 'owl') {
-      body = path('M40,8 A22,22 0 1 0 52,40 A17,17 0 1 1 40,8 Z', '#FFE066', LINE, 3) +
-        [[12, 12, 4], [46, 50, 3.5], [8, 44, 3]].map(function (st) { return star(st[0], st[1], st[2] * 1.4); }).join('');
-    } else if (kind === 'cloud') {
-      body = [0, 1, 2, 3, 4, 5, 6, 7].map(function (i) {
-        var a = i * Math.PI / 4;
-        return path('M' + (30 + Math.cos(a) * 21).toFixed(1) + ',' + (30 + Math.sin(a) * 21).toFixed(1) + ' L' + (30 + Math.cos(a) * 28).toFixed(1) + ',' + (30 + Math.sin(a) * 28).toFixed(1), null, '#FAB005', 3.5);
-      }).join('') +
-        path('M30,46 C10,34 10,18 21,16 C26,15 29,19 30,22 C31,19 34,15 39,16 C50,18 50,34 30,46 Z', '#FF8787', LINE, 3) +
-        path('M20,24 Q21,20 25,20', null, 'rgba(255,255,255,.8)', 2.5);
+    if (kind === 'gus') {
+      body = star(30, 31, 26);
+    } else if (kind === 'tourist') {
+      body = '<circle cx="30" cy="30" r="24" fill="#FFFFFF" stroke="' + LINE + '" stroke-width="3"/>' +
+        path('M30,10 L36,30 L30,50 L24,30 Z', '#E5383B', LINE, 2.5) + path('M30,10 L36,30 L24,30 Z', '#FFFFFF', LINE, 2.5) +
+        '<circle cx="30" cy="30" r="3" fill="' + LINE + '"/>';
+    } else if (kind === 'professor') {
+      body = path('M30,14 Q18,6 6,10 V46 Q18,42 30,50 Q42,42 54,46 V10 Q42,6 30,14 Z', '#4DABF7', LINE, 3) +
+        path('M30,14 V50', null, LINE, 2.5) + path('M12,20 Q20,18 25,22 M12,30 Q20,28 25,32 M35,22 Q40,18 48,20 M35,32 Q40,28 48,30', null, '#FFFFFF', 2.5) +
+        star(50, 8, 5) + star(8, 52, 4);
     } else {
       body = '<circle cx="30" cy="30" r="22" fill="#FFFFFF" stroke="' + LINE + '" stroke-width="3"/>' +
         path('M30,19 L39,25 L36,36 L24,36 L21,25 Z', LINE) +
@@ -422,7 +455,7 @@
   }
 
   function rival(kind, state) {
-    var art = RIVAL_ART[kind] || RIVAL_ART.couch;
+    var art = RIVAL_ART[kind] || RIVAL_ART.sam;
     return svg('0 0 120 120', '<ellipse cx="60" cy="112" rx="38" ry="5" fill="rgba(36,33,59,.15)"/>' + (state === 'after' ? art.after() : art.before()));
   }
 

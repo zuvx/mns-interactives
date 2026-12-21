@@ -24,7 +24,9 @@
     bump: 'Ouch! You lost a point. Jump on top instead!',
     bumpFree: 'Oops! Jump on top to squash it.',
     squash: 'Squash! It has gone.',
-    fruit: function (perPoint) { return 'Yum! ' + perPoint + ' fruit and veg win 1 point.'; },
+    letter: function (letter, value) { return letter + ' for ' + value + '!'; },
+    star: function (perPoint) { return 'Stars! ' + perPoint + ' stars win 1 point.'; },
+    thrives: 'You spelled THRIVES!',
     paw: function (found, of) { return 'A golden paw! ' + found + ' of ' + of + ' found.'; },
     door: function (name) { return 'That door goes to ' + name + '.'; },
     decoy: function (theirs, mine) { return 'That door is ' + theirs + '. Find a ' + mine + ' one!'; },
@@ -43,14 +45,24 @@
       code: 'That code didn\'t work. Ask your teacher.'
     },
 
-    /* The habit rivals (voice: Daniel): their name, what they say before the
-       question, and what they say once their habit has changed. */
+    /* The THRIVES rivals (voice: Daniel): their name, what they say before the
+       question, and what they say once they have changed their mind. */
     RIVALS: {
-      couch: { name: 'Couch Potato', before: 'Why move when there\'s a sofa?', after: 'I\'m off for a run!' },
-      cloud: { name: 'Grumpy Cloud', before: 'Nobody cares how I feel!', after: 'I feel much better now!' },
-      owl:   { name: 'Night Owl', before: 'Bedtime? Never!', after: 'Time for bed. Goodnight!' },
-      fizzy: { name: 'Fizzy Fiend', before: 'Who needs water?', after: 'Water for me from now on!' }
+      sam:       { name: 'Solo Sam', before: 'I\'ll win on my own!', after: 'Teams are better!' },
+      gus:       { name: 'Give-up Gus', before: 'It\'s too hard, I quit!', after: 'I\'ll keep trying!' },
+      tourist:   { name: 'The Lost Tourist', before: 'Where am I?', after: 'I love Bahrain!' },
+      professor: { name: 'Professor Owl', before: 'Bet you can\'t answer this!', after: 'You\'re a real thinker!' }
     },
+
+    /* How to play: six cards before every game (voice: Alice) */
+    HOW_TO: [
+      'Find the doors in your house colour.',
+      'Open a door and answer the question to win points.',
+      'Pick up the THRIVES letters and the stars. They give you extra points!',
+      'Watch out for Grumbles! Jump on top to squash them.',
+      'You might meet Solo Sam, Give-up Gus and their friends. Answer their question to win!',
+      'When all your chests are open, get the House Cup from reception. Take it to the notice board upstairs!'
+    ],
 
     /* The ending (voice: Daniel) */
     endWell: 'Well done! Your points are on the board.',

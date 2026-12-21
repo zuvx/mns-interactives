@@ -42,6 +42,7 @@
           <svg class="icon" aria-hidden="true"><use href="#i-gem"/></svg>
           <span id="gemCount">0</span><span class="pill-of">points</span>
         </span>
+        <span class="word" id="word" role="img" aria-label="THRIVES letters found: none"></span>
         <ol class="pips" id="pips" aria-label="Questions answered: 0 of 10"></ol>
         <div class="head-right">
           <button class="pill hud-btn" id="whatNowBtn" type="button" aria-label="What now?">
@@ -108,6 +109,26 @@
         </div>
       </div>
 
+      <!-- How to play: six short cards before every game, with Skip -->
+      <div class="overlay" id="howToPanel" role="dialog" aria-modal="true" aria-labelledby="howToTitle" hidden>
+        <div class="card panel how">
+          <div class="how-top">
+            <h2 id="howToTitle" class="how-title" tabindex="-1">How to play</h2>
+            <button class="btn ghost how-skip" id="howToSkip" type="button" aria-label="Skip how to play">Skip <svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></button>
+          </div>
+          <div class="how-talk">
+            <span class="how-wafi" id="howToWafi" aria-hidden="true"></span>
+            <div class="how-bubble" aria-live="polite">
+              <p id="howToText"></p>
+              <button class="say" id="howToSay" type="button" aria-label="Read this to me"><svg class="icon" aria-hidden="true"><use href="#i-speaker"/></svg></button>
+            </div>
+          </div>
+          <div class="how-pic" id="howToPic" aria-hidden="true"></div>
+          <div class="how-dots" id="howToDots" aria-hidden="true"></div>
+          <button class="btn how-next" id="howToNext" type="button">Next</button>
+        </div>
+      </div>
+
       <!-- A chest in a room: its question -->
       <div class="overlay" id="pipeModal" hidden>
         <div class="card panel pipe-room">
@@ -120,7 +141,7 @@
         </div>
       </div>
 
-      <!-- A battle with a habit rival: one question, then the rival changes -->
+      <!-- A battle with a THRIVES rival: one question, then the rival changes its mind -->
       <div class="overlay battle-overlay" id="battlePanel" hidden>
         <div class="card panel battle">
           <h2 class="battle-banner" id="battleBanner" tabindex="-1"></h2>
@@ -193,7 +214,7 @@
             <dl class="breakdown">
               <dt>Questions answered</dt><dd id="bOpened">0</dd>
               <dt>Question points</dt><dd id="bQ">+0</dd>
-              <dt>Fruit and veg bonus</dt><dd id="bBonus">+0</dd>
+              <dt>Letters and stars bonus</dt><dd id="bBonus">+0</dd>
               <dt>Bumps</dt><dd id="bBumps">0</dd>
             </dl>
             <div class="receipt" id="receipt" hidden>

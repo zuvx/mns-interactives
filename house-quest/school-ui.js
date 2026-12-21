@@ -20,7 +20,7 @@
   var PIPES = 10;
 
   /* level: the adaptive level for bank questions, for this game only (Quest.nextLevel). */
-  var state = { house: null, year: null, gems: 0, chestPts: 0, foods: 0, bonus: 0, bumps: 0, paws: 0, perQ: [], level: { level: 1, streak: 0 } };
+  var state = { house: null, year: null, gems: 0, chestPts: 0, letters: '', stars: 0, bonus: 0, bumps: 0, paws: 0, perQ: [], level: { level: 1, streak: 0 } };
   /* This game's questions: q[pipe] = { card, box, pts } once its chest has
      been opened; used holds the prompts drawn so none comes up twice. */
   var game = { used: new Set(), q: [] };
@@ -28,7 +28,7 @@
      opens, then the same one for the rest of the game. */
   function slot(i) {
     if (!game.q[i]) {
-      var s = game.q[i] = { card: Q.draw(state.year, i, state.level.level, game.used), box: null, pts: undefined };
+      var s = game.q[i] = { card: Q.schoolDraw(state.year, i, state.level.level, game.used, Math.random), box: null, pts: undefined };
       s.box = addQuestion($('#qHost'), i, s);
     }
     return game.q[i];
@@ -56,7 +56,7 @@
   }
 
   /* ---------- Panels ---------- */
-  var PANELS = ['#startPanel', '#pipeModal', '#battlePanel', '#handInPanel', '#treasurePanel'];
+  var PANELS = ['#startPanel', '#howToPanel', '#pipeModal', '#battlePanel', '#handInPanel', '#treasurePanel'];
   function showPanel(id) {
     PANELS.forEach(function (s) { $(s).hidden = s !== id; });
     if (id) {
@@ -81,6 +81,17 @@
       return '<li class="pip ' + z.kind + (k === 6 ? ' gap' : '') + '" data-zone="' + z.id + '" data-pipe="' + z.pipe + '"></li>';
     }).join('');
   }
+  /* T H R I V E S, dim until that letter is found. `just` pops the newest one. */
+  function paintWord(just) {
+    var w = $('#word'), all = Q.SCHOOL_THEME.letters;
+    if (w.children.length !== all.length) w.innerHTML = all.split('').map(function (ch) { return '<b class="wl" data-l="' + ch + '">' + ch + '</b>'; }).join('');
+    $$('#word .wl').forEach(function (b) {
+      var on = state.letters.indexOf(b.dataset.l) >= 0;
+      b.classList.toggle('lit', on);
+      if (on && b.dataset.l === just) { b.classList.toggle('pop', false); void b.offsetWidth; b.classList.add('pop'); }
+    });
+    w.setAttribute('aria-label', 'THRIVES letters found: ' + (state.letters ? state.letters.split('').join(' ') : 'none'));
+  }
   var handedIn = false;
   function paintHud() {
     var S = window.School, done = 0;
@@ -91,6 +102,7 @@
     });
     $('#pips').setAttribute('aria-label', 'Questions answered: ' + done + ' of ' + PIPES);
     $('#handInBtn').hidden = handedIn || doneCount() === 0;
+    paintWord();
     $('#gemCount').textContent = String(state.gems);
   }
 
@@ -267,9 +279,9 @@
     if (cb) cb(pts);
   }
 
-  /* ---------- Battles with the habit rivals (spec 3.4, 6.3) ----------
+  /* ---------- Battles with the THRIVES rivals (spec 3.4, 6.3) ----------
      The question box moves into the battle panel; after it is answered the
-     hit shows, the rival changes its habit, and Continue goes back. */
+     hit shows, the rival changes its mind, and Continue goes back. */
   var RIVALS = window.SchoolLines.RIVALS;           // names and lines, in school-lines.js
   var battle = null;
   function wafiBack(droop) {
@@ -294,7 +306,7 @@
     $('#habitFill').style.transition = 'none';
     $('#habitFill').style.width = '100%';
     $('#battleLine').textContent = rv.before;
-    $('#battleMsg').textContent = 'Choose the healthy answer to use Wafi\'s power!';
+    $('#battleMsg').textContent = 'Pick the right answer to power up Wafi!';
     ['#battleHit', '#battlePower', '#battleBurst', '#battlePts', '#battleGo'].forEach(function (s) { $(s).hidden = true; });
     $('#battlePower').dataset.kind = '';
     if (powerAnim) { powerAnim.cancel(); powerAnim = null; }       // nothing left over from the last battle
@@ -315,7 +327,7 @@
     return { x: el.offsetLeft + el.offsetWidth / 2, y: el.offsetTop + el.offsetHeight / 2 };
   }
   var powerAnim = null;
-  /* Wafi's healthy power flies at the rival (spec: livelier battles). The
+  /* Wafi's power flies at the rival (spec: livelier battles). The
      score decides the show: 2 is super effective, 1 works, 0 falls short,
      but the rival still changes, because the question was answered. */
   function battleSolved(pts) {
@@ -517,6 +529,66 @@
     if (kind === 'decoy') toast(window.SchoolLines.decoy(Q.HOUSES[info.house].colour, mine.colour));
   }
 
+
+  /* ---------- How to play: six cards, then done() once ---------- */
+  var howCard = 0, howDone = null;
+  var HOW_PIC = [];
+  function howSvg(inner, vb) { return '<svg viewBox="' + (vb || '0 0 160 100') + '" aria-hidden="true" focusable="false">' + inner + '</svg>'; }
+  function howDoor(x, col) {
+    return '<rect x="' + x + '" y="12" width="46" height="80" rx="6" fill="' + col + '" stroke="#2A2745" stroke-width="3"/>' +
+      '<rect x="' + (x + 8) + '" y="22" width="30" height="26" rx="3" fill="#fff" fill-opacity=".35" stroke="#2A2745" stroke-width="2"/>' +
+      '<circle cx="' + (x + 36) + '" cy="58" r="3.5" fill="#F2C94C" stroke="#2A2745" stroke-width="1.5"/>';
+  }
+  function howLetter(x, ch) {
+    return '<rect x="' + x + '" y="22" width="44" height="44" rx="9" fill="#28418F" stroke="#2A2745" stroke-width="3"/>' +
+      '<text x="' + (x + 22) + '" y="52" text-anchor="middle" class="how-svg-t" font-weight="700" font-size="28" fill="#E8B530">' + ch + '</text>';
+  }
+  function howStar(cx, cy, col) {
+    var pts = [], i, a, r;
+    for (i = 0; i < 10; i++) { a = -Math.PI / 2 + i * Math.PI / 5; r = i % 2 ? 11 : 26; pts.push((cx + r * Math.cos(a)).toFixed(1) + ',' + (cy + r * Math.sin(a)).toFixed(1)); }
+    return '<polygon points="' + pts.join(' ') + '" fill="' + col + '" stroke="#E8B530" stroke-width="4" stroke-linejoin="round"/>';
+  }
+  function howPicture(n) {
+    var col = window.School.PAINT[state.house || 'FIRE'].main, host = $('#howToPic');
+    if (n === 0) return howSvg(howDoor(20, col) + howDoor(94, col));
+    if (n === 1) return Q.chestSvg().replace('class="chest"', 'class="chest solved"');
+    if (n === 2) return howSvg(howLetter(8, 'T') + howLetter(60, 'H') + howStar(134, 44, col));
+    if (n === 3) return '<canvas width="320" height="200"></canvas>';
+    if (n === 4) return '<span class="how-rival">' + ART.rival('sam', 'before') + '</span><span class="how-rival">' + ART.rival('gus', 'before') + '</span>';
+    return cupSvg(col);
+  }
+  function showHowCard(n) {
+    howCard = n;
+    var text = window.SchoolLines.HOW_TO[n], last = n === window.SchoolLines.HOW_TO.length - 1;
+    $('#howToText').textContent = text;
+    $('#howToPic').innerHTML = howPicture(n);
+    var cv = $('#howToPic').querySelector('canvas');
+    if (cv) { var g = cv.getContext('2d'); g.scale(4.4, 4.4); window.School.drawGrumble(g, 'grumpy', 36.4, 42, 0, ''); }
+    $('#howToDots').innerHTML = window.SchoolLines.HOW_TO.map(function (_, i) { return '<span class="' + (i === n ? 'on' : '') + '"></span>'; }).join('');
+    $('#howToNext').textContent = last ? 'Let\'s go!' : 'Next';
+    var box = $('#howToPanel .how');
+    box.classList.remove('flip'); void box.offsetWidth; box.classList.add('flip');
+    $('#howToNext').focus({ preventScroll: true });
+    Q.speak(text);
+  }
+  function howToPlay(done) {
+    howDone = done;
+    $('#howToWafi').innerHTML = ART.wafi('head');
+    showPanel('#howToPanel');
+    showHowCard(0);
+  }
+  function howFinish() {
+    var d = howDone;
+    howDone = null;                        // runs once, whatever the taps
+    if (!d) return;
+    showPanel(null);
+    d();
+  }
+  function howNext() {
+    if (howCard >= window.SchoolLines.HOW_TO.length - 1) howFinish();
+    else showHowCard(howCard + 1);
+  }
+
   function init(signedIn) {
     onSignedIn = signedIn;
     $('#hudCrest').innerHTML = ART.crest();
@@ -549,14 +621,17 @@
     $('#battleSay').addEventListener('click', function () { Q.speak($('#battleLine').textContent); });
     window.School.onBump = function (kind, info) { onBump(kind, info); if (SchoolUI.onBump) SchoolUI.onBump(kind, info); };
     buildStart();
+    $('#howToNext').addEventListener('click', function () { if (howDone) howNext(); });
+    $('#howToSkip').addEventListener('click', howFinish);
+    $('#howToSay').addEventListener('click', function () { Q.speak($('#howToText').textContent); });
     $('#pipeChest').innerHTML = Q.chestSvg();
     paintHud();
   }
 
   var SchoolUI = {
-    state: state, init: init, enter: enter, signInAs: signInAs, showPanel: showPanel,
+    state: state, init: init, howToPlay: howToPlay, enter: enter, signInAs: signInAs, showPanel: showPanel,
     openQuestion: openQuestion, openBattle: openBattle, isDone: isDone, doneCount: doneCount,
-    toast: toast, teacherSay: teacherSay, wafiWithCup: wafiWithCup, hasSfx: function (n) { return !!SFX[n]; }, askHandIn: askHandIn, handIn: handIn, sfx: sfx, paintHud: paintHud, paintGems: paintGems, finish: finish,
+    toast: toast, teacherSay: teacherSay, wafiWithCup: wafiWithCup, hasSfx: function (n) { return !!SFX[n]; }, askHandIn: askHandIn, handIn: handIn, sfx: sfx, paintHud: paintHud, paintWord: paintWord, paintGems: paintGems, finish: finish,
     onBump: null,
     /* For play-school.mjs, which answers questions the way a pupil would. */
     box: function (i) { return slot(i).box; },
