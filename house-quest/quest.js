@@ -44,9 +44,17 @@
     var cfg = { type: type, prompt: prompt, answer: answer, accept: accept, nudge: nudge, hint: hint };
     return { subject: subject, cfg: cfg };
   }
+  /* Choices are shown in random order (Fisher-Yates on a copy), so the
+     answer's place gives nothing away. The bank card keeps its own order. */
+  var fixedOrder = true;   // built-in cards below have recorded clips that read their choices in this order
+  function shuffled(list) {
+    var a = list.slice(), i, j, t;
+    for (i = fixedOrder ? 0 : a.length - 1; i > 0; i--) { j = Math.floor(Math.random() * (i + 1)); t = a[i]; a[i] = a[j]; a[j] = t; }
+    return a;
+  }
   function pick(subject, prompt, choices, answer, hint, nudge) {
     return { subject: subject, cfg: {
-      prompt: prompt, choices: choices, answer: answer,
+      prompt: prompt, choices: shuffled(choices), answer: answer,
       accept: function (v) { return v === answer; },
       nudge: nudge || 'Not that one. Have another go.', hint: hint } };
   }
@@ -296,6 +304,7 @@
      bank-yN.js holds plain cards; each becomes a question here. Pipe 10 is
      Science instead of Trivia for a year whose bank has Science cards. In
      Node there is no window, so the banks are required (make-audio, checks). */
+  fixedOrder = false;      // from here every pick is shuffled
   var BANK = (typeof window !== 'undefined' && window.QUEST_BANK) || {};
   if (typeof module !== 'undefined' && module.exports) {
     YEAR_LIST.forEach(function (y) { BANK[y] = require('./bank-y' + y + '.js'); });
@@ -358,8 +367,13 @@
       var subs = SCHOOL_SUBJECTS[SCHOOL_RIVALS[p]];
       out[p] = { main: cards.filter(function (c) { return subs.indexOf(c.subject) !== -1; }).map(fromCard) };
     });
-    // Gus's other half is the park's healthy-habits pools (Exercise, Feelings, Sleep, Water).
-    out[4].alt = [1, 4, 6, 8].reduce(function (a, p) { return a.concat(YEARS[year][p]); }, []);
+    // Gus's other half is the park's healthy-habits pools (Exercise, Feelings, Sleep, Water)
+    // plus the year's 'Healthy living' bank cards, which are never in the park.
+    out[4].alt = [1, 4, 6, 8].reduce(function (a, p) { return a.concat(YEARS[year][p]); }, [])
+      .concat(cards.filter(function (c) { return c.subject === 'Healthy living'; }).map(function (c) {
+        // no level, like the park cards, so drawFrom serves both halves of the pool
+        var q = fromCard(c); delete q.level; return q;
+      }));
     return out;
   }
   function schoolDraw(year, pipe, level, used, rnd) {
@@ -660,7 +674,7 @@
   var Quest = {
     ask: ask, chestPoints: chestPoints, draw: draw, schoolDraw: schoolDraw, schoolPools: schoolPools,
     SCHOOL_THEME: SCHOOL_THEME, SCHOOL_RIVALS: SCHOOL_RIVALS, nextLevel: nextLevel, speak: speak, icon: icon, el: el, plural: plural,
-    chestSvg: chestSvg, sayButton: sayButton,
+    chestSvg: chestSvg, sayButton: sayButton, pick: pick, fromCard: fromCard,
     YEARS: YEARS, YEAR_LIST: YEAR_LIST, HOUSES: HOUSES, THEME: THEME
   };
   if (typeof module !== 'undefined' && module.exports) { module.exports = Quest; return; }
